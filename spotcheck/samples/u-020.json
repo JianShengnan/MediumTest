@@ -1,0 +1,96 @@
+{
+ "unit_id": "u-020",
+ "spec_version": "spotcheck-v1.0",
+ "source_pdf": "pdfs/初级/25-新增-软件测试管理.pdf",
+ "kb_total": 28,
+ "kb_sample": [
+  "kb-u-020-011",
+  "kb-u-020-017",
+  "kb-u-020-019",
+  "kb-u-020-021",
+  "kb-u-020-023",
+  "kb-u-020-025"
+ ],
+ "kb_detail": [
+  {
+   "kb_id": "kb-u-020-011",
+   "title": "",
+   "pages": [
+    13
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-020-017",
+   "title": "",
+   "pages": [
+    21
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-020-019",
+   "title": "",
+   "pages": [
+    23
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-020-021",
+   "title": "",
+   "pages": [
+    25
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-020-023",
+   "title": "",
+   "pages": [
+    27
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-020-025",
+   "title": "",
+   "pages": [
+    29
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  }
+ ],
+ "question_ids": [
+  "q-u-020-015",
+  "q-u-020-016",
+  "q-u-020-026",
+  "q-u-020-029",
+  "q-u-020-033"
+ ],
+ "audit_pages": [
+  2,
+  7,
+  33
+ ],
+ "audit_pages_total": 6,
+ "note": "抽样为确定性（seed=unit_id），交叉复核双方使用同一份样本"
+}

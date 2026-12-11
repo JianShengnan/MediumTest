@@ -1,0 +1,33 @@
+{"unit_id": "u-020", "page": 1, "page_class": "cover", "disposition": "reject", "reason": "封面页", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0", "reject_reason": "封面页"}
+{"unit_id": "u-020", "page": 2, "page_class": "transition", "disposition": "reject", "reason": "培训目标单句过渡页", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0", "reject_reason": "培训目标单句过渡页"}
+{"unit_id": "u-020", "page": 3, "page_class": "toc", "disposition": "reject", "reason": "目录页", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页"}
+{"unit_id": "u-020", "page": 4, "page_class": "mixed", "disposition": "keep", "reason": "缺陷危害一般性结论+案例罗列（案例细节不出题）", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 5, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "需要软件测试的六大理由", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 6, "page_class": "concept_definition", "disposition": "keep", "reason": "测试的目的与价值", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 7, "page_class": "toc", "disposition": "reject", "reason": "重复目录页", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0", "reject_reason": "重复目录页"}
+{"unit_id": "u-020", "page": 8, "page_class": "comparison", "disposition": "keep", "reason": "测试正式定义+动态vs静态测试比较表", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 9, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "测试术语定义表", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 10, "page_class": "principle_policy", "disposition": "keep", "reason": "七大测试基本原则", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 11, "page_class": "comparison", "disposition": "keep", "reason": "独立测试优缺点+测试专业性构成", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 12, "page_class": "mechanism_process", "disposition": "keep", "reason": "开发生命周期模型与测试的关系", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 13, "page_class": "mechanism_process", "disposition": "keep", "reason": "ATDD/TDD/BDD/左移/DevOps测试实践", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 14, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "5个测试级别定义", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 15, "page_class": "mechanism_process", "disposition": "keep", "reason": "V模型左侧阶段作为右侧测试依据", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 16, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "6种测试类型定义", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 17, "page_class": "mechanism_process", "disposition": "keep", "reason": "测试过程七大活动", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 18, "page_class": "toc", "disposition": "reject", "reason": "章节过渡目录", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0", "reject_reason": "章节过渡目录"}
+{"unit_id": "u-020", "page": 19, "page_class": "mechanism_process", "disposition": "keep", "reason": "开发模型与测试级别映射（V模型）", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 20, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "内部测试（开发侧）与功能测试（用户侧）划分", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 21, "page_class": "mechanism_process", "disposition": "keep", "reason": "内部测试三级别流程构成", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 22, "page_class": "mechanism_process", "disposition": "keep", "reason": "功能测试五个子过程", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 23, "page_class": "principle_policy", "disposition": "keep", "reason": "非功能测试依据规范与三阶段流程", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 24, "page_class": "mechanism_process", "disposition": "keep", "reason": "性能测试定义、目的与流程", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 25, "page_class": "principle_policy", "disposition": "keep", "reason": "安全测试目的与两阶段流程", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 26, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "安全测试角色与职责", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 27, "page_class": "mechanism_process", "disposition": "keep", "reason": "安全测试分析（回答\"测试什么\"）", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 28, "page_class": "mechanism_process", "disposition": "keep", "reason": "安全测试设计（回答\"如何测试\"）", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 29, "page_class": "mixed", "disposition": "keep", "reason": "安全测试准备三活动+行内终端管理要求（工具型号截图不出题）", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 30, "page_class": "mechanism_process", "disposition": "keep", "reason": "安全测试实施（执行+问题闭环）", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 31, "page_class": "mechanism_process", "disposition": "keep", "reason": "安全测试总结（报告编制与评审；人名级职责细节不出题）", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 32, "page_class": "principle_policy", "disposition": "keep", "reason": "验收测试制度与部门分工（文号细节不出题）", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-020", "page": 33, "page_class": "other", "disposition": "reject", "reason": "致谢结束页", "model": "GLM-5.3-Flash(VLM)", "gate_version": "admission-gate-v1.0", "reject_reason": "致谢结束页"}
