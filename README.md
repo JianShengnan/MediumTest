@@ -37,6 +37,8 @@
 
 ## 组员上手（5 步）
 
+> **详细逐步操作（含 GitHub 登录认证、页图渲染、抽检 HTML 生成与推送）见 [`docs/全流程操作指南.md`](docs/全流程操作指南.md)**，命名规范速查表也在该文档第六节。
+
 ```bash
 # 1. clone（首次需要访问权限，见下方「推送权限」）
 git clone https://github.com/JianShengnan/MediumTest.git
