@@ -1,0 +1,468 @@
+{
+ "spec_version": "spotcheck-v1.0",
+ "generated_at": "2026-12-11T21:22:34",
+ "summary": {
+  "pending-extract": 64,
+  "extracted": 0,
+  "sampled": 0,
+  "spotcheck-partial": 0,
+  "spotcheck-passed": 0,
+  "spotcheck-uncertain": 0,
+  "spotcheck-failed": 0,
+  "third-party-or-reextract": 0,
+  "cross-passed": 0,
+  "cross-failed": 0
+ },
+ "needs_reextract": [],
+ "needs_third_party": [],
+ "units": [
+  {
+   "unit_id": "u-001",
+   "level": "初级",
+   "path": "pdfs/初级/1-项目管理.pdf",
+   "pages": 75,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-002",
+   "level": "初级",
+   "path": "pdfs/初级/10-科学合理简洁高效的集团战略方向科技投入保障体系.pdf",
+   "pages": 25,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-003",
+   "level": "初级",
+   "path": "pdfs/初级/11-数字金融建设.pdf",
+   "pages": 62,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-004",
+   "level": "初级",
+   "path": "pdfs/初级/12-IT业务连续性管理.pdf",
+   "pages": 126,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-005",
+   "level": "初级",
+   "path": "pdfs/初级/13-对公领域数字化转型与应用系统建设.pdf",
+   "pages": 148,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-006",
+   "level": "初级",
+   "path": "pdfs/初级/14-数字货币及数字人民币概要介绍.pdf",
+   "pages": 63,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-007",
+   "level": "初级",
+   "path": "pdfs/初级/15-数据共享与赋能.pdf",
+   "pages": 60,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-008",
+   "level": "初级",
+   "path": "pdfs/初级/16-业务运营管理领域智能化.pdf",
+   "pages": 60,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-009",
+   "level": "初级",
+   "path": "pdfs/初级/17-境外科技支持.pdf",
+   "pages": 73,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-010",
+   "level": "初级",
+   "path": "pdfs/初级/18-综合经营公司一司一策信息科技工作方案.pdf",
+   "pages": 28,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-011",
+   "level": "初级",
+   "path": "pdfs/初级/19-项目管理知识体系指南.pdf",
+   "pages": 169,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-012",
+   "level": "初级",
+   "path": "pdfs/初级/2-科技安全合规及监管遵从.pdf",
+   "pages": 111,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-013",
+   "level": "初级",
+   "path": "pdfs/初级/20-软件工程实践.pdf",
+   "pages": 75,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-014",
+   "level": "初级",
+   "path": "pdfs/初级/21-软件工程管理体系简介.pdf",
+   "pages": 88,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-015",
+   "level": "初级",
+   "path": "pdfs/初级/22-新增-技术平台应用（中级）.pdf",
+   "pages": 98,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-016",
+   "level": "初级",
+   "path": "pdfs/初级/22-新增-技术平台应用（初级）.pdf",
+   "pages": 111,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-017",
+   "level": "初级",
+   "path": "pdfs/初级/23-总行应用项目全流程管理实践.pdf",
+   "pages": 46,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-018",
+   "level": "初级",
+   "path": "pdfs/初级/24-数据库应用与实践.pdf",
+   "pages": 112,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-019",
+   "level": "初级",
+   "path": "pdfs/初级/25-新增-版本管理.pdf",
+   "pages": 19,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-020",
+   "level": "初级",
+   "path": "pdfs/初级/25-新增-软件测试管理.pdf",
+   "pages": 33,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-021",
+   "level": "初级",
+   "path": "pdfs/初级/26-大模型前沿技术研究及应用.pdf",
+   "pages": 74,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-022",
+   "level": "初级",
+   "path": "pdfs/初级/27-安全开发培训课程.pdf",
+   "pages": 40,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-023",
+   "level": "初级",
+   "path": "pdfs/初级/27-安全需求分析及安全方案设计.pdf",
+   "pages": 25,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-024",
+   "level": "初级",
+   "path": "pdfs/初级/27-应用安全测试技术培训.pdf",
+   "pages": 40,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-025",
+   "level": "初级",
+   "path": "pdfs/初级/27-集团应用安全开发管理.pdf",
+   "pages": 32,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-026",
+   "level": "初级",
+   "path": "pdfs/初级/28-初级-必修-商业银行基础业务概论20250611.pdf",
+   "pages": 86,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-027",
+   "level": "初级",
+   "path": "pdfs/初级/3-网络安全.pdf",
+   "pages": 70,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-028",
+   "level": "初级",
+   "path": "pdfs/初级/30-业务需求编写与实务.pdf",
+   "pages": 76,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-029",
+   "level": "初级",
+   "path": "pdfs/初级/31-信息系统运维管理应用实践-第3部分-数据库方向.pdf",
+   "pages": 44,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-030",
+   "level": "初级",
+   "path": "pdfs/初级/31-新增信息系统运维管理应用实践-第2部分-数据库GaussDBTDSQL20260529.pdf",
+   "pages": 46,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-031",
+   "level": "初级",
+   "path": "pdfs/初级/31_新增_信息系统运维管理应用实践-第1部分-kylinLinu初级.pdf",
+   "pages": 88,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-032",
+   "level": "初级",
+   "path": "pdfs/初级/31_新增_信息系统运维管理应用实践-第1部分-kylinLinu高级.pdf",
+   "pages": 83,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-033",
+   "level": "初级",
+   "path": "pdfs/初级/31_新增_信息系统运维管理应用实践_第4部分-中间件.pdf",
+   "pages": 51,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-034",
+   "level": "初级",
+   "path": "pdfs/初级/32-新增-基础设施运维管理-第1部分-IT设备运维管理介绍-开放平台设备.pdf",
+   "pages": 91,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-035",
+   "level": "初级",
+   "path": "pdfs/初级/32-新增-基础设施运维管理-第2部分-IT设备运维管理介绍-前端设备.pdf",
+   "pages": 112,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-036",
+   "level": "初级",
+   "path": "pdfs/初级/32-新增-基础设施运维管理-第3部分-机房配电制冷基础设施设备.pdf",
+   "pages": 43,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-037",
+   "level": "初级",
+   "path": "pdfs/初级/32-新增-基础设施运维管理-第4部分-网络基础设施及关键技术课程.pdf",
+   "pages": 109,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-038",
+   "level": "初级",
+   "path": "pdfs/初级/33-修改-IT运维管理最佳实践（ITIL）-无录制需求.pdf",
+   "pages": 212,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-039",
+   "level": "初级",
+   "path": "pdfs/初级/34-数据分析应用培训.pdf",
+   "pages": 79,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-040",
+   "level": "初级",
+   "path": "pdfs/初级/35-数据管理培训.pdf",
+   "pages": 69,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-041",
+   "level": "初级",
+   "path": "pdfs/初级/36-数据分析平台培训.pdf",
+   "pages": 112,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-042",
+   "level": "初级",
+   "path": "pdfs/初级/4-“十五五”金融科技规划整体介绍.pdf",
+   "pages": 45,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-043",
+   "level": "初级",
+   "path": "pdfs/初级/5-人工智能202611.pdf",
+   "pages": 66,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-044",
+   "level": "初级",
+   "path": "pdfs/初级/6-隐私计算技术与应用.pdf",
+   "pages": 60,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-045",
+   "level": "初级",
+   "path": "pdfs/初级/7-中国银行云计算平台概述.pdf",
+   "pages": 62,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-046",
+   "level": "初级",
+   "path": "pdfs/初级/8-机房建设、绿色效能、网络建设.pdf",
+   "pages": 101,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-047",
+   "level": "初级",
+   "path": "pdfs/初级/9-分行特色应用管理.pdf",
+   "pages": 21,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-048",
+   "level": "中级",
+   "path": "pdfs/中级/1-中级-必修-商业银行基础业务概论20250611.pdf",
+   "pages": 120,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-049",
+   "level": "中级",
+   "path": "pdfs/中级/10-“十五五”金融科技规划整体介绍.pdf",
+   "pages": 45,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-050",
+   "level": "中级",
+   "path": "pdfs/中级/11-人工智能202611.pdf",
+   "pages": 66,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-051",
+   "level": "中级",
+   "path": "pdfs/中级/2-中级-选修-产品统筹管理与协同研发流程20250611.pdf",
+   "pages": 26,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-052",
+   "level": "中级",
+   "path": "pdfs/中级/3-中级-选修-企业级业务架构基础20250611.pdf",
+   "pages": 45,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-053",
+   "level": "中级",
+   "path": "pdfs/中级/35-业务需求分析设计.pdf",
+   "pages": 55,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-054",
+   "level": "中级",
+   "path": "pdfs/中级/4-新增-变更管理与生产活动管理-无需录制.pdf",
+   "pages": 64,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-055",
+   "level": "中级",
+   "path": "pdfs/中级/5-新增-金融信息安全与合规管理实践-无录制需求.pdf",
+   "pages": 183,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-056",
+   "level": "中级",
+   "path": "pdfs/中级/6-新增-云平台与大数据运维管理实践-有录制需求.pdf",
+   "pages": 124,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-057",
+   "level": "中级",
+   "path": "pdfs/中级/7-项目管理.pdf",
+   "pages": 75,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-058",
+   "level": "中级",
+   "path": "pdfs/中级/8-科技安全合规及监管遵从.pdf",
+   "pages": 111,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-059",
+   "level": "中级",
+   "path": "pdfs/中级/9-网络安全.pdf",
+   "pages": 70,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-060",
+   "level": "高级",
+   "path": "pdfs/高级/1-高级-选修-公共能力及产品研发组件20250611.pdf",
+   "pages": 38,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-061",
+   "level": "高级",
+   "path": "pdfs/高级/2-高级-必修-企业级业务架构进阶20250611.pdf",
+   "pages": 55,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-062",
+   "level": "高级",
+   "path": "pdfs/高级/4-新增-运维监控与应急管理实战-无需录制.pdf",
+   "pages": 62,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-063",
+   "level": "高级",
+   "path": "pdfs/高级/5-新增-运维技术管理最佳实践-无录制需求.pdf",
+   "pages": 115,
+   "status": "pending-extract"
+  },
+  {
+   "unit_id": "u-064",
+   "level": "高级",
+   "path": "pdfs/高级/6-新增-智能运维管理最佳实践-无录制需求.pdf",
+   "pages": 83,
+   "status": "pending-extract"
+  }
+ ]
+}

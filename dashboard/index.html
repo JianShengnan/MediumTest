@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知识点生产进度看板</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#222}
+header{background:#fff;border-bottom:1px solid #e0e3e8;padding:14px 24px;position:sticky;top:0;z-index:10}
+h1{margin:0;font-size:19px} h1 span{color:#1a5fb4}
+.sub{color:#777;font-size:12px;margin-top:3px}
+.cfg{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:13px}
+.cfg input{border:1px solid #c8cdd6;border-radius:6px;padding:6px 10px;font-size:13px}
+.cfg input#pat{width:220px} .cfg input#owner{width:130px} .cfg input#repo{width:150px} .cfg input#branch{width:80px}
+.btn{border:0;border-radius:7px;padding:7px 15px;cursor:pointer;font-size:13px;font-weight:600}
+.b-primary{background:#1a5fb4;color:#fff} .b-gray{background:#eef2f7;color:#333} .b-green{background:#1a7f4b;color:#fff}
+.tabs{display:flex;gap:4px;margin-top:12px;flex-wrap:wrap}
+.tabs button{border:1px solid #d6dae0;background:#fff;border-radius:8px 8px 0 0;padding:7px 16px;cursor:pointer;font-size:13px}
+.tabs button.on{background:#1a5fb4;color:#fff;border-color:#1a5fb4}
+main{padding:16px 24px;max-width:1500px;margin:0 auto}
+.card{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:14px 18px;margin-bottom:14px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{border-radius:9px;padding:10px 16px;font-size:13px;background:#f0f3f7}
+.stat b{display:block;font-size:22px}
+.alert{border-radius:9px;padding:10px 14px;font-size:13px;margin-bottom:8px}
+.alert.red{background:#fdeeee;color:#b3261e;border:1px solid #f3c5c1}
+.alert.yellow{background:#fff7e0;color:#8a5b00;border:1px solid #f0e0b0}
+.alert.green{background:#e8f7ee;color:#1a7f4b;border:1px solid #bfe5cf}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f0f3f7;text-align:left;padding:7px 10px;border-bottom:2px solid #dde2e8;position:sticky;top:0}
+td{padding:7px 10px;border-bottom:1px solid #edf0f3;vertical-align:top}
+tr.row-red td{background:#fff5f4}
+.badge{border-radius:11px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.bar{height:9px;background:#e4e8ee;border-radius:5px;overflow:hidden;min-width:110px}
+.bar i{display:block;height:100%;background:#1a7f4b}
+.bar i.warn{background:#b8860b} .bar i.bad{background:#b3261e}
+.mono{font-family:monospace;color:#1a5fb4}
+.small{color:#888;font-size:12px}
+.link{color:#1a5fb4;cursor:pointer;text-decoration:underline}
+select,.fi{border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;font-size:13px}
+.pill{display:inline-block;background:#eef2f7;border-radius:10px;padding:1px 9px;font-size:11px;margin:1px 2px;color:#555}
+#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#222;color:#fff;border-radius:8px;padding:9px 20px;font-size:13px;display:none;z-index:99;max-width:80%}
+.section-title{font-size:15px;font-weight:700;margin:4px 0 10px}
+textarea{width:100%;height:120px;font-family:monospace;font-size:12px;border:1px solid #c8cdd6;border-radius:6px;padding:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>知识点生产 <span>进度看板</span> — 抽检 · 交叉复核 · 重新抽取</h1>
+<div class="sub">数据源：spotcheck/status.json（单元状态与需重抽清单）· docs/分片-9份.csv（分配）· GitHub PRs（复核进度与结论）· 题目溯源由 status 单元行的 trace 字段给出</div>
+<div class="cfg">
+  <b>数据模式</b>
+  <label><input type="radio" name="mode" value="local" checked> 本地（随仓库）</label>
+  <label><input type="radio" name="mode" value="github"> GitHub API</label>
+  <input id="owner" placeholder="owner" value="JianShengnan">
+  <input id="repo" placeholder="repo" value="MediumTest">
+  <input id="branch" placeholder="分支" value="main">
+  <input id="pat" type="password" placeholder="PAT（私有仓库必填，仅存本机 localStorage）">
+  <button class="btn b-primary" onclick="loadAll()">刷新数据</button>
+  <button class="btn b-gray" onclick="saveCfg()">保存配置</button>
+  <span class="small" id="cfgHint"></span>
+</div>
+<div class="tabs">
+  <button class="on" data-tab="overview" onclick="showTab('overview',this)">总览</button>
+  <button data-tab="shards" onclick="showTab('shards',this)">9 份分配进度</button>
+  <button data-tab="units" onclick="showTab('units',this)">单元明细</button>
+  <button data-tab="prs" onclick="showTab('prs',this)">PR 复核进度</button>
+  <button data-tab="push" onclick="showTab('push',this)">推送抽检结果</button>
+</div>
+</header>
+<main>
+<div id="tab-overview">
+  <div class="card"><div class="section-title">抽检状态分布</div><div class="stats" id="ov-stats"></div>
+    <div id="ov-alerts" style="margin-top:12px"></div></div>
+  <div class="card"><div class="section-title">⚠ 需要再次介入重新抽取的文件</div>
+    <div id="ov-reextract" class="small">（随状态刷新）</div></div>
+</div>
+<div id="tab-shards" style="display:none">
+  <div class="card"><div class="section-title">9 份任务 · 抽检推进</div><div id="shards-body" class="small">（随状态刷新）</div></div>
+</div>
+<div id="tab-units" style="display:none">
+  <div class="card">
+    <div style="display:flex;gap:10px;margin-bottom:10px;align-items:center">
+      <div class="section-title" style="margin:0">单元明细</div>
+      <select id="f-status" onchange="renderUnits()"><option value="">全部状态</option></select>
+      <select id="f-shard" onchange="renderUnits()"><option value="">全部分片</option></select>
+      <span class="small">溯源：每题均要求 source_kb_id（知识点）+ source_ref 页码；trace 列为该单元题目溯源覆盖率</span>
+    </div>
+    <div style="max-height:640px;overflow:auto"><table id="units-table"></table></div>
+  </div>
+</div>
+<div id="tab-prs" style="display:none">
+  <div class="card"><div class="section-title">GitHub PR · 人工复核抽检的进度与结论载体</div>
+    <div class="small" style="margin-bottom:8px">约定：PR 标题含单元号（如 <span class="mono">spotcheck: u-030 R1-张三</span>），标签 <span class="pill">spotcheck-passed</span><span class="pill">spotcheck-failed</span><span class="pill">cross-check-done</span><span class="pill">reextract-needed</span>；PR 描述按模板记录抽检与交叉复核结论。</div>
+    <div id="prs-body">（GitHub 模式下加载）</div></div>
+</div>
+<div id="tab-push" style="display:none">
+  <div class="card">
+    <div class="section-title">推送抽检结果 JSON 到仓库</div>
+    <div class="small" style="margin-bottom:10px">在抽检页导出的结果 JSON 上传到 <span class="mono">spotcheck/results/&lt;文件名&gt;</span>；提交信息自动带复核人与单元号。需要 PAT（repo 内容写权限）。</div>
+    <input type="file" id="push-file" accept=".json" class="fi">
+    <input id="push-branch" placeholder="目标分支（默认 main）" class="fi" style="width:170px">
+    <button class="btn b-green" onclick="pushResult()">推送到仓库</button>
+    <div id="push-out" class="small" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <div class="section-title">手动粘贴结果</div>
+    <textarea id="paste-area" placeholder='粘贴抽检结果 JSON（含 unit_id / reviewer / verdicts）'></textarea>
+    <button class="btn b-primary" style="margin-top:8px" onclick="pushPasted()">按上方推送设置提交</button>
+  </div>
+</div>
+</main>
+<div id="msg"></div>
+<script>
+const $ = id => document.getElementById(id);
+const ZN = {'pending-extract':'未抽取','extracted':'已抽取未抽样','sampled':'已抽样待抽检',
+ 'spotcheck-partial':'抽检进行中','spotcheck-passed':'抽检通过','spotcheck-uncertain':'含存疑',
+ 'spotcheck-failed':'抽检不通过','third-party-or-reextract':'需第三方/重抽',
+ 'cross-passed':'交叉抽检通过','cross-failed':'交叉抽检不通过'};
+const BC = {'pending-extract':['#eef0f3','#666'],'extracted':['#e7f0fb','#1a5fb4'],'sampled':['#f3ecfb','#6b3fb4'],
+ 'spotcheck-partial':['#fff7e0','#8a5b00'],'spotcheck-passed':['#e8f7ee','#1a7f4b'],'spotcheck-uncertain':['#fff7e0','#8a5b00'],
+ 'spotcheck-failed':['#fdeeee','#b3261e'],'third-party-or-reextract':['#fdeeee','#b3261e'],
+ 'cross-passed':['#e8f7ee','#1a7f4b'],'cross-failed':['#fdeeee','#b3261e']};
+let STATE = {units:[], summary:{}, prs:null, shardMap:{}, mode:'local'};
+
+function toast(t){ const m=$('msg'); m.textContent=t; m.style.display='block';
+  clearTimeout(m._t); m._t=setTimeout(()=>m.style.display='none',3800); }
+
+function saveCfg(){ localStorage.setItem('kb-dash-cfg', JSON.stringify({
+  owner:$('owner').value, repo:$('repo').value, branch:$('branch').value,
+  pat:$('pat').value, mode:document.querySelector('input[name=mode]:checked').value}));
+  toast('配置已保存（PAT 仅存本机 localStorage）'); }
+
+function loadCfg(){ try{ const c=JSON.parse(localStorage.getItem('kb-dash-cfg')||'{}');
+  if(c.owner)$('owner').value=c.owner; if(c.repo)$('repo').value=c.repo;
+  if(c.branch)$('branch').value=c.branch; if(c.pat)$('pat').value=c.pat;
+  if(c.mode) document.querySelector(`input[name=mode][value=${c.mode}]`).checked=true; }catch(e){} }
+
+function base(){ const m=document.querySelector('input[name=mode]:checked').value;
+  $('cfgHint').textContent = m==='local' ? '本地模式：读取仓库内文件（需通过本地服务器预览）' : 'GitHub 模式：调用 api.github.com';
+  return m; }
+
+async function gh(path){
+  const o=$('owner').value.trim(), r=$('repo').value.trim(), pat=$('pat').value.trim();
+  const url = path.startsWith('http') ? path : `https://api.github.com/repos/${o}/${r}/${path}`;
+  const h = {'Accept':'application/vnd.github+json'};
+  if(pat) h['Authorization'] = 'Bearer '+pat;
+  const res = await fetch(url, {headers:h});
+  if(!res.ok) throw new Error(`GitHub API ${res.status}: ${path}`);
+  return res.json();
+}
+async function ghRaw(path){
+  const o=$('owner').value.trim(), r=$('repo').value.trim(), b=$('branch').value.trim();
+  const url = `https://raw.githubusercontent.com/${o}/${r}/${b}/${path}`;
+  const res = await fetch(url);
+  if(!res.ok) throw new Error(`raw ${res.status}: ${path}`);
+  return res.text();
+}
+async function localText(path){
+  const res = await fetch(path);
+  if(!res.ok) throw new Error(`本地读取失败 ${res.status}: ${path}`);
+  return res.text();
+}
+
+async function fetchJson(rel, useGh){
+  const txt = useGh ? await ghRaw(rel) : await localText('../'+rel);
+  return JSON.parse(txt);
+}
+
+async function loadAll(){
+  const useGh = base()==='github';
+  try{
+    // status
+    let status;
+    try{ status = await fetchJson('spotcheck/status.json', useGh); }
+    catch(e){ $('ov-alerts').innerHTML = `<div class="alert yellow">仓库中暂无 spotcheck/status.json（${e.message}）。先在本地运行 scripts/build_status.py 并提交推送后，看板即可读取。</div>`;
+      $('ov-stats').innerHTML=''; $('ov-reextract').textContent='（无数据）'; STATE.units=[]; return; }
+    STATE.units = status.units; STATE.summary = status.summary;
+    // 分片映射
+    try{
+      const csv = useGh ? await ghRaw('docs/分片-9份.csv') : await localText('../docs/分片-9份.csv');
+      for(const line of csv.trim().split('\n').slice(1)){
+        const c = line.split(',');
+        if(c.length>=3 && /^u-\d{3}$/.test(c[2])) STATE.shardMap[c[2]] = +c[0];
+      }
+    }catch(e){ console.warn('分片表读取失败', e); }
+    // 溯源覆盖率（逐个已抽取单元，控制请求数）
+    for(const u of STATE.units.filter(x=>x.status!=='pending-extract')){
+      u.trace = await traceUnit(u.unit_id, u.level, useGh);
+    }
+    // PR（仅 GitHub 模式）
+    if(useGh){ try{ STATE.prs = await gh('pulls?state=all&per_page=100'); }catch(e){ STATE.prs=null; toast('PR 列表加载失败：'+e.message); } }
+    renderOverview(); renderShards(); renderUnits(); renderPRs();
+    toast('数据已刷新');
+  }catch(e){ toast('加载失败：'+e.message); console.error(e); }
+}
+
+async function traceUnit(uid, level, useGh){
+  // 计算「题目→知识点→页码」链路覆盖率
+  try{
+    const qtxt = useGh ? await ghRaw(`questions/${level}/${uid}.jsonl`) : await localText(`../questions/${level}/${uid}.jsonl`);
+    const qs = qtxt.trim().split('\n').filter(Boolean).map(JSON.parse);
+    const ktxt = useGh ? await ghRaw(`knowledge/${level}/${uid}.md`) : await localText(`../knowledge/${level}/${uid}.md`);
+    const kbIds = new Set([...ktxt.matchAll(/^## (kb-[uog]-\d{3}-\d{3})/gm)].map(m=>m[1]));
+    const pages = new Set([...ktxt.matchAll(/^- source_pages: \[([^\]]+)\]/gm)].flatMap(m=>m[1].split(',').map(s=>+s.trim())));
+    let ok = 0;
+    for(const q of qs){
+      const pagesOk = (q.source_ref?.pages||[]).every(p=>pages.has(p));
+      if(kbIds.has(q.source_kb_id) && pagesOk && q.explanation) ok++;
+    }
+    return {covered: ok, total: qs.length};
+  }catch(e){ return null; }
+}
+
+function badge(st){ const [bg,fg]=BC[st]||['#eee','#333'];
+  return `<span class="badge" style="background:${bg};color:${fg}">${ZN[st]||st}</span>`; }
+
+function renderOverview(){
+  const s=STATE.summary;
+  $('ov-stats').innerHTML = Object.entries(s).filter(([,v])=>v>0)
+    .map(([k,v])=>`<div class="stat">${ZN[k]||k}<b>${v}</b></div>`).join('');
+  const re=STATE.units.filter(u=>['spotcheck-failed','cross-failed'].includes(u.status));
+  const tp=STATE.units.filter(u=>u.status==='third-party-or-reextract');
+  let a='';
+  if(re.length) a+=`<div class="alert red"><b>需重新抽取（${re.length}）</b>：${re.map(u=>`<span class="mono">${u.unit_id}</span>（${ZN[u.status]}）`).join('、')} —— 由原抽取人按 admission-gate 修正后重走抽检；该单元 PR 需打 <span class="pill">reextract-needed</span> 标签。</div>`;
+  if(tp.length) a+=`<div class="alert yellow"><b>需第三方复核（${tp.length}）</b>：${tp.map(u=>`<span class="mono">${u.unit_id}</span>`).join('、')} —— 由第三人复核分歧条目后更新结果文件。</div>`;
+  if(!re.length&&!tp.length) a+=`<div class="alert green">当前无需重新抽取或第三方复核的单元。</div>`;
+  $('ov-alerts').innerHTML=a;
+  $('ov-reextract').innerHTML = re.length
+    ? `<table><tr><th>单元</th><th>等级</th><th>课件</th><th>触发原因</th><th>涉及条目</th></tr>${re.map(u=>{
+        const items=(u.cross?.flatMap(p=>[])||[]).length?'':'';
+        return `<tr class="row-red"><td class="mono">${u.unit_id}</td><td>${u.level}</td><td class="small">${u.path.split('/').pop()}</td><td>${ZN[u.status]}</td><td class="small">见 spotcheck/cross/${u.unit_id}.md</td></tr>`}).join('')}</table>`
+    : '（当前无）';
+}
+
+function renderShards(){
+  const by={}; for(const u of STATE.units){ const s=STATE.shardMap[u.unit_id]||'?';
+    (by[s]=by[s]||[]).push(u); }
+  const total=Object.values(by).reduce((a,v)=>a+v.length,0);
+  $('shards-body').innerHTML = Object.keys(by).sort((a,b)=>+a-+b).map(k=>{
+    const us=by[k], done=us.filter(u=>['spotcheck-passed','cross-passed','spotcheck-uncertain'].includes(u.status)).length;
+    const red=us.filter(u=>['spotcheck-failed','cross-failed','third-party-or-reextract'].includes(u.status)).length;
+    const pct=us.length?Math.round(done/us.length*100):0;
+    const cls=red?'bad':(pct===100?'':'warn');
+    return `<div style="margin:10px 0"><b>第 ${k} 份</b>（${us.length} 课件 · 抽检完成 ${done}/${us.length}${red?` · 需介入 ${red}`:''}）
+      <div class="bar"><i class="${cls}" style="width:${pct}%"></i></div>
+      <div class="small">${us.map(u=>`<span class="pill">${u.unit_id}</span>`).join('')}</div></div>`;
+  }).join('') || '（无分片映射数据）';
+}
+
+function renderUnits(){
+  const fs=$('f-status').value, fsm=$('f-shard').value;
+  const t=$('units-table');
+  const opts=[...new Set(STATE.units.map(u=>u.status))];
+  const sel0=$('f-status').value, sel1=$('f-shard').value;
+  $('f-status').innerHTML='<option value="">全部状态</option>'+opts.map(o=>`<option value="${o}">${ZN[o]||o}</option>`).join('');
+  $('f-status').value=sel0;
+  const shOpts=[...new Set(Object.values(STATE.shardMap))].sort((a,b)=>a-b);
+  $('f-shard').innerHTML='<option value="">全部分片</option>'+shOpts.map(s=>`<option value="${s}">第 ${s} 份</option>`).join('');
+  $('f-shard').value=sel1;
+  let rows=STATE.units.filter(u=>(!fs||u.status===fs)&&(!fsm||STATE.shardMap[u.unit_id]===+fsm));
+  const head=`<tr><th>unit</th><th>分片</th><th>等级</th><th>页数</th><th>状态</th><th>抽检结果</th><th>交叉抽检</th><th>题目溯源</th><th>PR</th><th>链接</th></tr>`;
+  t.innerHTML=head+rows.map(u=>{
+    const sp=(u.spotcheck||[]).map(p=>`${p.reviewer}·r${p.round}：<b>${p.pass}✓</b> ${p.fail}✗ ${p.uncertain}?（${p.judged}/${p.total}）`).join('<br>')||'—';
+    const cx=(u.cross||[]).map(p=>`${p.reviewers.join('×')}：不相同率 <b>${(p.mismatch_rate*100).toFixed(1)}%</b> · ${ZN[p.verdict]||p.verdict}`).join('<br>')||'—';
+    const tr=u.trace?`${u.trace.covered}/${u.trace.total}`:'—';
+    const pr=prForUnit(u.unit_id);
+    const links=`<a class="link" href="${fileUrl(`spotcheck/samples/${u.unit_id}.json`)}" target="_blank">样本</a>`;
+    return `<tr class="${['spotcheck-failed','cross-failed'].includes(u.status)?'row-red':''}">
+      <td class="mono">${u.unit_id}</td><td>${STATE.shardMap[u.unit_id]||'—'}</td><td>${u.level}</td><td>${u.pages}</td>
+      <td>${badge(u.status)}</td><td class="small">${sp}</td><td class="small">${cx}</td>
+      <td>${tr==='—'?'<span class="small">—</span>':`<span style="color:${tr.startsWith(tr.split('/')[0]===tr.split('/')[1]?'':'')}">${tr}</span>`}</td>
+      <td class="small">${pr}</td><td>${links}</td></tr>`;
+  }).join('');
+}
+
+function fileUrl(rel){
+  if(base()==='github') return `https://github.com/${$('owner').value.trim()}/${$('repo').value.trim()}/blob/${$('branch').value.trim()}/${rel}`;
+  return '../'+rel;
+}
+function prForUnit(uid){
+  if(!STATE.prs) return '—';
+  const hits=STATE.prs.filter(p=>((p.title||'')+(p.labels.map(l=>l.name).join(' '))).includes(uid));
+  if(!hits.length) return '—';
+  return hits.map(p=>`<a class="link" href="${p.html_url}" target="_blank">#${p.number} ${p.state==='open'?'开放':'已合并'}</a>`).join('<br>');
+}
+
+function renderPRs(){
+  const el=$('prs-body');
+  if(!STATE.prs){ el.innerHTML='<div class="small">PR 列表仅在 GitHub 模式下加载；或仓库中尚无 PR。</div>'; return; }
+  el.innerHTML=`<table><tr><th>#</th><th>标题</th><th>标签</th><th>状态</th><th>作者</th><th>更新</th></tr>`+
+    STATE.prs.map(p=>`<tr><td class="mono"><a class="link" href="${p.html_url}" target="_blank">#${p.number}</a></td>
+    <td>${p.title}</td><td>${p.labels.map(l=>`<span class="pill">${l.name}</span>`).join('')}</td>
+    <td>${p.state==='open'?'开放':(p.merged_at?'已合并':'已关闭')}</td><td>${p.user?.login||''}</td>
+    <td class="small">${(p.updated_at||'').slice(0,10)}</td></tr>`).join('')+'</table>';
+}
+
+async function pushResult(){
+  const f=$('push-file').files[0];
+  if(!f){ toast('请先选择抽检结果 JSON 文件'); return; }
+  const txt=await f.text();
+  await doPush(f.name, txt);
+}
+async function pushPasted(){
+  const txt=$('paste-area').value.trim();
+  if(!txt){ toast('请粘贴结果 JSON'); return; }
+  let d; try{ d=JSON.parse(txt); }catch(e){ toast('JSON 解析失败：'+e.message); return; }
+  const name=`${d.unit_id}-${d.reviewer||'unnamed'}-r${d.round||1}.json`;
+  await doPush(name, JSON.stringify(d,null,1));
+}
+async function doPush(name, txt){
+  const pat=$('pat').value.trim();
+  if(!pat){ $('push-out').innerHTML='<div class="alert red">需要 PAT（repo 内容写权限）。PAT 仅存本机。</div>'; return; }
+  const branch=$('push-branch').value.trim()||$('branch').value.trim()||'main';
+  const o=$('owner').value.trim(), r=$('repo').value.trim();
+  const path=`spotcheck/results/${name}`;
+  $('push-out').textContent='推送中…';
+  try{
+    let sha;
+    try{ const ex=await gh(`contents/${path}?ref=${branch}`); sha=ex.sha; }catch(e){}
+    const res=await fetch(`https://api.github.com/repos/${o}/${r}/contents/${path}`,{
+      method:'PUT', headers:{'Authorization':'Bearer '+pat,'Accept':'application/vnd.github+json'},
+      body:JSON.stringify({message:`spotcheck: ${name}${sha?'（更新）':''}`,
+        content:btoa(unescape(encodeURIComponent(txt))), branch, sha})});
+    const j=await res.json();
+    if(!res.ok) throw new Error(j.message||res.status);
+    $('push-out').innerHTML=`<div class="alert green">已提交 <span class="mono">${path}</span> 到分支 ${branch}：<a class="link" href="${j.commit.html_url}" target="_blank">查看 commit</a>。请在该单元的 PR 中附上结论（按 PR 模板）。</div>`;
+  }catch(e){ $('push-out').innerHTML=`<div class="alert red">推送失败：${e.message}</div>`; }
+}
+
+function showTab(t,btn){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on')); btn.classList.add('on');
+  ['overview','shards','units','prs','push'].forEach(x=>$('tab-'+x).style.display=x===t?'':'none');
+  if(t==='units') renderUnits();
+}
+
+loadCfg();
+window.addEventListener('DOMContentLoaded',()=>{ loadAll(); });
+</script>
+</body>
+</html>

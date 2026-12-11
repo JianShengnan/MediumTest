@@ -1,0 +1,10 @@
+.claudian/
+.git/
+.obsidian/
+.smart-env/
+.DS_Store
+agent-chats/
+.workbuddy/*
+!.workbuddy/skills/
+.workbuddy/skills/*
+!.workbuddy/skills/exam-kb/
