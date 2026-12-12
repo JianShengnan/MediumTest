@@ -1,0 +1,226 @@
+{
+ "unit_id": "u-056",
+ "spec_version": "spotcheck-v1.0",
+ "source_pdf": "pdfs/中级/6-新增-云平台与大数据运维管理实践-有录制需求.pdf",
+ "kb_total": 93,
+ "kb_sample": [
+  "kb-u-056-002",
+  "kb-u-056-012",
+  "kb-u-056-013",
+  "kb-u-056-033",
+  "kb-u-056-034",
+  "kb-u-056-059",
+  "kb-u-056-070",
+  "kb-u-056-071",
+  "kb-u-056-085",
+  "kb-u-056-087",
+  "kb-u-056-088",
+  "kb-u-056-089"
+ ],
+ "kb_detail": [
+  {
+   "kb_id": "kb-u-056-002",
+   "title": "技术架构建设的四个方向",
+   "pages": [
+    6
+   ],
+   "definition": "课件从基础设施、技术架构、交付管理和自主创新四方面概括科技能力建设。",
+   "points": [
+    "基础设施：多中心多活提高弹性，前端敏态与后端稳态并行。",
+    "技术架构：向分布式转型，推动平台化、模块化和服务化。",
+    "交付管理：上线交付全周期兼顾敏态与稳态。",
+    "自主创新：关键平台、组件和信息基础设施形成自主研发能力，降低单一依赖。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-056-012",
+   "title": "云平台的物理层次与故障隔离",
+   "pages": [
+    17
+   ],
+   "definition": "物理视图将一朵云的管理范围逐级划分为区域、可用区和主机组。",
+   "points": [
+    "Global：一朵云的管理范围，图中覆盖主、备两个Region。",
+    "Region：按地域划分，具有完整供电、制冷和独立网络组网，可包含多个AZ。",
+    "AZ：物理隔离的资源区域，隶属一个Region，区内有一个或多个主机组。",
+    "同一区域的多AZ：经高速光纤互联，支持跨AZ设计高可用系统。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-056-013",
+   "title": "主机组与虚拟机热迁移范围",
+   "pages": [
+    17
+   ],
+   "definition": "主机组是对硬件配置相同且连接同一分布式存储的计算服务器所作的逻辑分组。",
+   "points": [
+    "分组依据：CPU、内存等硬件配置相同，连接同一分布式存储。",
+    "只关联一个主机组：规格标签将虚拟机热迁移范围限定在该组内。",
+    "其他情况：课件所示范围为AZ内，不区分主机组优先级。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-056-033",
+   "title": "四地八中心的联邦和地域部署逻辑",
+   "pages": [
+    37
+   ],
+   "definition": "课件所示云平台规划以联邦组织异地资源，以同一地域内的双Region支撑同城双活。",
+   "points": [
+    "联邦一：北京地域与上海地域组成一个联邦。",
+    "联邦二：内蒙地域与合肥地域组成另一个联邦。",
+    "跨地域：同一联邦的两个地域组成异地灾备或异地多活基础设施。",
+    "同一地域：部署两个Region满足应用同城双活需求。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-056-034",
+   "title": "双Region架构的三个高可用层面",
+   "pages": [
+    38
+   ],
+   "definition": "云管、可用区和区域级别的高可用依靠不同机制实现。",
+   "points": [
+    "管理面：ManageOne以主备等机制保障云管可靠性。",
+    "双AZ应用双活：业务单元组部署到两个AZ，借助负载均衡实现跨AZ双活。",
+    "Region级高可用：由应用自身实现双活或多活。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-056-059",
+   "title": "元数据的治理与运维作用",
+   "pages": [
+    78
+   ],
+   "definition": "元数据连接底层存储文件和上层应用，为数据查找、授权、审计和治理提供依据。",
+   "points": [
+    "架构能力：支持快照与版本回溯、动态分区演进、生命周期管理和多引擎协同读写。",
+    "故障线索：查不到表、权限报错、分区未更新时应关注元数据链路。",
+    "可用性与容量：保障Catalog服务高可用，清理过期快照历史防止膨胀。",
+    "性能：定期合并底层小文件。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-056-070",
+   "title": "Hive与Spark的批处理协作",
+   "pages": [
+    92
+   ],
+   "definition": "在课件所示TBDS批处理方案中，Hive提供数据仓库及SQL相关能力，Spark负责底层计算。",
+   "points": [
+    "Hive：基于HDFS提供分布式数据仓库，利用HQL支持离线数据分析。",
+    "Spark：通用计算引擎，支持批处理、交互式查询、流处理和机器学习。",
+    "协作分工：Hive负责统一元数据管理与SQL解析，Spark驱动任务执行。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-056-071",
+   "title": "Flink与Spark Streaming的实时计算方式",
+   "pages": [
+    93
+   ],
+   "definition": "Flink面向无界数据流，Spark Streaming通过连续微批次处理实时数据流。",
+   "points": [
+    "Flink：侧重高吞吐、低延迟和Exactly-Once状态一致性。",
+    "Spark Streaming：基于Spark Core，把连续数据流切成小批次，便于复用Spark生态。",
+    "应用：实时风控、核心指标计算和实时集成等。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-056-085",
+   "title": "原生数据湖的层次与用途",
+   "pages": [
+    113
+   ],
+   "definition": "原生数据湖通过数据集成、治理、存储与计算，向分析和业务应用提供数据能力。",
+   "points": [
+    "数据源：包括关系型数据库、MPP、大数据存储及NoSQL。",
+    "数据平台：WeData支持实时和离线集成及治理，TBDS提供计算引擎、表格式和HDFS或COS等存储。",
+    "数据应用：面向BI报表、探索分析、训练数据管理、实时决策及跨部门共享。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-056-087",
+   "title": "容量监控与存储生命周期治理",
+   "pages": [
+    116,
+    117
+   ],
+   "definition": "容量运维要同时考察当前使用水平、增长速度、数据分布和生命周期。",
+   "points": [
+    "HDFS：关注各磁盘均衡、小文件数、租户占比和写入变化，定期合并小文件减少NameNode元数据内存压力。",
+    "YARN：观察各队列用量，防止资源被个别租户长期占用。",
+    "元数据与日志：关注Metastore底层数据库增长，实施日志轮转和清理。",
+    "Kafka：监控Topic保留策略执行情况，清理过期数据防止磁盘被占满。",
+    "冷热分层：将长期不读写的温冷数据归档至低成本对象存储，保留追溯能力。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-056-088",
+   "title": "集群资源评估的四个视角",
+   "pages": [
+    118
+   ],
+   "definition": "资源评估将节点和服务健康度、任务表现、队列资源与垃圾回收指标结合起来。",
+   "points": [
+    "集群健康：跟踪核心服务状态及节点存活情况。",
+    "任务状态：关注长时间运行和执行失败的任务。",
+    "资源瓶颈：分析YARN队列等待时长、任务积压和资源配额。",
+    "组件GC：观察NameNode、ResourceManager等服务的回收频率、停顿时间及GC日志。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-056-089",
+   "title": "按任务执行阶段定位资源告警",
+   "pages": [
+    119
+   ],
+   "definition": "资源告警可根据任务停滞的阶段，分别定位排队、资源分配、读取或计算写入瓶颈。",
+   "points": [
+    "等待调度：排队过久时关注YARN队列容量与租户配额。",
+    "资源获取：Container或Executor不足时关注NodeManager健康度及内存与CPU配比。",
+    "数据读取：输入耗时高时关注NameNode响应延迟及小文件数量。",
+    "计算与落地：任务卡住或下游阻塞时关注数据倾斜、Shuffle内存溢出、数据库连接池及HBase热点。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  }
+ ],
+ "question_ids": [
+  "q-u-056-009",
+  "q-u-056-010",
+  "q-u-056-021",
+  "q-u-056-039",
+  "q-u-056-046",
+  "q-u-056-047"
+ ],
+ "audit_pages": [
+  62,
+  103,
+  124
+ ],
+ "audit_pages_total": 26,
+ "note": "抽样为确定性（seed=unit_id），交叉复核双方使用同一份样本"
+}
