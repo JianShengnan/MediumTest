@@ -1,0 +1,153 @@
+{
+ "unit_id": "u-033",
+ "spec_version": "spotcheck-v1.0",
+ "source_pdf": "pdfs/初级/31_新增_信息系统运维管理应用实践_第4部分-中间件.pdf",
+ "kb_total": 36,
+ "kb_sample": [
+  "kb-u-033-001",
+  "kb-u-033-008",
+  "kb-u-033-017",
+  "kb-u-033-019",
+  "kb-u-033-020",
+  "kb-u-033-026",
+  "kb-u-033-028",
+  "kb-u-033-032"
+ ],
+ "kb_detail": [
+  {
+   "kb_id": "kb-u-033-001",
+   "title": "IBM MQ 的定位",
+   "pages": [
+    3
+   ],
+   "definition": "IBM MQ 是以消息形式在平台之间传送数据的消息中间件。",
+   "points": [
+    "传输形式：将各类数据作为消息传递。",
+    "平台互联：连接不同的平台，为业务复用提供支持。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-033-008",
+   "title": "MQ 监听器如何支持通信",
+   "pages": [
+    8
+   ],
+   "definition": "监听器为队列管理器提供建立通信链路所需的 TCP 端口。",
+   "points": [
+    "本端：监听器提供 TCP 端口。",
+    "远端：远端队列管理器通过该端口与本端建立通信链路。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-033-017",
+   "title": "通道运行状态筛查",
+   "pages": [
+    21
+   ],
+   "definition": "课件将运行和非活动状态以外的通道列为状态告警对象。",
+   "points": [
+    "排除范围：RUNNING 与 INACTIVE 不按这条规则告警。",
+    "筛查示例：处于 RETRYING 或 BINDING 的通道属于筛查范围。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-033-019",
+   "title": "活跃通道连接数的监控基准",
+   "pages": [
+    23
+   ],
+   "definition": "判断连接数是否接近限制，需将当前连接数与活跃通道上限进行比较。",
+   "points": [
+    "监控对象：当前活跃通道连接数。",
+    "比较基准：允许的最大活跃通道数。",
+    "告警条件：根据实际需求定制阈值。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-033-020",
+   "title": "死信变化的监控方法",
+   "pages": [
+    24
+   ],
+   "definition": "死信变化监控定期记录队列深度，依据相邻记录的增量判断是否告警。",
+   "points": [
+    "记录：周期性采集并保存死信队列的堆积数。",
+    "判断：本次堆积数较前次增加时告警。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-033-026",
+   "title": "最大消息长度的链路约束",
+   "pages": [
+    31,
+    32,
+    33
+   ],
+   "definition": "最大消息长度的变化会涉及上下游多个 MQ 对象，需沿实际传递路径协调。",
+   "points": [
+    "故障条件：消息超出限制且不允许分段时，可能无法放入目标队列。",
+    "网关与成员：都要考虑队列管理器、死信队列、集群传输队列、集群收发通道及服务通道。",
+    "具体链路：还要考虑网关收发通道和传输队列、成员接收队列。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-033-028",
+   "title": "三级跳架构迁移的应用状态要求",
+   "pages": [
+    35
+   ],
+   "definition": "课件要求在三级跳架构环境迁移时，等应用静止后再变更配置。",
+   "points": [
+    "变更前提：让应用处于静止状态。",
+    "风险：应用未静止时变更可能产生未决消息，阻塞后续传输。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-033-032",
+   "title": "传输队列堆积与网络质量",
+   "pages": [
+    41,
+    44
+   ],
+   "definition": "通道不通会造成传输队列堆积，通道处于运行状态也可能因网络质量问题而无法正常提交消息。",
+   "points": [
+    "通道不通：待发消息滞留在传输队列。",
+    "通道运行：仍要关注频繁断连和严重丢包。",
+    "大报文场景：除一般丢包与响应情况外，还应关注大包的丢包率。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  }
+ ],
+ "question_ids": [
+  "q-u-033-001",
+  "q-u-033-009",
+  "q-u-033-019",
+  "q-u-033-021",
+  "q-u-033-022",
+  "q-u-033-028",
+  "q-u-033-030",
+  "q-u-033-035"
+ ],
+ "audit_pages": [
+  2,
+  17,
+  40
+ ],
+ "audit_pages_total": 11,
+ "note": "抽样为确定性（seed=unit_id），交叉复核双方使用同一份样本"
+}
