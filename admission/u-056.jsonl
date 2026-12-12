@@ -1,0 +1,124 @@
+{"unit_id": "u-056", "page": 1, "page_class": "cover", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "《云平台与大数据运维管理实践》封面，署名信息科技运营中心。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 2, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "总目录列出云平台运维技能、大数据基础与TBDS运维管理实践两部分。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 3, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "云平台课程目录列出导论、IaaS原理、运维实践、总结四章。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 4, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第一章「课程导论与学习大纲」过渡页。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 5, "page_class": "comparison", "disposition": "keep", "evidence": "技术架构演变图依次列出单机、两层CS、三层CS/BS和数字化转型，区分直连数据库与经中间件访问。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 6, "page_class": "principle_policy", "disposition": "keep", "evidence": "新技术架构建设方向列出多中心多活与稳敏双模、分布式服务化、自主化服务交付和关键基础设施自主创新。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 7, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "金融云化技术体系图将六项技术归到基础设施全面云化、传统数据库分布化和核心架构云原生化三个层面。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 8, "page_class": "comparison", "disposition": "keep", "evidence": "建设目标图分别以设备、资源和应用为中心，标出资源自动化、应用自动化两次转变。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 9, "page_class": "mechanism_process", "disposition": "keep", "evidence": "IaaS图展示底层计算、存储、网络资源池及云管理平台，右侧列出部署、运营、隔离、服务整合能力。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 10, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "中银云定义限定总行境内自建自营范围，表中按使用对象和环境划分私有云、研测云、集团云、生态云。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 11, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "中银云技术栈图用八个编号区分基础设施、平台、人工智能、大数据、MPP数据库、自动化运维、云管理及业务应用。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 12, "page_class": "comparison", "disposition": "keep", "evidence": "服务模式图按基础设施、开发运行环境、应用软件区分三层服务，右侧说明IaaS资源池与裸金属服务器的作用。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 13, "page_class": "comparison", "disposition": "keep", "evidence": "IaaS、PaaS、SaaS、CaaS四栏分别标明服务方交付内容和用户管理职责，突出容器镜像与编排策略。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 14, "page_class": "comparison", "disposition": "keep", "evidence": "公有云、私有云和混合云对照表比较服务对象、隔离方式、弹性和适用场景。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 15, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "展示课程学习目标、四部分学习大纲及前置课程。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 16, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第二章「云平台（IaaS）核心原理深度解析」过渡页。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 17, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "物理视图说明Global、Region、AZ、主机组的层次，列出规格标签与热迁移范围的关系以及ECS、BMS的定义。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 18, "page_class": "comparison", "disposition": "keep", "evidence": "资源视图以VDC标出租户资源和配额边界，以跨可用区的VPC说明逻辑网络隔离。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 19, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "云平台逻辑架构图列出服务目录、资源池和基础设施，区分OpenStack、运营平台ServiceCenter与运维平台OperationCenter。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 20, "page_class": "mixed", "disposition": "keep", "evidence": "左侧正文给出ECS的组成、弹性与配套能力，右侧申请表单及参数选择过程不抽取。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 21, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "ECS服务架构图分出云服务层、资源池层、基础设施层和云管理域，并标明CES、CTS、SMN分工。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 22, "page_class": "mixed", "disposition": "keep", "evidence": "ECS流程图按系统管理员、一级VDC管理员、VDC用户划分职责，仅保留角色分工，排除登录方式和操作步骤。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 23, "page_class": "mechanism_process", "disposition": "keep", "evidence": "VM创建时序图分别标出Glance镜像、Neutron端口、Cinder卷和Nova调度及创建虚拟机之间的依赖关系。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 24, "page_class": "mechanism_process", "disposition": "keep", "evidence": "虚拟机HA页分别说明看门狗心跳、故障迁移和主机异常或升级前的热迁移，不采纳测试耗时作为普遍指标。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 25, "page_class": "concept_definition", "disposition": "keep", "evidence": "BMS定义强调独占物理服务器、无Hypervisor层，图中裸机集群与虚拟机集群经VPC互通并接入EVS。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 26, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "BMS系统架构表按模块说明Ironic请求入口、节点管理、服务交互、部署支持、命令执行与信息存储。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 27, "page_class": "step_by_step_operation", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "裸金属服务操作流程将规格、镜像、网络、申请和登录等步骤逐项映射到管理界面及菜单路径。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 28, "page_class": "concept_definition", "disposition": "keep", "evidence": "云硬盘定义说明EVS面向ECS和BMS提供持久化块存储，应用场景按IO密度、读写速率、容量等需求划分。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 29, "page_class": "mixed", "disposition": "keep", "evidence": "KVM下的EVS控制流区分Cinder创建卷、存储映射和Nova挂载职责，不抽取配置入口与表单参数。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 30, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "云平台网络服务说明以软件定义网络提供资源分配、隔离、转发和管控，列举子网、访问控制、路由与负载分发网元。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 31, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "VPC周边服务图说明子网、安全组、网络ACL、NAT网关、弹性IP、云解析及多类网络连接的功能。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 32, "page_class": "mechanism_process", "disposition": "keep", "evidence": "ELB示意图展示负载均衡器、监听器、转发策略和后端服务器组，正文区分均衡算法、会话保持和健康检查。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 33, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "ELB架构图区分控制节点上的管理组件与网络节点上的核心组件，表中分别给出配置、监测和流量转发职责。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 34, "page_class": "mechanism_process", "disposition": "keep", "evidence": "四层负载均衡图的蓝色流量线经过网络节点CVS和业务区Leaf，最终到达计算节点的虚拟机。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 35, "page_class": "mechanism_process", "disposition": "review", "evidence": "标题仍为四层负载均衡，蓝线却又经过第33页标为七层转发的Nginx，需核实图示层次后再使用。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 36, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第三章「云平台（IaaS）运维核心技能实践」过渡页。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 37, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "四地八中心规划区分联邦内跨地域的异地灾备或多活，以及同一地域内双Region的同城双活。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 38, "page_class": "mechanism_process", "disposition": "keep", "evidence": "双Region图下方分别说明管理面高可用、双AZ应用双活、Region级应用双活或多活的实现主体。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 39, "page_class": "mechanism_process", "disposition": "keep", "evidence": "双AZ本地图说明各AZ的FusionStorage集群独立隔离，应用按奇偶AZ反亲和部署，并以主机组细分资源。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 40, "page_class": "mixed", "disposition": "keep", "evidence": "机柜示意图说明计算和存储分离、各机柜存储节点数量一致及机柜级冗余，忽略具体摆放与安装步骤。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 41, "page_class": "mechanism_process", "disposition": "keep", "evidence": "EC示意图把四个原数据分片与两个校验分片分散存储，说明分片损失容限、故障读和缩列写。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 42, "page_class": "mixed", "disposition": "keep", "evidence": "故障案例一说明节点间容量不均衡使可用空间减少，快速GC占用后端带宽导致读写延迟升高，不抽取特定版本阈值。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 43, "page_class": "mixed", "disposition": "keep", "evidence": "故障跟进提出梳理存储池容量、超过阈值及时扩容、改进告警和应急预案，不保留事件日期与处置参数。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 44, "page_class": "mixed", "disposition": "keep", "evidence": "计算高可用图说明CPS心跳上报、VM HA管理模块和防脑裂锁机制，排除运维页面的检查路径。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 45, "page_class": "mixed", "disposition": "keep", "evidence": "案例二的三平面判定表解释为何管理面失联不足以直接迁移，强调防止新旧虚拟机同时运行。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 46, "page_class": "mechanism_process", "disposition": "keep", "evidence": "管理、网络和存储型服务器跨机柜混合部署图说明机柜级容错目标，仅提取冗余原理。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 47, "page_class": "mixed", "disposition": "keep", "evidence": "ELB可靠性保障分为Underlay、ELB集群、后端业务健康检查三层，不保留检查路径和环境阈值。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 48, "page_class": "mixed", "disposition": "keep", "evidence": "裸金属网关主备架构图说明网关承担裸机之间及裸机与虚拟机之间的转发，排除特定配比与带宽数值。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 49, "page_class": "mixed", "disposition": "keep", "evidence": "案例三将交易延迟升高与多个任务集中占满共享网关带宽关联，并提出热点监控和流量均衡措施。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 50, "page_class": "mixed", "disposition": "keep", "evidence": "资源部署规划要求虚拟机分散到双AZ、同角色虚拟机分散到不同宿主机，排除平台发放界面。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 51, "page_class": "mixed", "disposition": "keep", "evidence": "迁移说明区分异常被动恢复、关机迁移和在线迁移，描述状态同步与共享存储作用，不抽取界面选项。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 52, "page_class": "comparison", "disposition": "keep", "evidence": "迁移表按计划内外、同AZ或跨AZ、计算或存储资源及业务验证要求比较三种方式。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 53, "page_class": "ui_screenshot", "disposition": "reject", "reject_reason": "UI_SCREENSHOT", "evidence": "云管理平台实时告警列表及单条告警详情截图，未给出独立的监控原则。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 54, "page_class": "ui_screenshot", "disposition": "reject", "reject_reason": "UI_SCREENSHOT", "evidence": "资源监控仪表盘、实例指标列表和趋势图截图，展示特定时点的资源状态。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 55, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "平台级工具图按巡检、调用链、存储、自动化、网络和确定性故障快恢划分诊断能力。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 56, "page_class": "mixed", "disposition": "keep", "evidence": "健康巡检正文说明检查对象状态、生成报告及定期排查故障的用途，截图中的任务创建步骤不抽取。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 57, "page_class": "mechanism_process", "disposition": "keep", "evidence": "运行日志收集图展示按故障场景管理、执行引擎调度和Agent通道采集，并可按时间、服务、节点和关键字过滤。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 58, "page_class": "mixed", "disposition": "keep", "evidence": "调用链诊断正文区分云服务发放失败和实例操作失败两类场景，排除示例链路和页面操作。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 59, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第四章「总结与展望」过渡页。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 60, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "核心知识体系回顾将IaaS原理、冗余与自动切换、运维技能及应用场景归为四类。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 61, "page_class": "principle_policy", "disposition": "keep", "evidence": "架构设计总结明确多可用区容灾、流量负载均衡和故障自愈的高可用设计逻辑。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 62, "page_class": "other", "disposition": "background", "evidence": "以未来展望介绍容器云、数据库云及分布式技术栈建设意向，不能据此认定现网实现程度。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 63, "page_class": "other", "disposition": "background", "evidence": "推荐学习资源和自动化、混合云、智能运维进阶方向，属学习建议。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 64, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "再次展示两部分总目录，引出大数据基础与TBDS运维管理实践。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 65, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "大数据部分目录列出基础、TBDS组件、常用场景、运维实践四章。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 66, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第一章「大数据基础」过渡页。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 67, "page_class": "comparison", "disposition": "keep", "evidence": "介绍单机算力、高端存储成本、纵向扩展和异构数据处理瓶颈，提出基于普通服务器集群的横向扩展方案。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 68, "page_class": "concept_definition", "disposition": "keep", "evidence": "Hadoop定义及四个特征说明副本冗余、横向扩展、计算靠近数据和任务故障转移。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 69, "page_class": "comparison", "disposition": "keep", "evidence": "从运维对象、故障定位和瓶颈三个维度比较传统单机与大数据分布式运维。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 70, "page_class": "mechanism_process", "disposition": "keep", "evidence": "MapReduce流程按Input、Map、Shuffle、Reduce、Output说明并行拆分、按键传输和聚合输出。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 71, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "列出Hadoop运行环境、具体配置文件及参数、初始化与启动检查步骤。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 72, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "分布式系统层级页列出控制面、数据面、元数据面、调度面和接入面的职责。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 73, "page_class": "concept_definition", "disposition": "keep", "evidence": "CAP模型三要素图说明一致性、可用性和分区容忍性，并以网络分区为取舍前提。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 74, "page_class": "mechanism_process", "disposition": "keep", "evidence": "HDFS的CAP实现说明元数据一致性由NameNode维护，故障恢复依赖多副本冗余和周期性块报告。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 75, "page_class": "comparison", "disposition": "keep", "evidence": "数据湖与湖仓一体对照说明开放存储、统一表管理、事务语义和多种负载共享数据。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 76, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "数据分层图给出业务主题建模和从ODS、DWD、DWM、DM到DA的层次顺序。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 77, "page_class": "comparison", "disposition": "keep", "evidence": "批处理与流处理对照表比较输入方式、典型场景、优先性能指标及处理链路。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 78, "page_class": "concept_definition", "disposition": "keep", "evidence": "元数据页列出数据治理作用、快照和分区管理、多引擎读写协同及Catalog高可用等运维重点。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 79, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "大数据建设需求矩阵按数据孤岛、复杂业务、降本增效、信创合规、平台规划归纳各阶段问题。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 80, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第二章「核心服务（TBDS组件）」过渡页。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 81, "page_class": "concept_definition", "disposition": "keep", "evidence": "TBDS概述给出全生命周期平台定义，按计算场景、资源调度、统一元数据和存储列出能力。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 82, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "产品技术架构图列出SQL接入和计算、调度、治理、数据格式、存储及侧向管控能力。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 83, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "核心能力图从生态兼容、湖仓、统一管控、多场景、国产适配与安全、性能扩展六方面归纳，不提取宣传指标。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 84, "page_class": "mixed", "disposition": "keep", "evidence": "云数一体图说明TBDS借助TCE的计算、存储和容器等能力实现用户租户统一、弹性扩缩容和统一运维，排除创建步骤。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 85, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "服务类型层级页区分管控、开发治理、计算服务、资源与安全、存储与元数据五层。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 86, "page_class": "comparison", "disposition": "keep", "evidence": "HDFS与Iceberg架构协同说明物理文件存储和逻辑表管理两层互补。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 87, "page_class": "comparison", "disposition": "keep", "evidence": "Parquet和ORC均为列式存储文件格式，按需读取列可降低分析查询的磁盘扫描及网络传输负担。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 88, "page_class": "concept_definition", "disposition": "keep", "evidence": "Hive元数据服务说明数据库、表、字段、分区和索引等信息的集中管理与跨引擎共享。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 89, "page_class": "comparison", "disposition": "keep", "evidence": "资源管理页区分YARN的集群计算资源分配和Kubernetes的容器编排，列明公平调度、高效利用、安全隔离三个目标。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 90, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "安全管控页区分Kerberos认证、Ranger权限和审计、LDAP统一目录服务。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 91, "page_class": "mechanism_process", "disposition": "keep", "evidence": "4A图将统一用户管理、身份认证、权限控制、资源访问和审计串联。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 92, "page_class": "mechanism_process", "disposition": "keep", "evidence": "批处理协作说明Hive负责元数据管理和SQL解析，Spark作为执行引擎驱动任务。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 93, "page_class": "comparison", "disposition": "keep", "evidence": "实时计算页比较Flink的无界流和状态一致性、Spark Streaming的微批处理及对应业务场景。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 94, "page_class": "comparison", "disposition": "keep", "evidence": "查询分析页对比HBase随机点查与StarRocks多维分析，分别列出典型场景。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 95, "page_class": "mechanism_process", "disposition": "keep", "evidence": "统一SQL入口说明Kyuubi负责请求解析与路由，实际计算交由后端引擎完成。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 96, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "WeData五栏分别说明开发、调度、质量、血缘、资产管理。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 97, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "TBDS Manager功能图列出集群和服务管理、监控告警、日志管理、自动化巡检与升级。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 98, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "管理能力图按特色能力、基础能力、技术支撑展示管控中心、运维中心、数据中心和Agent等关系。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 99, "page_class": "ui_screenshot", "disposition": "reject", "reject_reason": "UI_SCREENSHOT", "evidence": "非生产示意环境的集群概览主页截图，展示集群数量和运行状态。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 100, "page_class": "ui_screenshot", "disposition": "reject", "reject_reason": "UI_SCREENSHOT", "evidence": "标准集群列表截图，仅显示示例名称、引擎版本、状态及操作入口。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 101, "page_class": "ui_screenshot", "disposition": "reject", "reject_reason": "UI_SCREENSHOT", "evidence": "公共集群服务信息页截图，展示测试集群基本信息及组件健康状态。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 102, "page_class": "ui_screenshot", "disposition": "reject", "reject_reason": "UI_SCREENSHOT", "evidence": "审计中心操作日志界面截图，以筛选项和示例访问记录为主。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 103, "page_class": "ui_screenshot", "disposition": "reject", "reject_reason": "UI_SCREENSHOT", "evidence": "单个集群的概览仪表盘截图，展示示意环境的组件和资源数值。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 104, "page_class": "comparison", "disposition": "keep", "evidence": "核心组件运维速查表按组件列出定位、禁用场景以及小文件、数据倾斜、反压、积压、热点和配额等运维重点。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 105, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第三章「常用场景」过渡页。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 106, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "应用场景一览按OLAP数仓、企业大数据底座、湖仓一体、云原生数据湖、信息检索及数据迁移归类。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 107, "page_class": "mechanism_process", "disposition": "keep", "evidence": "离线数仓建设图展示数据接入、列式存储、批量处理、应用及任务调度五项工作。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 108, "page_class": "mechanism_process", "disposition": "keep", "evidence": "实时指标图按Kafka采集、流引擎计算、结果输出和BI展示划分数据链路。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 109, "page_class": "mechanism_process", "disposition": "keep", "evidence": "权限审计图将Ranger资源授权、操作日志记录和按用户、时间、资产追溯联系起来。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 110, "page_class": "mechanism_process", "disposition": "keep", "evidence": "灾备与恢复分列数据备份、元数据备份、故障切换和数据恢复，强调校验完整性后恢复服务。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 111, "page_class": "mixed", "disposition": "keep", "evidence": "技术趋势图从事务处理、业务分析和海量数据处理区分数据库、数据仓库、大数据体系，排除趋势预测。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 112, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "平台演进图归纳流批、湖仓及在线和离线资源调度三个统一方向，不将替代趋势当作强制要求。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 113, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "原生数据湖图说明多种数据源经WeData与TBDS协同支撑分析、训练数据管理和业务应用。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 114, "page_class": "comparison", "disposition": "keep", "evidence": "RBF联邦架构图区分集群内共享DataNode与跨集群隔离部署，比较路径感知和使用场景。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 115, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第四章「运维实践」过渡页。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 116, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "容量运维从HDFS容量、YARN资源、元数据库增长和日志存储四方面列出监控重点。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 117, "page_class": "mechanism_process", "disposition": "keep", "evidence": "容量告警分析区分水位和增速、海量小文件、Topic保留策略与冷热分层。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 118, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "资源评估图要求关注集群健康、任务状态、队列瓶颈以及关键组件GC。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 119, "page_class": "mechanism_process", "disposition": "keep", "evidence": "资源告警分析按等待调度、资源获取、数据读取、计算及落地区分故障线索。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 120, "page_class": "principle_policy", "disposition": "keep", "evidence": "权限运维要求最小授权、分别检查身份和策略、定期审计权限并及时修补漏洞。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 121, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "应用维护覆盖作业监控、失败原因分析、慢作业调优和冗余资源清理。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 122, "page_class": "mechanism_process", "disposition": "keep", "evidence": "元数据管理要求高可用、记录与文件一致性校验、分区生命周期管理和检索性能优化。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 123, "page_class": "principle_policy", "disposition": "keep", "evidence": "监控应答涵盖基础和业务指标、分级告警、日志集中管理和可视化展示。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-056", "page": 124, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "「感谢聆听」课程结束页。", "prompt_version": "admission-gate-v1.0"}
