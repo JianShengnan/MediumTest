@@ -1,0 +1,19 @@
+{"unit_id": "u-019", "page": 1, "page_class": "cover", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "软件版本管理课程封面。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-019", "page": 2, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "四章目录，定位软件版本管理概论。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-019", "page": 3, "page_class": "concept_definition", "disposition": "keep", "evidence": "正文列出记录代码变更、管理历史版本、支持团队协作。工具时间线仅作背景。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-019", "page": 4, "page_class": "comparison", "disposition": "keep", "evidence": "对照表列出集中式与分布式的历史存储位置、离线提交能力、代表工具、场景及局限。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-019", "page": 5, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "目录高亮第二章 Git 基础。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-019", "page": 6, "page_class": "concept_definition", "disposition": "keep", "evidence": "Git 定义及协作图分别展示本地提交和与共享版本库的同步关系。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-019", "page": 7, "page_class": "comparison", "disposition": "keep", "evidence": "正文将多数其他系统描述为基本文件与逐步积累的差异。与下一页配图示意有交叉，按正文比较。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-019", "page": 8, "page_class": "mechanism_process", "disposition": "keep", "evidence": "正文明确提交保存项目快照的索引，未变更文件保留链接。图中差异符号不作为命题依据。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-019", "page": 9, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "本地用户名、邮箱、编辑器等配置命令举例。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-019", "page": 10, "page_class": "mixed", "disposition": "keep", "evidence": "工作区、暂存区、本地仓库的用途表和文件状态图。仅取职责与状态转换，不取目录路径和命令。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-019", "page": 11, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "目录高亮第三章 Git 基本操作。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-019", "page": 12, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "常用命令及应用举例，初始化、克隆、提交等操作速查。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-019", "page": 13, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "列出重置、移除和比较命令的参数及示例，属于具体指令用法。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-019", "page": 14, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "目录高亮第四章 Git 分支及分支管理。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-019", "page": 15, "page_class": "mechanism_process", "disposition": "keep", "evidence": "正文定义分支为指向提交对象的可变指针，示意图展示创建 testing 与 HEAD 指向变化。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-019", "page": 16, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "创建、切换、删除及合并分支的命令和参数示例。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-019", "page": 17, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "GitFlow 表格给出 master、develop、feature、release、hotfix 的职责、创建基点和合并方向。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-019", "page": 18, "page_class": "principle_policy", "disposition": "keep", "evidence": "分支最佳实践列出命名标识、定期同步、保持整洁三组建议。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-019", "page": 19, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "课程致谢页。", "prompt_version": "admission-gate-v1.0"}

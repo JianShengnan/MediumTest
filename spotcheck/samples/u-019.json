@@ -1,0 +1,107 @@
+{
+ "unit_id": "u-019",
+ "spec_version": "spotcheck-v1.0",
+ "source_pdf": "pdfs/初级/25-新增-版本管理.pdf",
+ "kb_total": 9,
+ "kb_sample": [
+  "kb-u-019-003",
+  "kb-u-019-004",
+  "kb-u-019-006",
+  "kb-u-019-007",
+  "kb-u-019-008"
+ ],
+ "kb_detail": [
+  {
+   "kb_id": "kb-u-019-003",
+   "title": "Git 的本地提交与共享协作",
+   "pages": [
+    6
+   ],
+   "definition": "Git 是开源的分布式版本控制系统，支持开发者在本地记录变更并通过共享版本库协作。",
+   "points": [
+    "本地仓库：开发者可在本地提交，大部分操作能离线完成。",
+    "共享版本库：开发者从共享库获取代码，并向其推送本地变更。",
+    "使用环境：支持多种操作系统，可使用命令行、图形界面或集成开发环境插件。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-019-004",
+   "title": "差异记录与 Git 快照模型",
+   "pages": [
+    7,
+    8
+   ],
+   "definition": "Git 用一系列项目快照表示版本历史，每次提交都保存相应快照的索引。",
+   "points": [
+    "差异模型：从基本文件出发，记录各文件随时间积累的差异。",
+    "快照模型：提交时记录整个项目在该时点的文件状态。",
+    "内容复用：快照对未修改文件保留指向既有内容的链接。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-019-006",
+   "title": "分支指针与 HEAD",
+   "pages": [
+    15
+   ],
+   "definition": "Git 分支是指向提交对象的可变指针，新建分支时可以和原分支指向同一提交。",
+   "points": [
+    "创建分支：图中 master 和新建的 testing 起初指向同一个提交对象。",
+    "切换分支：示例中 HEAD 从指向 master 转为指向 testing，两分支仍指向原提交。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-019-007",
+   "title": "GitFlow 的开发与发布分工",
+   "pages": [
+    17
+   ],
+   "definition": "GitFlow 以分支的创建和合并组织不同阶段的协作，主分支与主开发分支分担不同职责。",
+   "points": [
+    "master：主分支，通过合并其他分支接收变更，按该流程不直接修改。",
+    "develop：主开发分支，汇集下一次发布的代码。",
+    "feature：从 develop 创建，功能开发完成后合回 develop。",
+    "release：从 develop 创建，发布完成后合入 develop 和 master。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-019-008",
+   "title": "GitFlow 紧急修复的回合并",
+   "pages": [
+    17
+   ],
+   "definition": "hotfix 基于主分支创建，修复完成后同步更新主分支与主开发分支。",
+   "points": [
+    "起点：从 master 创建修复分支。",
+    "合并目标：修复完成后合回 master 和 develop。",
+    "版本标识：在 master 上打标签。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  }
+ ],
+ "question_ids": [
+  "q-u-019-004",
+  "q-u-019-005",
+  "q-u-019-008",
+  "q-u-019-009",
+  "q-u-019-010",
+  "q-u-019-011",
+  "q-u-019-012"
+ ],
+ "audit_pages": [
+  1,
+  12,
+  19
+ ],
+ "audit_pages_total": 10,
+ "note": "抽样为确定性（seed=unit_id），交叉复核双方使用同一份样本"
+}
