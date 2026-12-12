@@ -1,0 +1,28 @@
+{"unit_id": "u-010", "page": 1, "page_class": "cover", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "封面列出综合经营公司一司一策信息科技工作方案、授课部门和日期。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 2, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "序章标题为综合经营公司概览与工作背景。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 3, "page_class": "fact_metric", "disposition": "background", "evidence": "地图和时间轴展示各公司地域分布、成立时间及当期机构数，用于介绍公司背景。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 4, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "股份构成表按直投、投行、资管、保险、租赁、普惠、共享服务分组，展示监管差异。本页仅取行业分类。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 5, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "目录列出科技管理工作思路、公司概况和差距分析及工作举措。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 6, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第一部分标题为综合化科技管理工作思路。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 7, "page_class": "principle_policy", "disposition": "keep", "evidence": "双向箭头将技术栈和规范标准列在风险上收一侧，将技术资源和新技术列在能力下放一侧。右侧列明总行与公司间的要求传达、问题反馈和支持跟进。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 8, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "职责表区分金融科技部的统筹规划检查评价、信息科技运营中心的服务支持保障、软件中心的指导支持培训、中银金科的服务基地和公司的实施职责。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 9, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "一司一策方案按科技治理、基础架构、安全架构、应用架构、数据架构、生产运行六块列示工作内容。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 10, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第二部分标题为综合经营公司概况。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 11, "page_class": "mixed", "disposition": "keep", "evidence": "科技治理部分指出外包规模大带来管理成本与风险，统一监管合规平台收录行业监管要求及合规检查整改情况。基础架构部分列出自建、租用和托管总行等机房建设方式。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 12, "page_class": "mixed", "disposition": "keep", "evidence": "安全架构部分指出互联网出口与远程办公系统防护不足形成风险敞口。生产运行部分列出事件分级、报送、事中协调及事后复盘方面的规范性差距。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 13, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第三部分标题为综合经营公司管理工作策略及举措。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 14, "page_class": "comparison", "disposition": "keep", "evidence": "公司分类表将前两类列为穿透式监管管理，第三类为监管管理，第四、五类为指导管理，列明监管要求和管理范围差异。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 15, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "六领域策略分别提出科技治理最低要求、共享基础设施、统一网络安全运营、应用分类建设、三横两纵与报表自动化目标及生产运行一体化。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 16, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "举措概览用硬、软标记六个领域，将强化科技治理和加强信创工作支持等十项举措归入相应领域。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 17, "page_class": "principle_policy", "disposition": "keep", "evidence": "强化集团科技治理任务列明中长期规划的更新周期、监管合规管理闭环、检查频率、岗位分离、外包评估及年度安全投入要求。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 18, "page_class": "comparison", "disposition": "keep", "evidence": "信创支持按地域和行业监管要求分类，分列有无明确信创要求时总行跟踪频率、公司方案报送与集团技术栈要求。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 19, "page_class": "mechanism_process", "disposition": "keep", "evidence": "集团云交付与应用上云分列总行和公司任务，互联网出口服务采用逻辑隔离、物理资源共享，在港公司与中银香港协同。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 20, "page_class": "principle_policy", "disposition": "keep", "evidence": "集团网建设要求统一规划互连架构与数据共享访问路径，除总行统一公共服务外，其余访问原则上经DMZ对接。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 21, "page_class": "principle_policy", "disposition": "keep", "evidence": "总行统筹制度、安全运营、工具、检查与演练，公司落实主体责任、评估存量互联网出口。课件区分本地互联网应用和对客交易系统的监测时段。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 22, "page_class": "comparison", "disposition": "keep", "evidence": "新邮箱按统一版本、统一管理、统一部署分批推广，公文系统基于总行版本形成平行版本并统一部署在集团云。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 23, "page_class": "comparison", "disposition": "keep", "evidence": "共享平台分为信息共享和风险管理两项，前者侧重对公客户信息共享与同一客户识别，后者侧重授信额度管控和客户评级。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 24, "page_class": "principle_policy", "disposition": "keep", "evidence": "软件中心组织代码安全检测和应用安全测评，各公司负责外包应用架构与技术方案审核、安全开发和用户行为审计。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 25, "page_class": "mechanism_process", "disposition": "keep", "evidence": "新技术平台推广以金融科技部牵头制定分类推广策略、组织技术支持和培训为主要安排，覆盖RPA等平台及组件工具。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 26, "page_class": "mechanism_process", "disposition": "keep", "evidence": "总行开展集团公共明细数据底座及综合经营公司数据上传平台建设，各公司建设优化自身平台并开展特色应用。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 27, "page_class": "mechanism_process", "disposition": "keep", "evidence": "生产运行一体化包括应急时效、监控指标、故障报送与复盘、应急预案与演练、隐患排查和重大变更支持。页注解释“五板斧”。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-010", "page": 28, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "课程致谢页，仅列授课部门和日期。", "prompt_version": "admission-gate-v1.0"}
