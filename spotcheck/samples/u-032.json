@@ -1,0 +1,148 @@
+{
+ "unit_id": "u-032",
+ "spec_version": "spotcheck-v1.0",
+ "source_pdf": "pdfs/初级/31_新增_信息系统运维管理应用实践-第1部分-kylinLinu高级.pdf",
+ "kb_total": 31,
+ "kb_sample": [
+  "kb-u-032-001",
+  "kb-u-032-003",
+  "kb-u-032-007",
+  "kb-u-032-014",
+  "kb-u-032-016",
+  "kb-u-032-024",
+  "kb-u-032-030"
+ ],
+ "kb_detail": [
+  {
+   "kb_id": "kb-u-032-001",
+   "title": "以太网接口名的识别依据",
+   "pages": [
+    4
+   ],
+   "definition": "同为以太网接口，名称可以体现硬件位置、设备地址或传统编号。",
+   "points": [
+    "eno：按板载设备索引命名。",
+    "ens：按 PCI 热插拔槽位命名。",
+    "enp：名称中包含 PCI 总线和槽位信息。",
+    "enx：依据网卡 MAC 地址命名。",
+    "eth：沿用传统编号。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-032-003",
+   "title": "SSH 的用途与传输特性",
+   "pages": [
+    14
+   ],
+   "definition": "SSH 是为远程登录和远程复制等操作提供安全通道的协议。",
+   "points": [
+    "远程访问：可用于字符界面的远程登录和远程复制。",
+    "传输加密：保护双方传输的数据，包括登录口令。",
+    "传输压缩：支持对传输数据进行压缩以提高传输效率。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-032-007",
+   "title": "ntpd 与 chronyd 的时间同步特点",
+   "pages": [
+    37
+   ],
+   "definition": "两种时间同步服务的主要差异在于控制计算机时钟的算法。",
+   "points": [
+    "时间基准：外部时间基准只能间歇访问时，chronyd 仍能较好工作，ntpd 更依赖持续查询。",
+    "网络状况：chronyd 对网络拥堵的适应性较好。",
+    "时钟速率：时钟速率突然变化时，chronyd 能迅速适应，ntpd 可能需要较长时间。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-032-014",
+   "title": "Shell 变量命名与重新赋值",
+   "pages": [
+    48
+   ],
+   "definition": "课件中的普通变量名区分大小写，再次给同名变量赋值会更新变量值。",
+   "points": [
+    "字符组成：可使用字母、数字和下划线，不能以数字开头。",
+    "大小写：大小写不同的名称可以表示不同变量。",
+    "重新赋值：已有变量再次赋值时采用新值。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-032-016",
+   "title": "Shell 变量按用途分类",
+   "pages": [
+    50,
+    51,
+    53
+   ],
+   "definition": "课件按使用目的将 Shell 变量分为环境、位置、预定义和自定义四类。",
+   "points": [
+    "环境变量：用于设置工作环境，常见示例有 PATH、HOME 和 USER。",
+    "位置变量：按序号保存执行脚本时传入的参数。",
+    "预定义变量：由 Bash 提供，保存具有特殊用途的信息。",
+    "自定义变量：由用户自行设置、修改和使用。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-032-024",
+   "title": "文件状态测试的三个维度",
+   "pages": [
+    65
+   ],
+   "definition": "文件状态测试可以分别判断路径对应的对象是否存在、是什么类型以及具有哪些访问权限。",
+   "points": [
+    "存在性：判断对象是否存在。",
+    "类型：分别判断对象是目录还是普通文件。",
+    "权限：分别判断是否可读、可写、可执行。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-032-030",
+   "title": "内核参数的运行时调整与持久化",
+   "pages": [
+    79,
+    81
+   ],
+   "definition": "内核参数用于调节系统行为，持久保存配置与让当前内核采用新值是两个环节。",
+   "points": [
+    "运行时调整：课件所示的可调参数能够在系统运行时改变行为，无需重启。",
+    "持久保存：将需要保留的参数写入配置文件。",
+    "当前生效：保存后还需要由当前内核加载相应设置。"
+   ],
+   "disposition": "keep",
+   "examability": "objective"
+  }
+ ],
+ "question_ids": [
+  "q-u-032-001",
+  "q-u-032-003",
+  "q-u-032-007",
+  "q-u-032-014",
+  "q-u-032-015",
+  "q-u-032-017",
+  "q-u-032-018",
+  "q-u-032-026",
+  "q-u-032-033"
+ ],
+ "audit_pages": [
+  1,
+  5,
+  8,
+  17,
+  20
+ ],
+ "audit_pages_total": 44,
+ "note": "抽样为确定性（seed=unit_id），交叉复核双方使用同一份样本"
+}
