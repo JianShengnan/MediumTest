@@ -1,0 +1,111 @@
+{"unit_id": "u-012", "page": 1, "page_class": "cover", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "封面为科技安全合规及监管遵从，标注高级。目录及任务等级依据 manifest.jsonl 和 shard-06 采用初级。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 2, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "三章目录突出中国银行业重要监管机构及法规指引介绍。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 3, "page_class": "comparison", "disposition": "keep", "evidence": "机构职责栏分别列示人民银行的货币政策、金融稳定职责与金融监管总局的监管范围及银行业保险业运行职责。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 4, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "海外监管概览区分央行、行业监管、双峰及其他模式，六边形图归纳客户信息保护等六个关注领域。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 5, "page_class": "comparison", "disposition": "keep", "evidence": "对比图说明2006年指引关注信息系统风险，2009年指引拓展到信息科技风险，突出科技治理和客户信息保护。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 6, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "风险管理指引内容图按治理、科技风险、信息安全、开发测试和维护、运行、业务连续性、外包和审计列示主题。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 7, "page_class": "mechanism_process", "disposition": "keep", "evidence": "数据大集中和银行业务对信息科技高度依赖导致风险集中，引出防范大面积、较长时间业务中断的监管需求。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 8, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "数据中心监管内容表将选址和通信运营线路备份列在运行环境项下，将服务管理流程列在运营维护项下，并列出灾难恢复等要求。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 9, "page_class": "mechanism_process", "disposition": "keep", "evidence": "业务连续性监管指引将突发事件应急、灾难恢复、数据中心监管等既有要求整合，覆盖组织架构、业务影响分析和连续性计划。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 10, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "框架区分业务影响分析中的RPO、RTO及关键资源识别，计划中的业务关联与应急程序，以及资源、演练和持续改进。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 11, "page_class": "comparison", "disposition": "keep", "evidence": "时间轴呈现一般外包风险管理、科技外包风险提示及专门监管办法，最后一栏将网络安全、数据安全和个人信息保护纳入管理。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 12, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "外包监管内容表区分组织架构、战略及风险管理、外包管理、机构集中度、跨境非驻场外包和系统重要性外包机构。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 13, "page_class": "principle_policy", "disposition": "keep", "evidence": "第六条明确法定代表人为第一责任人，第八条要求首席信息官直接向行长汇报并参与决策。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 14, "page_class": "principle_policy", "disposition": "keep", "evidence": "第十四、十六、十八条分别要求科技规划符合总体业务规划、持续识别评估风险及定期审查服务水平协议履行情况。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 15, "page_class": "principle_policy", "disposition": "keep", "evidence": "第二十条将信息分类和保护体系交由信息科技部门建立实施，第三十条列出客户信息从采集到销毁的管理环节。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 16, "page_class": "mechanism_process", "disposition": "keep", "evidence": "第三十二、三十七、三十八条分别列出系统生命周期、问题跟踪与记录分类索引、系统升级触发条件。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 17, "page_class": "mechanism_process", "disposition": "keep", "evidence": "第四十四至四十九条节选涉及运行事故响应、服务水平考核、生产及备份系统容量规划和生产变更管理。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 18, "page_class": "principle_policy", "disposition": "keep", "evidence": "第五十、五十二、五十四条涉及连续性规划依据、降低业务中断可能性与影响的不同措施及确认计划和演练结果的主体。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 19, "page_class": "principle_policy", "disposition": "keep", "evidence": "第五十五、五十六、五十九、六十二条涉及管理责任不得外包、重要外包书面报告、服务水平协议及三方审核合同。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 20, "page_class": "principle_policy", "disposition": "keep", "evidence": "第六十三、六十五条要求内部审计监测系统控制有效性，结合业务与风险确定审计范围和频率，至少每三年一次全面审计。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 21, "page_class": "concept_definition", "disposition": "keep", "evidence": "人民银行业务领域网络安全事件定义包含人为、网络攻击、漏洞隐患、软硬件故障及不可抗力等因素，结果是对该领域网络或数据造成危害。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 22, "page_class": "mechanism_process", "disposition": "keep", "evidence": "报告流程图区分较大及以上事件事发报告、重大及以上事件事中报告及处置结束后的调查总结报告，以小时和工作日分别计时。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 23, "page_class": "principle_policy", "disposition": "keep", "evidence": "主体责任表要求金融从业机构建立内部应急处置和报告制度，建立事件台账，明确部门和报告责任人，禁止迟报、漏报、谎报或瞒报。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 24, "page_class": "principle_policy", "disposition": "keep", "evidence": "监督管理与法律责任两栏区分人民银行及其分支机构的监督职责和未按规定建制或报告的责任。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 25, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "科技治理评级表区分治理组织架构与对业务发展的专业支持和匹配度，分别考察三道防线和战略、人员、投入等。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 26, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "风险管理评级将体系建设与日常运作分列，检查专职人员、风险评估、监测指标、报告及损失评估处置机制。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 27, "page_class": "fact_metric", "disposition": "keep", "evidence": "审计评级区分风险监督体系与内外部审计，覆盖率考察近三年，整改率与专项审计占比考察近两年。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 28, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "信息安全评级分别考察管理体系和执行力，电子银行防护列在体系完整性中，当年事件及负面影响列在执行力中。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 29, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "开发测试评级考察全生命周期管理及风险控制，包括阶段评审、环境和职责隔离、业务部门参与及投产前批准。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 30, "page_class": "fact_metric", "disposition": "keep", "evidence": "运维评级表列出管理体系和岗位制约等要求，给出服务可用率、应用级监控覆盖率口径。交易成功率分子未明确成功条件，舍弃该公式。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 31, "page_class": "fact_metric", "disposition": "keep", "evidence": "业务连续性评级考察体系与日常运作效果，灾备覆盖率分子要求纳入同城或异地灾备、满足等级并经演练真实接管生产。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 32, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "外包评级表分列组织架构及战略、外包管理、跨境及非驻场外包、重点外包机构四项，涉及尽调、服务监督、国别风险和年度审计。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 33, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "练习第1、2题列出人民银行职能及银监会监管目标的候选项，未给答案或解析。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 34, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "练习第3、4题为监管指引与监管领域的选项罗列，缺少独立理论结论。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 35, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "练习第5、6题为科技治理组织架构与信息安全评级的选择题，未提供解析。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 36, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "练习第7、8题列出业务连续性和外包管理评级备选项，未给判定依据。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 37, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "练习第9、10题关于科技运行维护与系统开发测试评级，仅列题干和备选项。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 38, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "目录切换至第二章海外重点国家地区法规指引介绍。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 39, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "央行模式以马来西亚中央银行和新加坡金融管理局为例，分别列出货币政策与金融机构监管职责。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 40, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "行业监管模式列示法国AMF和卢森堡CSSF的职责，包括规则发布、合规检查及内控监督。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 41, "page_class": "comparison", "disposition": "keep", "evidence": "英国双峰模式图将PRA标为机构监管，将FCA标为行为监管。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 42, "page_class": "comparison", "disposition": "keep", "evidence": "澳大利亚双峰模式下APRA面向金融机构，ASIC负责金融市场监管并关注公平透明。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 43, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "美国“双线多头”图并列相互独立的联邦与州政府监管层面，标注FFIEC确保监管原则一致。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 44, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "环形图列出市场准入、非现场评估、现场检查、监管报告和审慎会议五种常见监管手段。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 45, "page_class": "mechanism_process", "disposition": "keep", "evidence": "市场准入图区分机构准入和业务准入，两类对象经监管审批后开展业务。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 46, "page_class": "mechanism_process", "disposition": "keep", "evidence": "非现场评估图以美国为例展示标准化报表、监督与评级模型分析和部门间数据共享。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 47, "page_class": "mechanism_process", "disposition": "keep", "evidence": "现场检查图显示监管机构可直接检查，也可委托独立第三方到金融机构检查。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 48, "page_class": "mechanism_process", "disposition": "keep", "evidence": "监管报告定义为按既定机制定期或不定期报送科技风险信息，列举德国数据管理、电子银行业务等报备事项。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 49, "page_class": "mechanism_process", "disposition": "keep", "evidence": "审慎会议用于了解管理模式和业务科技发展方向，图列业务上线、重大变更和业务退出。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 50, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "美国信息科技监管章节目录，列出监管体系及机构、IT监管关注领域及附录。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 51, "page_class": "principle_policy", "disposition": "keep", "evidence": "GLBA及衍生指引图以客户信息与记录的安全保密、风险管控和防止未经授权使用为三项防护目标。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 52, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "GLBA安全防护体系环图涵盖风险评估、体系调整、员工培训、控制措施、服务提供商、关键控制测试和董事会职责。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 53, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "FFIEC职责为制定统一原则、标准和联邦检查报表，右栏按领域列出IT检查手册。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 54, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "IT监管重点图按信息安全、网络安全、外包管理及业务连续性管理分栏，分别列出检查主题。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 55, "page_class": "principle_policy", "disposition": "keep", "evidence": "信息科技管理四栏区分董事会监督、管理层指定主管与更新资产、远程连接保护、外包与备用资源安全要求。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 56, "page_class": "principle_policy", "disposition": "keep", "evidence": "开发运维管理分列独立测试、网络连接评估、机房物理安全及变更授权、日志、补丁和文档控制。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 57, "page_class": "comparison", "disposition": "keep", "evidence": "合规管理要求跟踪外部变化并更新计划、报告董事会，审计管理要求独立评估、人员能力与报告质量。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 58, "page_class": "fact_metric", "disposition": "background", "evidence": "截图和圈注说明OCC在2016年工作计划中的监管重点及当时对CAT的预期用途，仅作历史背景。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 59, "page_class": "mixed", "disposition": "keep", "evidence": "CAT介绍图将NIST网络安全框架和FFIEC检查手册联系起来，正文强调固有风险等级和管理成熟度两维匹配。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 60, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "CAT创新级示例含自动化风险预测、威胁情报关联、规则触发响应及保持RTO水平的修复能力。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 61, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "CAT领先级示例含监测网络安全指标支持决策、多来源情报共享以及将经济损失场景用于压力测试。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 62, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "CAT中级示例含绩效基准、集中只读情报库、风险分区、关键功能替代计划和情景演练。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 63, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "CAT发展级示例含董事会年度审批、资产清单更新、风险跟踪和第三方安全事件响应触发机制。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 64, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "CAT基础级示例含年度信息安全报告、客户信息风险评估、事件响应角色和年度恢复测试。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 65, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "IT外包管理图分为外包策略、合同管理、风险与评价管理、供应商管理，提及数据所有权、合同补救和持续监督。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 66, "page_class": "mechanism_process", "disposition": "keep", "evidence": "业务影响分析为连续性计划第一步，识别流程依赖、最大允许故障时间、可接受损失、RTO、RPO及恢复优先级。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 67, "page_class": "mechanism_process", "disposition": "keep", "evidence": "风险评估为连续性计划第二步，通过情景与差距分析检验假设。计划列明启动条件、职责、联络、重置及恢复顺序。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 68, "page_class": "principle_policy", "disposition": "keep", "evidence": "业务连续性演练部分要求企业级计划至少每年测试一次，涵盖第三方及替换设备，事先审阅、事后记录评估和正式报告。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 69, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "欧盟信息科技监管章节目录，含监管体系及机构、IT监管关注领域与监管应对措施。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 70, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "ESFS正文说明分散、多层次的微观和宏观审慎监管框架，列出欧洲监管机构、系统风险委员会、联合委员会和成员国监管机构。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 71, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "三家欧洲监管机构负责欧盟层面微观审慎监管，EBA、ESMA、EIOPA分管银行、证券市场、保险和职业养老金领域。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 72, "page_class": "principle_policy", "disposition": "keep", "evidence": "欧洲系统风险委员会承担宏观审慎监管，任务包括分析信息、风险排序、发布警告与建议、监测后续行动。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 73, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "欧盟IT监管重点图从外包管理、客户信息保护和运营韧性列出主题，分别展开合同与评价、GDPR、ICT风险及事件管理。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 74, "page_class": "principle_policy", "disposition": "keep", "evidence": "欧盟外包管理表区分策略、合同、风险与评价、供应商管理，明确管理层最终责任、分包条件、退出和检查条款。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 75, "page_class": "mixed", "disposition": "keep", "evidence": "GDPR概述区分自然人个人数据处理与流动、欧盟成员国及部分境外实体适用范围。正文与时间线的生效日期不一致，不采日期。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 76, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "GDPR基本原则表列出合法正当透明、目的限制、数据最小化、准确性、存储最小化、完整性与保密性、可归责。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 77, "page_class": "principle_policy", "disposition": "keep", "evidence": "关键要点表并列数据保护官、责任制、隐私影响评估等。只保留职责和评估概念，不采用未标币种的罚款金额。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 78, "page_class": "mechanism_process", "disposition": "keep", "evidence": "责任制要求控制者主动保护个人数据、遵循规则并持有证明文件。生命周期图从恰当收集延伸到保留清理及回顾隐私期望。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 79, "page_class": "principle_policy", "disposition": "keep", "evidence": "同意要求强调主动选择、清晰可辨、不与其他声明捆绑、随时撤回和不同操作独立同意。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 80, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "跨境传输图列举适当保护水平与适当保障措施，后者包括标准合同条款、有约束力公司规则、经批准的行为准则或认证机制。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 81, "page_class": "mechanism_process", "disposition": "keep", "evidence": "泄漏通知图将处理者向控制者报告、控制者按条件通知监管机构与数据主体、维护内部风险登记册分开说明。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 82, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "数据处理者义务图列出书面协议、保护负责人、技术组织保障、隐私影响评估、泄漏通知与监管文档。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 83, "page_class": "comparison", "disposition": "keep", "evidence": "隐私设计强调服务设计阶段仅处理所需数据，默认数据保护强调无需预调、不得额外收集和清楚说明处理方式。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 84, "page_class": "mixed", "disposition": "keep", "evidence": "非欧盟企业适用性说明列出向欧盟境内个人提供产品或服务、监测境内活动等情形，购物行为监控用于举例。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 85, "page_class": "mixed", "disposition": "keep", "evidence": "技术影响表提到审查第三方流程设备与跨境合同、评估用户请求流程和跨系统删除中的同步问题，仅采流程要求。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 86, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "技术影响表列出清楚告知用户权利、个人数据加密与脱敏、在分析中保留人的评价与解释。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 87, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "DORA整体框架列出五大支柱，页下注明四项由金融实体遵循，信息共享机制由欧盟监管当局建立。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 88, "page_class": "mechanism_process", "disposition": "keep", "evidence": "ICT风险管理栏要求纳入全面风险管理体系，列出资产识别、三道防线、风险管理流程、培训和重检报告。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 89, "page_class": "mechanism_process", "disposition": "keep", "evidence": "ICT第三方风险管理涵盖采购前尽调、供应商分级、关键供应商识别报告、合同、退出和中断应急处置。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 90, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "数字运营韧性测试图按ICT安全测试、高级渗透测试和业务连续性管理三项说明。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 91, "page_class": "mechanism_process", "disposition": "keep", "evidence": "ICT事件管理明确识别分类标准、报告流程与时限、重大事件及时报送和持续改进响应能力。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 92, "page_class": "principle_policy", "disposition": "keep", "evidence": "欧盟监管当局建立情报共享机制，鼓励机构与监管互通威胁预警等信息，搭建统一交换渠道。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 93, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "练习第1至4题涉及海外IT监管手段、客户信息保护、灾难恢复和业务连续性策略，只有题干与选项。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 94, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "练习第5、6题关于多个计划的协调和高管参与，没有答案及论证。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 95, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "练习第7、8题列举最终用户参与阶段和风险管理程序备选项，未给解析。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 96, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "练习第9、10题涉及离岸开发及战略计划认定，未陈述独立理论结论。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 97, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "练习第11、12题涉及风险管理输出和电子数据交换环境，仅列题干和候选项。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 98, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "练习第13、14题涉及业务流程分析工具和风险降低机制，未列答案或依据。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 99, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "三章目录突出第三章行内科技合规重点工作。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 100, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "工作机制图列出全程管理、前瞻主动、职责明晰及总行、海外信息中心与中银香港、境外机构科技及内控法律合规部门分工。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 101, "page_class": "mechanism_process", "disposition": "keep", "evidence": "外规内化要求跟踪法规清单、差距分析、风险缓释、重要事项报告，涉及总行配合时需提前正式函报并获得确认。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 102, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "合规遵从图分列合规平台、检查、培训、考核与违规问责，要求按岗位培训并将合规情况纳入考核评价。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 103, "page_class": "mechanism_process", "disposition": "keep", "evidence": "配合检查图分列事前准备、事中应对和事后总结，另列非现场材料审阅与境外赴总行检查的前提和沟通要求。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 104, "page_class": "mechanism_process", "disposition": "keep", "evidence": "问题整改图区分收文后20个工作日计划报送、报告发送后3个月和6个月的整改率、月度进展报送和两级验证。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 105, "page_class": "principle_policy", "disposition": "keep", "evidence": "监管报告要求维护清单及台账，报送内容由本机构分管信息科技的管理层人员审批，向监管报告的科技事项同步报备总行。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 106, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "制度建设图列出合规性、全面性、结构性、适用性四项建设原则及分级、分类、分层三个管理维度。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 107, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "分级管理金字塔以治理、管理、执行三层展示纲要政策、管理办法、实施细则、内部规定四级制度的定位和命名。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 108, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "分类管理树覆盖科技治理、科技管理、开发建设、运行维护、风险安全五个领域，风险安全类下分四个子类。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 109, "page_class": "comparison", "disposition": "keep", "evidence": "分层管理图区分横向制度的跨领域总体管控和纵向制度的单领域执行，横向要求须纳入相关纵向条款。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 110, "page_class": "principle_policy", "disposition": "keep", "evidence": "制度架构管控表列出体系化管理、分级建设、不重不漏、先横后纵四条原则，明确上下级与同一分级下制度的衔接方式。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-012", "page": 111, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "课件末页为致谢，无授课内容。", "prompt_version": "admission-gate-v1.0"}
