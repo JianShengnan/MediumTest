@@ -1,0 +1,83 @@
+{"unit_id": "u-032", "page": 1, "page_class": "cover", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "银河麒麟高级服务器操作系统高级培训封面与培训日期。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 2, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "目录列出网络管理、远程管理、进程与服务、Shell 脚本、内核五部分。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 3, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "网络管理章节标题。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 4, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "网络接口命名策略表按板载设备、PCI 插槽、PCI 总线、MAC 地址及传统方式区分以太网接口。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 5, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "仅列查看网络连接所用的两条命令。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 6, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "演示修改引导配置、重建配置文件与重启以更改网卡名称。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 7, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "常用网络配置文件按本地静态解析、服务端口、DNS 地址、网卡配置区分用途。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 8, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "添加、删除及显示网络连接的命令和参数示例。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 9, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "示例逐项设置地址、网关、DNS 和自动连接并激活网卡。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 10, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "连通性测试命令、发包数量选项及指定地址的回显。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 11, "page_class": "mixed", "disposition": "keep", "evidence": "网卡配置文件内容页说明每张网卡有对应的配置文件，文件保存网络参数，仅保留这种对应关系。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 12, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "远程管理 Linux 主机章节标题。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 13, "page_class": "other", "disposition": "background", "evidence": "以机房或云端服务器的远程控制需求引入 SSH，未给出结论。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 14, "page_class": "concept_definition", "disposition": "keep", "evidence": "SSH 引入页介绍字符界面远程登录、远程复制、传输加密和压缩。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 15, "page_class": "mixed", "disposition": "keep", "evidence": "SSH 协议提供安全 Shell 环境，OpenSSH 的服务名称为 sshd，排除软件包版本回显。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 16, "page_class": "comparison", "disposition": "keep", "evidence": "快递比喻区分协议规则、软件实现和负责监听及处理连接请求的守护进程。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 17, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "列出 SSH 客户端指定用户及服务器的命令写法。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 18, "page_class": "step_by_step_operation", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "课堂演示远程登录、创建文件、退出会话及查看记录。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 19, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "远程复制工具的命令语法与本地、远端路径顺序。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 20, "page_class": "step_by_step_operation", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "课堂练习展示两台机器间的文件复制和结果查看。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 21, "page_class": "ui_screenshot", "disposition": "reject", "reject_reason": "UI_SCREENSHOT", "evidence": "远程登录工具清单、客户端界面及传输命令提示。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 22, "page_class": "step_by_step_operation", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "按顺序演示双网卡绑定、地址设置、激活和查看结果，附终端截图。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 23, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "课堂练习按连接标识符删除两条连接并查看结果。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 24, "page_class": "step_by_step_operation", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "课堂练习创建聚合网卡、查看配置文件并依次添加成员。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 25, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "演示设置聚合网卡地址及查看激活后的状态和详细信息。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 26, "page_class": "step_by_step_operation", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "逐条演示 team 连接的创建、地址设置与激活。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 27, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "登录用户和登录记录查询、端口查看及网卡管理命令清单。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 28, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "服务管理章节标题。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 29, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "进程树命令的选项和进程编号回显示例。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 30, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "进程快照命令格式与组合选项说明。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 31, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "进程快照示例，逐列标注回显中的用户、进程编号及资源等字段。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 32, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "进程动态排名命令的刷新、用户选项和交互界面截图。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 33, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "按进程名、用户等条件检索进程的命令和选项列表。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 34, "page_class": "step_by_step_operation", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "课堂命令练习涉及查看与排序进程、后台任务及终止进程。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 35, "page_class": "mixed", "disposition": "keep", "evidence": "systemd 是系统与服务管理器，支持开机并行启动服务并处理依赖，剔除目录和回显。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 36, "page_class": "mixed", "disposition": "keep", "evidence": "服务管理表区分重启与不终止服务重新加载配置、当前服务状态与开机自启，仅抽概念区别。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 37, "page_class": "comparison", "disposition": "keep", "evidence": "时间同步服务对比指出时钟控制算法不同，比较间歇访问、网络拥堵与时钟速率突变时的表现。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 38, "page_class": "step_by_step_operation", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "时间同步服务的安装、重启、状态查看及开机自启设置练习。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 39, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "Shell 脚本章节标题。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 40, "page_class": "concept_definition", "disposition": "keep", "evidence": "Shell 定义与分层示意图展示用户、外围应用、命令行解释器、系统内核及计算机硬件之间的关系。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 41, "page_class": "comparison", "disposition": "keep", "evidence": "交互式命令行与非交互式脚本在人工干预、预先设计、批量执行与后台运行方面的差异。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 42, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "切换登录 Shell 的命令及部分系统默认 Shell 路径示例，取决于环境。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 43, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "Bash 基本特性清单包括命令补全、历史、别名、标准输入输出、重定向和管道。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 44, "page_class": "step_by_step_operation", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "演示新建文本文件、添加脚本语句和执行权限的三步练习。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 45, "page_class": "mixed", "disposition": "keep", "evidence": "规范脚本构成区分解释器声明、注释和可执行语句，排除示例文件路径和编辑命令。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 46, "page_class": "mixed", "disposition": "keep", "evidence": "脚本路径作为命令名或作为参数是两种执行方式，前者要求执行权限，排除具体调用写法。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 47, "page_class": "mixed", "disposition": "keep", "evidence": "调试途径包括观察输出和报错、使用调试模式、在疑点输出信息，排除命令及回显。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 48, "page_class": "mixed", "disposition": "keep", "evidence": "变量定义注意事项说明字符范围、开头限制、大小写区分与已有变量重新赋值规则。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 49, "page_class": "mixed", "disposition": "keep", "evidence": "变量引用示例说明变量名可能与相邻字符混淆，可用花括号界定名称边界。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 50, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "变量分类表按用途区分环境变量、位置变量、预定义变量、自定义变量。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 51, "page_class": "mixed", "disposition": "keep", "evidence": "环境变量页列出工作目录、路径、用户、主目录等变量示例，排除配置路径和查看命令。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 52, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "预定义变量表列出进程或脚本名、进程号和命令返回状态，并区分零与非零状态。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 53, "page_class": "mixed", "disposition": "keep", "evidence": "位置变量按序号保存脚本执行时提供的命令行参数，排除终端调用示例。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 54, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "用位置变量传递用户名的账户管理脚本练习，无新增分类结论。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 55, "page_class": "mixed", "disposition": "keep", "evidence": "扩展赋值对比双引号、单引号和反撇号，对变量扩展和使用命令输出作区分。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 56, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "从标准输入读值的命令格式、提示信息与超时选项。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 57, "page_class": "comparison", "disposition": "keep", "evidence": "课件按作用范围区分当前 Shell 内有效的局部变量和可供新启动子 Shell 使用的已导出变量。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 58, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "用同一变量导出前后的终端回显演示上一页的作用范围。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 59, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "整数四则运算和取余的分类表区分加减乘、整除及求模。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 60, "page_class": "mixed", "disposition": "keep", "evidence": "算术表达式以计算结果替换自身，内部引用变量可省略变量引用前缀，排除终端示例。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 61, "page_class": "mixed", "disposition": "keep", "evidence": "简写与完整表达式对照表展示自增、自减及复合赋值对变量值的影响。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 62, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "字符串测试表将空值判断和对该条件取反对应到空与非空。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 63, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "双字符串比较表区分字符串相同与不相同两个条件。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 64, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "整数比较表列出等于、不等于、大于等于、小于等于、大于、小于六种关系。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 65, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "文件状态测试表区分存在性、目录与普通文件类型，以及读、写、执行权限。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 66, "page_class": "comparison", "disposition": "keep", "evidence": "逻辑分隔表说明逻辑与要求所有条件成立，逻辑或要求至少一个条件成立。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 67, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "课堂示例以用户与目录判断、目录不存在时创建目录演示条件组合。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 68, "page_class": "mechanism_process", "disposition": "keep", "evidence": "单分支示意图说明条件成立才执行相应序列，否则跳过。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 69, "page_class": "mechanism_process", "disposition": "keep", "evidence": "双分支示意图给出条件成立与不成立时分别执行的两个序列。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 70, "page_class": "mechanism_process", "disposition": "keep", "evidence": "多分支示意图用成绩分档说明按不同条件选择不同执行序列。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 71, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "猜数字脚本示例演示条件分支，无新增理论结论。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 72, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "for 循环章节标题。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 73, "page_class": "mechanism_process", "disposition": "keep", "evidence": "列表式循环图将收件人列表与逐项发送邮件对应，展示变量依次取值与重复执行。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 74, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "两个课堂示例分别批量创建用户和重复输出文本。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 75, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "猜数字循环脚本课堂练习，未提供独立的一般性流程说明。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 76, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "内核模块与参数章节标题。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 77, "page_class": "concept_definition", "disposition": "keep", "evidence": "内核模块可按需动态加载，能单独编译但须在内核中运行，并具有较高权限。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 78, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "以具体驱动为例演示查看、卸载、加载模块及检查结果的命令与回显。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 79, "page_class": "concept_definition", "disposition": "keep", "evidence": "课件以可插拔组件和调节旋钮类比内核模块与参数，运行时调整可调参数能够改变系统行为。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 80, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "课堂练习修改指定内核参数并观察网络请求响应，含配置值和命令回显。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 81, "page_class": "mixed", "disposition": "keep", "evidence": "课堂练习说明保存持久配置与当前内核加载新值有区别，剔除命令、路径及参数值。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 82, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "常用参数表按网络性能、内存优化、文件系统、系统限制、路由转发分组，仅保留作用分类。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-032", "page": 83, "page_class": "step_by_step_operation", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "随堂实操测验要求创建目录、备份文件、编写脚本及设置网络与双网卡绑定。", "prompt_version": "admission-gate-v1.0"}
