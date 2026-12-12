@@ -1,0 +1,70 @@
+{"unit_id": "u-059", "page": 1, "page_class": "cover", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "网络安全基础课程封面。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 2, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "目录突出网络安全态势分析。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 3, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "图中将网络安全法、数据安全法和个人信息保护法并列为网络安全法治体系的三驾马车。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 4, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "国家网络和数据安全要求表按法律、行政法规、部门规章分组，区分各自的规范对象。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 5, "page_class": "mixed", "disposition": "keep", "evidence": "时间线说明等级保护扩展场景及密码、数据、个人信息保护的不同侧重，不取版本和修订日期。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 6, "page_class": "principle_policy", "disposition": "keep", "evidence": "安全态势分析给出四个风险假设，区分未发现漏洞、已知未修补漏洞、系统可能已受侵及内部人员风险。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 7, "page_class": "mixed", "disposition": "keep", "evidence": "平台化降低攻击门槛，普通员工可能成为风险入口，课件强调全员安全意识。不抽攻击操作细节。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 8, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "图中按窃密和洗钱两个环节说明黑色产业链分工及个人信息风险，不取具体犯罪方法。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 9, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "以特定赛事期间的监测报告举例，事件统计不作一般规则。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 10, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "以特定机构的事件通报和时间线说明影响，未给出通用管理标准。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 11, "page_class": "other", "disposition": "background", "evidence": "围绕国际冲突举例分析态势，阶段性研判仅作背景。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 12, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "目录高亮我行网络安全管理情况。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 13, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "集团治理图列明数字金融委员会、金融科技部、科运中心、软件中心以及各机构的职责。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 14, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "信息安全制度体系图按信息安全、制度合规、生产管理和网络管理团队列示职责领域，忽略修订年份。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 15, "page_class": "principle_policy", "disposition": "keep", "evidence": "集团运营以一体管控、协同联动、守土尽责、共同参与为原则，实行统一管理、分级运营。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 16, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "协同机制分为集团科技体系协同和业务科技协同，后者区分第一责任人、分管成员、牵头团队和联络员。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 17, "page_class": "mechanism_process", "disposition": "keep", "evidence": "工作界面图连接内部制度合规、架构管理、系统与应用、科技资源及外部监管、专业支持机构。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 18, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "技术架构图将安全技术和安全运营并列，三角图标明安全能力点由安全组件、安全服务和安全解决方案实现。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 19, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "物理安全组件管理示例按生命周期划分管理、建设、运营、运维等角色，采用制度明确的分工原则。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 20, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "目录高亮重点制度与管理要求解读。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 21, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "安全开发管理章节引导页，预告开发和测评两项制度。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 22, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "安全开发管理办法从管理原则、开发方式、保护级别与安全场景四栏提出要求。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 23, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "图中明确所有产品的安全基础要求，另按八种场景列扩展要求，特别注明大数据场景的排除范围。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 24, "page_class": "mechanism_process", "disposition": "keep", "evidence": "开发生命周期图将需求、设计、编码、测试、运维阶段分别关联安全职责。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 25, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "开发保障分为环境、资产、终端和基线管理，明确开发与生产隔离、源代码文档管理及基线要求。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 26, "page_class": "concept_definition", "disposition": "keep", "evidence": "安全测评定义和方式表对比代码、配置、应用、移动应用及供应链等测评对象。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 27, "page_class": "comparison", "disposition": "keep", "evidence": "阶段对照图区分开发阶段六类测评和运行阶段两类测评，明确总行科技体系的对应中心。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 28, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "范围表说明中心和各机构的测评职责，明确外包产品源代码受限时的证明材料和供应链检测要求。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 29, "page_class": "principle_policy", "disposition": "keep", "evidence": "测评管理要求从风险控制、工具和服务三方面规定生产环境限制、职责分工及外聘条件。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 30, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "网络安全事件管理章节过渡页。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 31, "page_class": "fact_metric", "disposition": "reject", "reject_reason": "VOLATILE_FACT", "evidence": "时间线比较制度版本及即将发布的修订稿，状态具有时效性。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 32, "page_class": "principle_policy", "disposition": "keep", "evidence": "正文列出五个定级维度、五个事件级别、多维按最高级别定级及生产故障并行定级要求。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 33, "page_class": "comparison", "disposition": "keep", "evidence": "分级标准表逐列对应一级至五级，末列给出未达到前四级标准的待观察事件范围。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 34, "page_class": "mechanism_process", "disposition": "keep", "evidence": "行内报告明确事发单位是责任主体，列出分层首报、持续更新、处置结束后同步报告及证据留存要求。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 35, "page_class": "principle_policy", "disposition": "keep", "evidence": "监管报告遵循谁监管向谁报，区分首报、正式报告和同步报备，明确数据泄露的特别要求。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 36, "page_class": "principle_policy", "disposition": "keep", "evidence": "网络安全事件管理办法区分应急处置后的复盘与调查，明确时限、参与限制、供应商责任通报和考核依据。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 37, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第三章商密与等级保护过渡页。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 38, "page_class": "concept_definition", "disposition": "keep", "evidence": "密码定义强调特定变换、加密保护与安全认证，图示将静态口令和密码区分并列出算法、密钥、数字签名及证书。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 39, "page_class": "comparison", "disposition": "keep", "evidence": "算法分类图比较对称密码、非对称密码和杂凑算法，说明分组与流密码的处理单位。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 40, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "常用商用密码算法表列出 SM2、SM3、SM4 和 ZUC 的类型与用途，仅取分类明确的条目。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 41, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "密码分类按保护对象及最高密级区分核心密码、普通密码和商用密码。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 42, "page_class": "mechanism_process", "disposition": "keep", "evidence": "行内商用密码工作要求提出三同步一评估，时间轴区分建设前方案评估、上线前系统评估及运营期评估。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 43, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "商用密码应用安全性评估体系图列总体、功能、技术及管理要求，细分技术和管理两个测评域。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 44, "page_class": "concept_definition", "disposition": "keep", "evidence": "等级保护核心概念页从保护对象、重要程度及受损危害说明分等级保护和分等级监管。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 45, "page_class": "mechanism_process", "disposition": "keep", "evidence": "发展历程图区分等保早期、等保 2.0 及后续变化，保留保护对象扩展和新技术纳入，不采纳时效性细则。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 46, "page_class": "mechanism_process", "disposition": "keep", "evidence": "五步法依次列出定级与备案、建设整改、等级测评、监督检查、持续改进。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 47, "page_class": "mixed", "disposition": "keep", "evidence": "定级依据包含受侵害的客体及危害程度，流程从确定对象到定级报告，备案列示主要材料，不取页内时点不一致的表述。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 48, "page_class": "comparison", "disposition": "keep", "evidence": "建设整改同时覆盖技术与管理，等级测评检查安全控制措施是否落实且有效，仅保留稳定职责与范围。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 49, "page_class": "principle_policy", "disposition": "keep", "evidence": "监督检查关注问题整改和措施有效性，持续改进强调常态自查、策略动态优化和持续运营。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 50, "page_class": "principle_policy", "disposition": "keep", "evidence": "趋势页概括数据全生命周期管理、分类分级防护及新技术的针对性安全增强要求，排除标准实施日期。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 51, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第四章信息系统数据安全保护过渡页。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 52, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "外部监管要求图按法律法规、行政规章、监管要求与标准规范四方面组织，排除文件年份与发布机构细节。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 53, "page_class": "principle_policy", "disposition": "keep", "evidence": "法律法规部分概括数据分类分级保护、安全审查、风险评估与监测预警，以及数据处理者责任。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 54, "page_class": "principle_policy", "disposition": "keep", "evidence": "数据出境部分强调事前评估与持续监督相结合、风险自评估与安全评估相结合，排除可能变动的申报门槛。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 55, "page_class": "principle_policy", "disposition": "keep", "evidence": "银行保险机构数据安全管理要求强调业务部门责任、分类分级、全生命周期保护与风险监测处置。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 56, "page_class": "principle_policy", "disposition": "keep", "evidence": "人民银行业务领域部分涉及业务部门责任、业务数据分类分级、各处理环节防护和事件管理。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 57, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "标准规范页列金融数据分级、个人金融信息保护及金融数据生命周期三项重点，右图区分要求、指南和评估。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 58, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "数据分类分级图从业务关联性、敏感性、可用性分类，给出五类敏感性与核心、重要、一般数据间的映射。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 59, "page_class": "mechanism_process", "disposition": "keep", "evidence": "业务管控图按收集、传输、存储、使用、加工、删除销毁六个环节列出不同保护要求。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 60, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "技术管控机制涵盖数据处理技术管理策略、系统与网络安全、数据安全措施、风险隔离监测及新兴技术管理。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 61, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第五章供应链管理过渡页。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 62, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "IT 供应链风险图分为断供断服、技术故障、安全缺陷和数据泄露四类，并说明对业务连续性等方面的影响。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 63, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "罗列网络攻击及断供断服的历史案例，无新增一般性管理要求。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 64, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "以服务故障、设备故障和数据泄露个案说明影响，未新增独立管理结论。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 65, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "行内 IT 供应链安全管理图把监管要求整合为组织保障及制度建设、供应商、外部人员、产品及应用安全、应急响应和演练五个领域。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 66, "page_class": "principle_policy", "disposition": "keep", "evidence": "职责分工页列总行金融科技部、各级信息科技部门、信息科技运营中心、软件中心及各级需求部门职责。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 67, "page_class": "principle_policy", "disposition": "keep", "evidence": "供应商管理要求分别规定准入尽调、履约评价、不良行为报告及现场和非现场检查。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 68, "page_class": "principle_policy", "disposition": "keep", "evidence": "外部人员、产品及服务管理涉及关基访问权限与背景审查、软件开发安全及开源清单审核、日常安全管理。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 69, "page_class": "principle_policy", "disposition": "keep", "evidence": "供应链应急预案覆盖网络攻击、技术故障与断供断服，另规定预案分工、演练频次与事件报告。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-059", "page": 70, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "课程致谢页。", "prompt_version": "admission-gate-v1.0"}
