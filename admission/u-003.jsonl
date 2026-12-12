@@ -1,0 +1,62 @@
+{"unit_id": "u-003", "page": 1, "page_class": "cover", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "《数字金融建设》封面与授课部门。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 2, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "理解与认识、方法与路径、实践案例分享三部分目录。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 3, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第一部分理解与认识过渡页。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 4, "page_class": "principle_policy", "disposition": "keep", "evidence": "对照栏将实体经济与数字经济融合列入体制机制建设，把数字化、网络化、智能化及激活数据要素潜能列入数字中国建设。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 5, "page_class": "principle_policy", "disposition": "keep", "evidence": "中央金融工作会议部分列举科技、绿色、普惠、养老、数字金融五篇大文章。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 6, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "监管要求时间线列出银行业保险业数字化转型的五个工作领域，以及数字金融行动方案的两项关键驱动。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 7, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "规划解读中推进数字中国建设包括算力算法数据供给、数智技术赋能和发展生态。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 8, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "实施方案将工作任务分为治理、服务、新技术、数据要素、风险、监管转型六组。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 9, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "行动方案按机构转型、重点服务、发展基础、治理、组织保障列出五方面行动。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 10, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "小结归纳数字金融内涵、数字化经营与运营、数据资源的生产要素属性，展示场景与业务、科技、数据的融合。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 11, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "场景金融图列出 G、B、C 三端和四条链，随后区分新技术手段与风险防控底线。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 12, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第二部分方法与路径过渡页。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 13, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "集团规划体系区分数字金融与科技两类专项规划，分别聚焦业务赋能和科技能力。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 14, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "数字金融规划框架按形势分析、总体目标和工作任务展开，任务部分列六大领域。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 15, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "行动方案层次图将治理机制放在顶层，科技和数据置于基础层，运营和业务经营置于应用层，另列风控与强化支撑。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 16, "page_class": "mixed", "disposition": "keep", "evidence": "科技能力建设四栏列出算力布局、架构转型、新技术应用与产出效能。略去服务器数量及交付周期。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 17, "page_class": "comparison", "disposition": "keep", "evidence": "数据能力图分为深化数据治理和深化数据应用，展示归仓、监管统计、质量管控和四类应用。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 18, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "数字化运营分为运营体系、智能渠道、远程线上渠道、集约化运营和财务与资产负债管理五方面。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 19, "page_class": "mixed", "disposition": "keep", "evidence": "服务能力图区分公司、个金、金市和数币应用的工作重点。客户规模与市场份额不入题。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 20, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "全球化综合化支撑表列出跨境、境外线上、全球化与综合化科技支持、同业科技输出五项安排。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 21, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "风险与安全按安全生产、网络安全、智能风控、反诈与监管合规四块组织工作。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 22, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "评估指标体系由一套指标框架、一套管理流程、一个支撑系统组成，分别给出分级、职责和系统功能。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 23, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "评估框架明确重点领域、关键指标、指标实例三个层次，图中标出六领域及可比口径。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 24, "page_class": "mixed", "disposition": "keep", "evidence": "发展历程中的调研要求明确小步快跑、分行先行先试及月度跟踪与季度成效反馈，略去调研行程。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 25, "page_class": "mechanism_process", "disposition": "keep", "evidence": "整体策略图按总行管总、中心主建、分行主战划分职责，展示分行探索到复制推广的循环。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 26, "page_class": "mixed", "disposition": "keep", "evidence": "成效页右栏归纳制度保障、成果挖掘、基层反馈和总行平台建设四类长效机制。个别案例数据不取。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 27, "page_class": "mixed", "disposition": "keep", "evidence": "解决数据需求的措施包括授权机制、外部来源、资源管理、数据产品赋能，另列系统接口开放。忽略临时数量。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 28, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "工作思路分为提质、扩面、强基，提质栏列出应用监测到效果评估的全生命周期机制。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 29, "page_class": "mechanism_process", "disposition": "keep", "evidence": "推广清单梳理图展示成果库、分行征集、条线筛选和专题会确定，另列境外问卷调研。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 30, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "集中研讨列出各机构项目清单和当年数量，未提出新的筛选规则。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 31, "page_class": "fact_metric", "disposition": "review", "evidence": "页首写整合后有效问题59项，八栏条数相加为76，未交代去重对应关系，数量待核实。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 32, "page_class": "mechanism_process", "disposition": "keep", "evidence": "三栏列明运营模式、条线姿态、分行角色的变化，运营模式中给出从征集到推广的流程。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 33, "page_class": "principle_policy", "disposition": "keep", "evidence": "分行经验强调战略授权与资源统筹、业务主导的协同变革以及长期迭代。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 34, "page_class": "mechanism_process", "disposition": "keep", "evidence": "数据业务化图展示整合内外部数据、建设本地标签和运用简明模型，区分专家规则与机器学习。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 35, "page_class": "mixed", "disposition": "keep", "evidence": "对公与个金案例展示众包及分层运营，流程图归纳策略设计、审核、内容准备、渠道触达与反馈。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 36, "page_class": "mixed", "disposition": "keep", "evidence": "业务与科技融合分为共同研讨需求、协同推进和业务人员轻开发，剔除案例人数与工具操作。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 37, "page_class": "mixed", "disposition": "keep", "evidence": "人才评价图将人才分类、能级、积分和激励联系起来，区分管理与专业序列，忽略金额与人数。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 38, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "创新管理框架标出两条主线、一个循环、三大支柱、一个平台和多级创新主体。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 39, "page_class": "mixed", "disposition": "keep", "evidence": "创意在线平台图展示三链条、两体系、一视图与移动端、PC端，忽略访问统计。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 40, "page_class": "mechanism_process", "disposition": "keep", "evidence": "创新研发管理分费用、计划、项目、评价，列出筛选维度及自评价、后评价的分工。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 41, "page_class": "principle_policy", "disposition": "keep", "evidence": "创新基地采取总行主管、分行主战，将总行主导创新与基层自发创新结合。基地清单仅作示例。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 42, "page_class": "mechanism_process", "disposition": "keep", "evidence": "揭榜挂帅工作模式由总行集中组织，流程从靶向重点问题、全域赛马到整合推广。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 43, "page_class": "principle_policy", "disposition": "keep", "evidence": "目标原则图区分三项总体目标和需求导向、公开透明、守正创新三组实施原则。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 44, "page_class": "fact_metric", "disposition": "background", "evidence": "历届活动侧重点及成果数字用于交代演进背景，届次和实时进度不出题。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 45, "page_class": "mechanism_process", "disposition": "keep", "evidence": "实施流程图列出榜单甄选、张榜招贤、集中攻坚、验收评审、奖励发放及对应任务。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 46, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "历届优秀成果清单与阶段占比，未新增通用工作机制。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 47, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第三部分实践案例分享过渡页。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 48, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "主要领域示意图区分对外服务客户与对内提升经营管理能力，分别对应营销、渠道、产品以及运营、风控。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 49, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "营销按用户识别、触达、转化、监测展开，渠道强调体验与协同，产品围绕需求和场景设计。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 50, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "数字化运营从业务痛点出发结合机制与技术，风控框架列出组织、队伍和应用服务、模型、工具、数据底座。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 51, "page_class": "mixed", "disposition": "keep", "evidence": "对公营销案例将客户定位、工作效率和经营管理问题对应到客户画像、模型和报告自动化；阶段业绩不取。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 52, "page_class": "mixed", "disposition": "keep", "evidence": "外汇客群经营以数据、模型、产品为基础，分解为定位客户、刻画客户和精准触达三个问题。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 53, "page_class": "mixed", "disposition": "keep", "evidence": "手机银行案例区分体验、智能、开放、特色四项服务设计维度。剔除版本与活跃客户统计。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 54, "page_class": "mixed", "disposition": "keep", "evidence": "企业管家产品框架用一站式服务整合中小企业人财事管理与代发薪服务，略去用户数据和界面。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 55, "page_class": "comparison", "disposition": "keep", "evidence": "跨境电商产品按境内支付机构、境外支付机构和平台直联三种合作关系区分，未取规模与奖项。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 56, "page_class": "mixed", "disposition": "keep", "evidence": "网点线上运营图将服务拆为预约、前移、融入，右侧统计和界面不作考点。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 57, "page_class": "mixed", "disposition": "keep", "evidence": "交接数字化案例将用户、角色、物品归于参数管理，另列交接管理与数据管理，不取具体操作。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 58, "page_class": "mixed", "disposition": "keep", "evidence": "授信预警案例给出风险四早要求与覆盖贷前、贷中、贷后的管理体系，不取系统规模和成效数字。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 59, "page_class": "mixed", "disposition": "keep", "evidence": "关联关系传染模型识别风险传导逻辑、路径及范围，由单个企业拓展到组合层面，留出界面和推广名单。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 60, "page_class": "principle_policy", "disposition": "keep", "evidence": "总结图区分业务为纲、科技赋能、总分协同，分别列明需求与价值、服务与支撑、总行与分支机构职责。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 61, "page_class": "other", "disposition": "background", "evidence": "结束语概括守正创新和业数技融合，重申服务改进目标，未提出新的判断标准。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-003", "page": 62, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "行标结束页。", "prompt_version": "admission-gate-v1.0"}
