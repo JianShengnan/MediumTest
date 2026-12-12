@@ -1,0 +1,51 @@
+{"unit_id": "u-033", "page": 1, "page_class": "cover", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "MQ 运维分享封面及授课部门。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 2, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "议程列出基础概念、消息流转模型、典型故障、排障思路。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 3, "page_class": "concept_definition", "disposition": "keep", "evidence": "IBM MQ 作为消息中间件以消息形式传输各类数据并连接不同平台。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 4, "page_class": "concept_definition", "disposition": "keep", "evidence": "消息页区分消息描述符和应用程序数据，并对比持久性与非持久性消息的记录方式。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 5, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "队列页说明本地存储、远程映射、临时待发及无法投递四种用途。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 6, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "通道页列出发送、接收、集群通道和连接客户程序与队列管理器的双向 MQI 通道。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 7, "page_class": "concept_definition", "disposition": "keep", "evidence": "队列管理器是管理 MQ 对象并为应用提供服务的基本单元，同一操作系统可部署多个。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 8, "page_class": "concept_definition", "disposition": "keep", "evidence": "监听器为队列管理器提供 TCP 端口，远端通过该端口建立通信链路。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 9, "page_class": "comparison", "disposition": "keep", "evidence": "常见架构页比较本地存储和共享存储方案，说明集群网关、成员的职责与消息分发方式。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 10, "page_class": "comparison", "disposition": "keep", "evidence": "网关多实例图展示 GPFS 共享文件系统、一主一备、自动切换及两个对外 IP。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 11, "page_class": "comparison", "disposition": "keep", "evidence": "网关 HA 图展示 Linux HA 控制主备切换，成员分节点部署，对外提供一个虚拟 IP。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 12, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "队列管理器及配置文件参数的默认值与建议值表，含平台相关取值。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 13, "page_class": "mixed", "disposition": "keep", "evidence": "队列参数表区分死信队列与应用队列的默认持久性策略，排除具体配置项写法与参数值。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 14, "page_class": "mechanism_process", "disposition": "keep", "evidence": "点对点图给出远程队列到传输队列、收发通道及目标本地队列的链路，并用同色标出对应关系。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 15, "page_class": "mechanism_process", "disposition": "keep", "evidence": "集群对集群图展示应用直连发送网关、发送侧成员不参与的路径。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 16, "page_class": "mechanism_process", "disposition": "keep", "evidence": "另一幅集群流转图展示发送侧成员参与转交，接收网关将消息分发至成员本地队列。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 17, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "网关节点上定义远程队列、发送通道及传输队列的配置命令。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 18, "page_class": "mixed", "disposition": "keep", "evidence": "接收关系区分网关上的接收通道和各成员上的本地接收队列，排除配置命令及参数值。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 19, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "监控清单含队列管理器及通道状态、堆积数、活跃连接数、死信变化和日志关键字。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 20, "page_class": "mixed", "disposition": "keep", "evidence": "课件将队列管理器运行、备用、正常结束等状态与异常结束等告警状态分组，排除查询命令和回显。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 21, "page_class": "mixed", "disposition": "keep", "evidence": "通道运行状态页将运行和非活动状态排除在该项告警外，标示重试和绑定状态示例。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 22, "page_class": "mixed", "disposition": "keep", "evidence": "队列堆积告警阈值需定制，系统队列的豁免规则保留集群传输队列这一例外。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 23, "page_class": "mixed", "disposition": "keep", "evidence": "活跃连接监控要求将当前连接数与活跃通道上限比较，并按实际需求设告警阈值。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 24, "page_class": "mixed", "disposition": "keep", "evidence": "定期记录死信队列堆积数，比较前后差值，增加则告警，排除命令和采样参数。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 25, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "日志监控表按关键字关联告警等级与事件解释，覆盖日志、队列、通道、集群等异常。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 26, "page_class": "other", "disposition": "background", "evidence": "日志关键字更新页只列部分告警码和等级并以省略号表示后续内容，作为变更背景保留。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 27, "page_class": "mixed", "disposition": "keep", "evidence": "传输队列触发设置错误会影响发送通道自动启动，但已启动时仍可传输。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 28, "page_class": "mixed", "disposition": "keep", "evidence": "多实例切换案例中 MQ 进程正常而应用仍报错，启示强调单独确认应用连接。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 29, "page_class": "mixed", "disposition": "keep", "evidence": "应用假活或配置错误导致消息无法消费、队列持续堆积，投产后应关注堆积告警。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 30, "page_class": "mixed", "disposition": "keep", "evidence": "发送与接收通道依靠序列号保证顺序，序列号不匹配可引起重试及上游积压，排除处置命令。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 31, "page_class": "mixed", "disposition": "keep", "evidence": "超长且不允许分段的消息无法投递，课件要求协调上下游涉及的通道与队列的长度限制。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 32, "page_class": "mixed", "disposition": "keep", "evidence": "最大消息长度受队列管理器、死信队列、集群传输队列及集群通道限制，仅提取涉及的对象。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 33, "page_class": "mixed", "disposition": "keep", "evidence": "最大消息长度还涉及服务通道、网关收发通道和传输队列、成员接收队列，排除修改命令与生效步骤。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 34, "page_class": "mixed", "disposition": "keep", "evidence": "案例分析指出非持久消息在缓冲区填满后可溢出到磁盘，受磁盘 I/O 影响而处理变慢。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 35, "page_class": "mixed", "disposition": "keep", "evidence": "三级跳架构迁移案例强调应用静止后再变更，否则未决消息可能阻塞后续传输。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 36, "page_class": "mixed", "disposition": "keep", "evidence": "非稳定版本故障的启示要求管理软件生命周期、升级至稳定版本并在升级前充分测试。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 37, "page_class": "mechanism_process", "disposition": "keep", "evidence": "排障图从堆积量不减或增加出发，分传输队列、本地队列两路，磁盘缓慢为共同原因。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 38, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "排障表将系统、本地、传输、死信队列分别对应常见原因或处理原则。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 39, "page_class": "mixed", "disposition": "keep", "evidence": "本地队列排查区分快速归零与波动或持续增多，并要求关注应用连接、处理性能与容量，排除命令。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 40, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "演示查询堆积的传输队列，圈出示例队列名称与当前深度。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 41, "page_class": "mixed", "disposition": "keep", "evidence": "案例说明对应通道不通会导致消息积压在传输队列，排除测试命令与地址。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 42, "page_class": "step_by_step_operation", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "演示环境迁移后停通道、替换目标地址的操作。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 43, "page_class": "config_or_command", "disposition": "reject", "reject_reason": "ENV_CONFIG", "evidence": "示例通道重启后状态和传输队列深度的命令回显。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 44, "page_class": "mixed", "disposition": "keep", "evidence": "运行状态下仍可能传输异常，频繁断连和严重丢包会影响消息提交，大报文还应关注大包丢失。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 45, "page_class": "mixed", "disposition": "keep", "evidence": "传输队列堆积还可能涉及未决消息，需结合队列提交情况和通道未决状态判断，仅保留可辨认的判断依据。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 46, "page_class": "mixed", "disposition": "keep", "evidence": "死信排查需确认数量及消息进入死信的时间、原因，排除命令和字段检索。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 47, "page_class": "mixed", "disposition": "keep", "evidence": "死信时间示例显示换算北京时间需加八小时并考虑跨日，排除截图字段及具体日期。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 48, "page_class": "step_by_step_operation", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "展示从转储数据截取八位数字、按平台处理字节顺序并查询错误码的操作。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 49, "page_class": "example_dump", "disposition": "reject", "reject_reason": "EXAMPLE_ONLY", "evidence": "演示查询某接收队列未找到并推测对端配置错误，个案尚未确认。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 50, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "常见进入死信原因表按原因码区分队列满、消息超长、对象损坏、远程队列名称及对象名称等异常。", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-033", "page": 51, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "致谢页。", "prompt_version": "admission-gate-v1.0"}
