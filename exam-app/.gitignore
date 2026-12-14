@@ -3,3 +3,6 @@ dist/
 src/web/public/content/content.json
 *.log
 .DS_Store
+
+# 服务端本地 SQLite（运行/测试时自动创建）
+src/server/*.db
