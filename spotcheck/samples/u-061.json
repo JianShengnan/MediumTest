@@ -1,0 +1,126 @@
+{
+ "unit_id": "u-061",
+ "spec_version": "spotcheck-v1.0",
+ "source_pdf": "pdfs/高级/2-高级-必修-企业级业务架构进阶20250611.pdf",
+ "kb_total": 38,
+ "kb_sample": [
+  "kb-u-061-004",
+  "kb-u-061-006",
+  "kb-u-061-007",
+  "kb-u-061-009",
+  "kb-u-061-012",
+  "kb-u-061-018",
+  "kb-u-061-028",
+  "kb-u-061-035"
+ ],
+ "kb_detail": [
+  {
+   "kb_id": "kb-u-061-004",
+   "title": "",
+   "pages": [
+    7
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-061-006",
+   "title": "",
+   "pages": [
+    9
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-061-007",
+   "title": "",
+   "pages": [
+    10
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-061-009",
+   "title": "",
+   "pages": [
+    12
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-061-012",
+   "title": "",
+   "pages": [
+    15
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-061-018",
+   "title": "",
+   "pages": [
+    23
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-061-028",
+   "title": "",
+   "pages": [
+    36
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-061-035",
+   "title": "",
+   "pages": [
+    43,
+    44
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  }
+ ],
+ "question_ids": [
+  "q-u-061-002",
+  "q-u-061-003",
+  "q-u-061-005",
+  "q-u-061-009",
+  "q-u-061-020",
+  "q-u-061-021",
+  "q-u-061-028",
+  "q-u-061-031",
+  "q-u-061-033",
+  "q-u-061-037"
+ ],
+ "audit_pages": [
+  2,
+  3,
+  55
+ ],
+ "audit_pages_total": 7,
+ "note": "抽样为确定性（seed=unit_id），交叉复核双方使用同一份样本"
+}
