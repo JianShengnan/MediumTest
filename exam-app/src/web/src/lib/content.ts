@@ -6,13 +6,12 @@ export function contentVersion(): string | null {
   return localStorage.getItem('ea_content_version')
 }
 
-export async function loadContent(includePreview: boolean): Promise<ContentPack> {
+export async function loadContent(): Promise<ContentPack> {
   const res = await fetch('/content/content.json')
   if (!res.ok) throw new Error(`content.json 加载失败：HTTP ${res.status}`)
   const pack = (await res.json()) as ContentPack
   cached = pack
   localStorage.setItem('ea_content_version', pack.content_version)
-  localStorage.setItem('ea_include_preview', includePreview ? '1' : '0')
   return pack
 }
 
@@ -25,9 +24,10 @@ export function allCards(pack: ContentPack, includePreview: boolean) {
 }
 
 export function includePreview(): boolean {
-  // 默认包含预览包：正式包为空时（verified 全 false）以预览内容开放（PRD FR-3.4）。
-  // 仅当用户显式关闭（'0'）时才只用正式包。
-  return localStorage.getItem('ea_include_preview') !== '0'
+  // 恒含预览包：当前正式包为空（verified 全 false），按 PRD FR-3.4 以预览内容开放。
+  // 不再持久化该开关（历史版本曾把 '0' 写入 localStorage 导致全程空数据），
+  // 待「正式/预览」切换 UI 落地时再恢复持久化。
+  return true
 }
 
 export function getCourse(pack: ContentPack, unitId: string) {

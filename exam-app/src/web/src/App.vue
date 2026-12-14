@@ -47,7 +47,7 @@ onMounted(async () => {
   applyTheme()
   applyFontSize()
   try {
-    pack.value = await loadContent(includePreview())
+    pack.value = await loadContent()
     refreshDue()
   } catch (e) {
     loadError.value = e instanceof Error ? e.message : String(e)
