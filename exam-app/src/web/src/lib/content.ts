@@ -25,7 +25,9 @@ export function allCards(pack: ContentPack, includePreview: boolean) {
 }
 
 export function includePreview(): boolean {
-  return localStorage.getItem('ea_include_preview') === '1'
+  // 默认包含预览包：正式包为空时（verified 全 false）以预览内容开放（PRD FR-3.4）。
+  // 仅当用户显式关闭（'0'）时才只用正式包。
+  return localStorage.getItem('ea_include_preview') !== '0'
 }
 
 export function getCourse(pack: ContentPack, unitId: string) {
