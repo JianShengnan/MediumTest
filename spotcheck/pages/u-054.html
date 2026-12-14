@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>u-054 人工抽检</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#222}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e0e3e8;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}
+.pill{background:#eef2f7;border-radius:12px;padding:3px 12px;font-size:12px;color:#555}
+.namebox{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:13px}
+.namebox input{border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;width:120px}
+.btn{border:0;border-radius:7px;padding:7px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.btn-export{background:#1a5fb4;color:#fff} .btn-copy{background:#eef2f7;color:#333}
+.layout{display:flex;gap:0;align-items:flex-start}
+.viewer{flex:0 0 55%;max-width:55%;padding:14px 18px;overflow:visible}
+.pgwrap{margin-bottom:18px} .pgwrap img{width:100%;border:1px solid #d6dade;border-radius:8px;display:block;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pglabel{font-weight:700;color:#1a5fb4;margin-bottom:4px;font-size:14px}
+.items{flex:1;padding:14px 18px;min-width:0}
+.item,.sub-item{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.sub-item{background:#fafcfd;margin:10px 0 4px;border-left:3px solid #cdd8e6}
+.it-head{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.iid{font-family:monospace;font-weight:700;color:#1a5fb4;font-size:13px}
+.tag{background:#eef2f7;color:#555;border-radius:10px;padding:1px 9px;font-size:12px}
+.it-src{color:#999;font-size:12px;margin-left:auto}
+.plink{color:#1a5fb4;cursor:pointer;text-decoration:underline}
+.kb-def{font-size:13px;margin:4px 0} .kb-pts{font-size:13px;padding-left:18px;margin:4px 0;line-height:1.6}
+.stem{font-size:14px;margin:4px 0} .opt{font-size:13px;padding:3px 8px;margin:2px 0;border-radius:5px}
+.opt-c{background:#e8f7ee;color:#1a7f4b;font-weight:600}
+.ansl{font-size:12px;color:#555;margin-top:4px;line-height:1.5}
+.verdict{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.vb{border:1.5px solid #c8cdd6;background:#fff;border-radius:7px;padding:5px 14px;cursor:pointer;font-size:13px;font-weight:600;color:#666}
+.vb.sel-pass{background:#1a7f4b;color:#fff;border-color:#1a7f4b}
+.vb.sel-fail{background:#b3261e;color:#fff;border-color:#b3261e}
+.vb.sel-uncertain{background:#b8860b;color:#fff;border-color:#b8860b}
+.comment{flex:1;min-width:160px;border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;font-size:12px}
+.progress{position:sticky;top:52px;z-index:19;background:#eef2f7;padding:6px 18px;font-size:13px}
+.item-done .it-head{} .ok-count{color:#1a7f4b;font-weight:700}
+.acard{border-left:3px solid #b8860b}
+footer{padding:10px 18px;color:#888;font-size:12px}
+#exportArea{width:100%;height:110px;font-family:monospace;font-size:11px;margin-top:8px}
+</style></head><body>
+<header><h1>u-054 人工抽检</h1>
+<span class="pill">样本：知识点 7/32 · 题目 5 · 拦截审计 3 页</span>
+<span class="pill">规范 spotcheck-v1.0</span>
+<div class="namebox">复核人 <input id="reviewer" placeholder="姓名（导出前必填）">
+<button class="btn btn-export" onclick="exportJson()">导出结果 JSON</button>
+<button class="btn btn-copy" onclick="copyJson()">复制到剪贴板</button></div></header>
+<div class="progress" id="progress">抽检进度：<span class="ok-count" id="pcount">0 / 10</span>（知识点+拦截页已判定；题目随所属知识点一并判定，亦可单独改判）</div>
+<div class="layout">
+<div class="viewer"><div class="pgwrap" id="pg-2"><div class="pglabel">P2</div><img loading="lazy" src="../pages_img/u-054/p002.jpg" alt="P2"></div>
+<div class="pgwrap" id="pg-9"><div class="pglabel">P9</div><img loading="lazy" src="../pages_img/u-054/p009.jpg" alt="P9"></div>
+<div class="pgwrap" id="pg-10"><div class="pglabel">P10</div><img loading="lazy" src="../pages_img/u-054/p010.jpg" alt="P10"></div>
+<div class="pgwrap" id="pg-13"><div class="pglabel">P13</div><img loading="lazy" src="../pages_img/u-054/p013.jpg" alt="P13"></div>
+<div class="pgwrap" id="pg-21"><div class="pglabel">P21</div><img loading="lazy" src="../pages_img/u-054/p021.jpg" alt="P21"></div>
+<div class="pgwrap" id="pg-22"><div class="pglabel">P22</div><img loading="lazy" src="../pages_img/u-054/p022.jpg" alt="P22"></div>
+<div class="pgwrap" id="pg-34"><div class="pglabel">P34</div><img loading="lazy" src="../pages_img/u-054/p034.jpg" alt="P34"></div>
+<div class="pgwrap" id="pg-44"><div class="pglabel">P44</div><img loading="lazy" src="../pages_img/u-054/p044.jpg" alt="P44"></div>
+<div class="pgwrap" id="pg-45"><div class="pglabel">P45</div><img loading="lazy" src="../pages_img/u-054/p045.jpg" alt="P45"></div>
+<div class="pgwrap" id="pg-46"><div class="pglabel">P46</div><img loading="lazy" src="../pages_img/u-054/p046.jpg" alt="P46"></div>
+<div class="pgwrap" id="pg-58"><div class="pglabel">P58</div><img loading="lazy" src="../pages_img/u-054/p058.jpg" alt="P58"></div>
+<div class="pgwrap" id="pg-64"><div class="pglabel">P64</div><img loading="lazy" src="../pages_img/u-054/p064.jpg" alt="P64"></div></div>
+<div class="items">
+<div class="kcard item" data-id="kb-u-054-006">
+<div class="it-head"><span class="iid">kb-u-054-006</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(9)" href="javascript:void(0)">P9↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-054-007">
+<div class="it-head"><span class="iid">kb-u-054-007</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(10)" href="javascript:void(0)">P10↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-054-010">
+<div class="it-head"><span class="iid">kb-u-054-010</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(13)" href="javascript:void(0)">P13↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-054-010">
+<div class="it-head"><span class="iid">q-u-054-010</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-054-010 · P13</span></div>
+<div class="stem">变更成功率的计算公式是（）。</div><div class="opt">成功执行的生产变更申请数量/生产变更申请总数×100%</div><div class="opt">特急变更数量/生产变更申请总数×100%</div><div class="opt">复核合规的变更/审批生产变更实施申请总数×100%</div><div class="opt">回退变更数量/生产变更申请总数×100%</div>
+<div class="ansl">答案：<b>A</b>　解析：变更成功率=成功执行的生产变更申请数量/生产变更申请总数×100%；变更不成功指变更实施后发生回退、执行失败。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-054-016">
+<div class="it-head"><span class="iid">kb-u-054-016</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(21)" href="javascript:void(0)">P21↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-054-033">
+<div class="it-head"><span class="iid">q-u-054-033</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-054-016 · P21</span></div>
+<div class="stem">生产验证是变更实施的&quot;试金石&quot;，每个变更方案中必须有生产验证内容。</div>
+<div class="ansl">答案：<b>正确</b>　解析：生产验证是变更实施地的&quot;试金石&quot;，切实评估变更是否达到预期目标；每个变更方案中必须有生产验证内容。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-054-017">
+<div class="it-head"><span class="iid">kb-u-054-017</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(22)" href="javascript:void(0)">P22↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-054-012">
+<div class="it-head"><span class="iid">q-u-054-012</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-054-017 · P22</span></div>
+<div class="stem">变更验证监控的&quot;黄金指标&quot;分类中，监控请求失败的量级属于（）。</div><div class="opt">错误</div><div class="opt">延时</div><div class="opt">流量</div><div class="opt">饱和度</div>
+<div class="ansl">答案：<b>A</b>　解析：四指标=延时（请求时延）、流量（业务请求流量）、错误（请求失败量级）、饱和度（资源额度使用）。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-054-023">
+<div class="it-head"><span class="iid">q-u-054-023</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-054-017 · P22</span></div>
+<div class="stem">变更监控&quot;黄金指标&quot;四指标包括（）。</div><div class="opt">延时</div><div class="opt">流量</div><div class="opt">错误</div><div class="opt">饱和度</div>
+<div class="ansl">答案：<b>A、B、C、D</b>　解析：变更监控四指标=延时/流量/错误/饱和度，需与系统日常基线值和阈值逐一对比。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-054-028">
+<div class="it-head"><span class="iid">kb-u-054-028</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(44)" href="javascript:void(0)">P44↗</a> <a class="plink" onclick="gotoPg(45)" href="javascript:void(0)">P45↗</a> <a class="plink" onclick="gotoPg(46)" href="javascript:void(0)">P46↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-054-030">
+<div class="it-head"><span class="iid">kb-u-054-030</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(58)" href="javascript:void(0)">P58↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-054-028">
+<div class="it-head"><span class="iid">q-u-054-028</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-054-030 · P58</span></div>
+<div class="stem">投产实施阶段的投产动作包括（）。</div><div class="opt">版本安装、版本切换</div><div class="opt">数据库版本部署及配置</div><div class="opt">TWS流程编排及配置</div><div class="opt">数据迁移、灾备数据同步</div>
+<div class="ansl">答案：<b>A、B、C、D</b>　解析：投产实施动作包括版本安装切换、版本启动、数据库版本部署及配置、TWS流程编排及配置、客户端版本推送、数据迁移、灾备数据同步等。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<h3 style="margin:16px 0 8px;color:#9a6b00">页拦截审计（确认 L1 是否漏抽）</h3>
+<div class="acard item" data-id="page-2">
+<div class="it-head"><span class="iid">page-2</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(2)" href="javascript:void(0)">P2↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-34">
+<div class="it-head"><span class="iid">page-34</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(34)" href="javascript:void(0)">P34↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-64">
+<div class="it-head"><span class="iid">page-64</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(64)" href="javascript:void(0)">P64↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<textarea id="exportArea" placeholder="点击「导出结果 JSON」后，此处生成结果；下载文件或复制内容提交到 spotcheck/results/"></textarea>
+</div></div>
+<footer>判定口径：知识点 = 定义/要点与原页一致、无编造（对照左图）；题目 = 答案唯一可判、解析与证据一致；审计页 = 拦截正确。导出文件名建议：spotcheck-u-054-<复核人>-r1.json</footer>
+<script>
+const verdicts = {};
+function setV(btn, v) {
+  const card = btn.closest('[data-id]');
+  const id = card.dataset.id;
+  card.querySelectorAll('.vb').forEach(b => b.className = 'vb ' + (b === btn ? 'sel-' + v : ''));
+  verdicts[id] = {verdict: v, comment: card.querySelector('.comment').value};
+  updateProgress();
+}
+document.addEventListener('input', ev => {
+  if (ev.target.classList.contains('comment')) {
+    const card = ev.target.closest('[data-id]');
+    if (verdicts[card.dataset.id]) verdicts[card.dataset.id].comment = ev.target.value;
+  }
+});
+function updateProgress() {
+  const done = Object.keys(verdicts).length;
+  document.getElementById('pcount').textContent = done + ' / ' + (10);
+}
+function gotoPg(p) {
+  document.getElementById('pg-' + p).scrollIntoView({behavior: 'smooth'});
+  const el = document.getElementById('pg-' + p).querySelector('img');
+  el.style.outline = '3px solid #1a5fb4'; setTimeout(() => el.style.outline = '', 1600);
+}
+function collect() {
+  const reviewer = document.getElementById('reviewer').value.trim();
+  if (!reviewer) { alert('请先填写复核人姓名'); return null; }
+  for (const [id, v] of Object.entries(verdicts)) {
+    if (v.verdict !== 'pass' && !v.comment.trim()) { alert('条目 ' + id + ' 为不通过/存疑，必须填写原因'); return null; }
+  }
+  return {
+    unit_id: 'u-054', spec_version: 'spotcheck-v1.0', reviewer: reviewer,
+    round: 1, mode: 'spotcheck', exported_at: new Date().toISOString(),
+    summary: {items_total: 10,
+              items_judged: Object.keys(verdicts).length,
+              pass: Object.values(verdicts).filter(v => v.verdict === 'pass').length,
+              fail: Object.values(verdicts).filter(v => v.verdict === 'fail').length,
+              uncertain: Object.values(verdicts).filter(v => v.verdict === 'uncertain').length},
+    verdicts: verdicts
+  };
+}
+function exportJson() {
+  const data = collect(); if (!data) return;
+  const txt = JSON.stringify(data, null, 1);
+  document.getElementById('exportArea').value = txt;
+  const blob = new Blob([txt], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'spotcheck-u-054-' + document.getElementById('reviewer').value.trim() + '-r1.json';
+  a.click();
+}
+function copyJson() {
+  const data = collect(); if (!data) return;
+  document.getElementById('exportArea').value = JSON.stringify(data, null, 1);
+  navigator.clipboard.writeText(JSON.stringify(data)).then(() => alert('已复制，可粘贴提交到 spotcheck/results/'));
+}
+</script></body></html>
