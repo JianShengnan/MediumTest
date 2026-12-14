@@ -15,10 +15,13 @@ RUN python3 exam-app/src/pipeline/sync_content.py \
 FROM node:22-alpine AS build
 # 部署前缀：'/' 为根路径；子路径部署（如 https://域名/exam/）传 /exam/
 ARG VITE_BASE=/
+# npm 源：留空用官方源；国内网络可传 https://registry.npmmirror.com
+ARG NPM_REGISTRY=""
 ENV VITE_BASE=$VITE_BASE
 WORKDIR /app
 COPY exam-app/src/web/package.json exam-app/src/web/package-lock.json* ./
-RUN npm ci --no-audit --no-fund
+RUN if [ -n "$NPM_REGISTRY" ]; then npm config set registry "$NPM_REGISTRY"; fi && \
+    npm ci --no-audit --no-fund
 COPY exam-app/src/web/ ./
 COPY --from=content /repo/content.json ./public/content/content.json
 RUN npm run build

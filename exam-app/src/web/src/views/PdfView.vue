@@ -146,19 +146,22 @@ function placeholderHeight(n: number): number {
 <template>
   <div class="pv-wrap">
     <div class="pv-toolbar">
-      <button class="btn" @click="$router.back()">返回{{ from ? '来源' : '' }}</button>
-      <span class="muted">{{ course?.pdf_name ?? unitId }}</span>
-      <span class="spacer" style="flex: 1" />
-      <button class="btn" :disabled="currentPage <= 1" @click="gotoPage(currentPage - 1)">‹</button>
-      <input
-        :value="currentPage"
-        inputmode="numeric"
-        aria-label="页码"
-        @change="onKeyInput"
-        @focusin="($event.target as HTMLInputElement).select()"
-      />
-      <span class="muted">/ {{ numPages }}</span>
-      <button class="btn" :disabled="currentPage >= numPages" @click="gotoPage(currentPage + 1)">›</button>
+      <div class="pv-bar-main">
+        <button class="btn" @click="$router.back()">返回{{ from ? '来源' : '' }}</button>
+        <span class="pv-file" :title="course?.pdf_name ?? unitId">{{ course?.pdf_name ?? unitId }}</span>
+      </div>
+      <div class="pv-pager">
+        <button class="btn" :disabled="currentPage <= 1" @click="gotoPage(currentPage - 1)">‹</button>
+        <input
+          :value="currentPage"
+          inputmode="numeric"
+          aria-label="页码"
+          @change="onKeyInput"
+          @focusin="($event.target as HTMLInputElement).select()"
+        />
+        <span class="muted">/ {{ numPages }}</span>
+        <button class="btn" :disabled="currentPage >= numPages" @click="gotoPage(currentPage + 1)">›</button>
+      </div>
     </div>
     <div v-if="failed" class="card" style="margin: 16px">
       <span class="badge bad">PDF 加载失败</span>
@@ -177,6 +180,6 @@ function placeholderHeight(n: number): number {
         <span v-if="!rendered" class="muted">第 {{ n }} 页</span>
       </div>
     </div>
-    <p v-if="loading" class="muted" style="position: absolute; top: 56px; left: 16px">PDF 加载中…</p>
+    <p v-if="loading" class="muted pv-loading">PDF 加载中…</p>
   </div>
 </template>

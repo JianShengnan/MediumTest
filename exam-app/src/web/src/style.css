@@ -274,9 +274,20 @@ td { font-variant-numeric: tabular-nums; }
 /* PDF 阅读器 */
 .pv-wrap { position: fixed; inset: 0; z-index: 40; background: var(--bg); display: flex; flex-direction: column; }
 .pv-toolbar {
-  display: flex; align-items: center; gap: 8px;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px;
   background: var(--card); border-bottom: 1px solid var(--border);
   padding: 8px 12px; padding-top: calc(env(safe-area-inset-top, 0px) + 8px);
+}
+/* 文件名可压缩：窄屏下省略号截断，绝不挤压翻页控件 */
+.pv-bar-main { display: flex; align-items: center; gap: 8px; flex: 1 1 220px; min-width: 0; }
+.pv-file {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--muted); font-size: var(--fs-sm);
+}
+.pv-pager { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.pv-loading {
+  position: absolute; left: 0; right: 0; top: 45%;
+  margin: 0; text-align: center; pointer-events: none;
 }
 .pv-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; text-align: center; }
 .pv-page { position: relative; margin: 0 auto; max-width: 100%; box-shadow: var(--shadow-2); }

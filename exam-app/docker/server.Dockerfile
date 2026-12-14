@@ -2,9 +2,13 @@
 # 构建上下文：仓库根目录
 FROM python:3.12-slim
 
+# PyPI 源：默认国内镜像（服务器直连 pypi.org 会超时）；海外机器可传
+# --build-arg PIP_INDEX_URL=https://pypi.org/simple 覆盖
+ARG PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+
 WORKDIR /app
 COPY exam-app/src/server/requirements.txt ./
-RUN pip install --no-cache-dir fastapi 'uvicorn[standard]'
+RUN pip install --no-cache-dir --index-url "${PIP_INDEX_URL}" -r requirements.txt
 COPY exam-app/src/server/ ./
 
 # EXAM_APP_REPO：manifest.jsonl 与 pdfs/ 的挂载点（compose 中只读挂载）

@@ -28,6 +28,19 @@ from parse_knowledge import parse_unit_md
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]
 DEFAULT_OUTPUT = REPO_ROOT / "exam-app/src/web/public/content/content.json"
 
+
+def is_real_source(path: pathlib.Path) -> bool:
+    """排除隐藏文件与 macOS AppleDouble 元数据（._xxx）。
+
+    tar/scp 从 macOS 传到 Linux 时会带上 ._ 前缀的资源叉文件，
+    其文件名形如 ._u-054.jsonl，若被当作单元产物会误判为非法 unit_id。
+    """
+    try:
+        parts = path.relative_to(REPO_ROOT).parts
+    except ValueError:
+        parts = path.parts
+    return not any(p.startswith(".") for p in parts)
+
 COURSE_NAME_STRIP = re.compile(r"^\d+\s*[-—－]\s*")
 
 
@@ -82,7 +95,7 @@ def collect_questions(manifest: list[dict]) -> tuple[list[dict], list[dict]]:
             raise ValueError(f"golden {row.get('golden_id')} unknown source_gid {unit_id}")
         formal.append(normalize_question(row, qtype, unit_id, origin="source"))
     # 生成题
-    for qfile in sorted((REPO_ROOT / "questions").rglob("*.jsonl")):
+    for qfile in sorted(p for p in (REPO_ROOT / "questions").rglob("*.jsonl") if is_real_source(p)):
         if "golden" in str(qfile):
             continue
         unit_id = qfile.stem
@@ -105,7 +118,7 @@ def collect_cards() -> tuple[list[dict], list[dict]]:
     formal 需 verified=true，其余进 preview。"""
     formal: list[dict] = []
     preview: list[dict] = []
-    for md_file in sorted((REPO_ROOT / "knowledge").rglob("*.md")):
+    for md_file in sorted(p for p in (REPO_ROOT / "knowledge").rglob("*.md") if is_real_source(p)):
         unit_id = md_file.stem
         cards = parse_unit_md(md_file.read_text(encoding="utf-8"), unit_id)
         for card in cards:
