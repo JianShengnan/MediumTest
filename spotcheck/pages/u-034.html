@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>u-034 人工抽检</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#222}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e0e3e8;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}
+.pill{background:#eef2f7;border-radius:12px;padding:3px 12px;font-size:12px;color:#555}
+.namebox{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:13px}
+.namebox input{border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;width:120px}
+.btn{border:0;border-radius:7px;padding:7px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.btn-export{background:#1a5fb4;color:#fff} .btn-copy{background:#eef2f7;color:#333}
+.layout{display:flex;gap:0;align-items:flex-start}
+.viewer{flex:0 0 55%;max-width:55%;padding:14px 18px;overflow:visible}
+.pgwrap{margin-bottom:18px} .pgwrap img{width:100%;border:1px solid #d6dade;border-radius:8px;display:block;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pglabel{font-weight:700;color:#1a5fb4;margin-bottom:4px;font-size:14px}
+.items{flex:1;padding:14px 18px;min-width:0}
+.item,.sub-item{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.sub-item{background:#fafcfd;margin:10px 0 4px;border-left:3px solid #cdd8e6}
+.it-head{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.iid{font-family:monospace;font-weight:700;color:#1a5fb4;font-size:13px}
+.tag{background:#eef2f7;color:#555;border-radius:10px;padding:1px 9px;font-size:12px}
+.it-src{color:#999;font-size:12px;margin-left:auto}
+.plink{color:#1a5fb4;cursor:pointer;text-decoration:underline}
+.kb-def{font-size:13px;margin:4px 0} .kb-pts{font-size:13px;padding-left:18px;margin:4px 0;line-height:1.6}
+.stem{font-size:14px;margin:4px 0} .opt{font-size:13px;padding:3px 8px;margin:2px 0;border-radius:5px}
+.opt-c{background:#e8f7ee;color:#1a7f4b;font-weight:600}
+.ansl{font-size:12px;color:#555;margin-top:4px;line-height:1.5}
+.verdict{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.vb{border:1.5px solid #c8cdd6;background:#fff;border-radius:7px;padding:5px 14px;cursor:pointer;font-size:13px;font-weight:600;color:#666}
+.vb.sel-pass{background:#1a7f4b;color:#fff;border-color:#1a7f4b}
+.vb.sel-fail{background:#b3261e;color:#fff;border-color:#b3261e}
+.vb.sel-uncertain{background:#b8860b;color:#fff;border-color:#b8860b}
+.comment{flex:1;min-width:160px;border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;font-size:12px}
+.progress{position:sticky;top:52px;z-index:19;background:#eef2f7;padding:6px 18px;font-size:13px}
+.item-done .it-head{} .ok-count{color:#1a7f4b;font-weight:700}
+.acard{border-left:3px solid #b8860b}
+footer{padding:10px 18px;color:#888;font-size:12px}
+#exportArea{width:100%;height:110px;font-family:monospace;font-size:11px;margin-top:8px}
+</style></head><body>
+<header><h1>u-034 人工抽检</h1>
+<span class="pill">样本：知识点 5/16 · 题目 9 · 拦截审计 8 页</span>
+<span class="pill">规范 spotcheck-v1.0</span>
+<div class="namebox">复核人 <input id="reviewer" placeholder="姓名（导出前必填）">
+<button class="btn btn-export" onclick="exportJson()">导出结果 JSON</button>
+<button class="btn btn-copy" onclick="copyJson()">复制到剪贴板</button></div></header>
+<div class="progress" id="progress">抽检进度：<span class="ok-count" id="pcount">0 / 13</span>（知识点+拦截页已判定；题目随所属知识点一并判定，亦可单独改判）</div>
+<div class="layout">
+<div class="viewer"><div class="pgwrap" id="pg-8"><div class="pglabel">P8</div><img loading="lazy" src="../pages_img/u-034/p008.jpg" alt="P8"></div>
+<div class="pgwrap" id="pg-24"><div class="pglabel">P24</div><img loading="lazy" src="../pages_img/u-034/p024.jpg" alt="P24"></div>
+<div class="pgwrap" id="pg-31"><div class="pglabel">P31</div><img loading="lazy" src="../pages_img/u-034/p031.jpg" alt="P31"></div>
+<div class="pgwrap" id="pg-32"><div class="pglabel">P32</div><img loading="lazy" src="../pages_img/u-034/p032.jpg" alt="P32"></div>
+<div class="pgwrap" id="pg-34"><div class="pglabel">P34</div><img loading="lazy" src="../pages_img/u-034/p034.jpg" alt="P34"></div>
+<div class="pgwrap" id="pg-35"><div class="pglabel">P35</div><img loading="lazy" src="../pages_img/u-034/p035.jpg" alt="P35"></div>
+<div class="pgwrap" id="pg-37"><div class="pglabel">P37</div><img loading="lazy" src="../pages_img/u-034/p037.jpg" alt="P37"></div>
+<div class="pgwrap" id="pg-41"><div class="pglabel">P41</div><img loading="lazy" src="../pages_img/u-034/p041.jpg" alt="P41"></div>
+<div class="pgwrap" id="pg-43"><div class="pglabel">P43</div><img loading="lazy" src="../pages_img/u-034/p043.jpg" alt="P43"></div>
+<div class="pgwrap" id="pg-44"><div class="pglabel">P44</div><img loading="lazy" src="../pages_img/u-034/p044.jpg" alt="P44"></div>
+<div class="pgwrap" id="pg-48"><div class="pglabel">P48</div><img loading="lazy" src="../pages_img/u-034/p048.jpg" alt="P48"></div>
+<div class="pgwrap" id="pg-53"><div class="pglabel">P53</div><img loading="lazy" src="../pages_img/u-034/p053.jpg" alt="P53"></div>
+<div class="pgwrap" id="pg-78"><div class="pglabel">P78</div><img loading="lazy" src="../pages_img/u-034/p078.jpg" alt="P78"></div>
+<div class="pgwrap" id="pg-89"><div class="pglabel">P89</div><img loading="lazy" src="../pages_img/u-034/p089.jpg" alt="P89"></div></div>
+<div class="items">
+<div class="kcard item" data-id="kb-u-034-002">
+<div class="it-head"><span class="iid">kb-u-034-002</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(8)" href="javascript:void(0)">P8↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-034-003">
+<div class="it-head"><span class="iid">q-u-034-003</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-034-002 · P8</span></div>
+<div class="stem">小型机日志中的8位错误代码称为（）。</div><div class="opt">SRC</div><div class="opt">SCM</div><div class="opt">LPAR</div><div class="opt">SFP</div>
+<div class="ansl">答案：<b>A</b>　解析：SRC=小型机的日志中的8位错误代码；SCM=小型机的CPU；LPAR为内部逻辑区分；SFP为光模块。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-034-004">
+<div class="it-head"><span class="iid">q-u-034-004</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-034-002 · P8</span></div>
+<div class="stem">下列小型机术语与含义对应正确的有（）。</div><div class="opt">AIX——小型机上运行的商业操作系统</div><div class="opt">VIOS——用于做资源虚拟化的专用分区</div><div class="opt">HBA卡——用于连接外部存储的PCI卡</div><div class="opt">SCM——小型机的硬盘</div>
+<div class="ansl">答案：<b>A、B、C</b>　解析：AIX=商业操作系统、VIOS=资源虚拟化专用分区、HBA卡=连接外部存储的PCI卡均正确；SCM=小型机的CPU而非硬盘，D 错误。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-034-003">
+<div class="it-head"><span class="iid">kb-u-034-003</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(32)" href="javascript:void(0)">P32↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-034-005">
+<div class="it-head"><span class="iid">q-u-034-005</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-034-003 · P32</span></div>
+<div class="stem">小型机的故障处理需参考维保策略进行判断，确定是在线维护或停机维护。</div>
+<div class="ansl">答案：<b>正确</b>　解析：故障处理总体原则：需参考维保策略判断是否在线维护或停机维护，再开展后续操作。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-034-004">
+<div class="it-head"><span class="iid">kb-u-034-004</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(34)" href="javascript:void(0)">P34↗</a> <a class="plink" onclick="gotoPg(35)" href="javascript:void(0)">P35↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-034-006">
+<div class="it-head"><span class="iid">q-u-034-006</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-034-004 · P34</span></div>
+<div class="stem">780服务器中，错误代码11002700对应的故障类型是（）。</div><div class="opt">VRM故障</div><div class="opt">CES电源故障</div><div class="opt">风扇故障</div><div class="opt">I/O背板故障</div>
+<div class="ansl">答案：<b>A</b>　解析：错误代码对照：CES电源故障=110015I1、风扇故障=110076xd、VRM故障=11002700、B1X3XE500=CEC柜硬件故障。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-034-007">
+<div class="it-head"><span class="iid">q-u-034-007</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-034-004 · P34</span></div>
+<div class="stem">错误代码B1X3XE500表示CEC柜子硬件故障，通常涉及的部件是（）。</div><div class="opt">内存/CPU</div><div class="opt">电源</div><div class="opt">风扇</div><div class="opt">磁盘</div>
+<div class="ansl">答案：<b>A</b>　解析：B1X3XE500表示CEC柜子硬件故障，通常是内存/CPU故障。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-034-008">
+<div class="it-head"><span class="iid">q-u-034-008</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-034-004 · P34</span></div>
+<div class="stem">780服务器最常见的故障包括（）。</div><div class="opt">电源故障</div><div class="opt">风扇故障</div><div class="opt">VRM模块故障</div><div class="opt">I/O背板故障</div>
+<div class="ansl">答案：<b>A、B、C、D</b>　解析：780服务器最常见的故障包括电源故障、风扇故障、VRM模块故障、I/O背板故障，四项均正确。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-034-009">
+<div class="it-head"><span class="iid">q-u-034-009</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-034-004 · P35</span></div>
+<div class="stem">当HMC报出非常见报错代码时，可以通过故障代码(SRC)查询相关的故障代码对照表进行故障诊断。</div>
+<div class="ansl">答案：<b>正确</b>　解析：非常见报错代码可通过SRC查询故障代码对照表诊断；复杂故障需结合IBM内部知识库及技术支持专家的分析。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-034-007">
+<div class="it-head"><span class="iid">kb-u-034-007</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(48)" href="javascript:void(0)">P48↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-034-014">
+<div class="it-head"><span class="iid">q-u-034-014</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-034-007 · P48</span></div>
+<div class="stem">H3C CF22085存储的管理平台采用（）。</div><div class="opt">1U管理服务器</div><div class="opt">2U管理服务器</div><div class="opt">4U独立机头</div><div class="opt">刀片服务器</div>
+<div class="ansl">答案：<b>A</b>　解析：H3C CF22085存储硬件组成中管理平台为1U管理服务器；4U独立机头是华为Dorado的形态。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-034-015">
+<div class="it-head"><span class="iid">kb-u-034-015</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(89)" href="javascript:void(0)">P89↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-034-026">
+<div class="it-head"><span class="iid">q-u-034-026</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-034-015 · P89</span></div>
+<div class="stem">VMAX950F的可更换部件（Directors、电源、DIMM卡、各类IO模块、SFP等）均为在线更换。</div>
+<div class="ansl">答案：<b>正确</b>　解析：VMAX950F可更换部件清单注明：均为在线更换。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<h3 style="margin:16px 0 8px;color:#9a6b00">页拦截审计（确认 L1 是否漏抽）</h3>
+<div class="acard item" data-id="page-24">
+<div class="it-head"><span class="iid">page-24</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(24)" href="javascript:void(0)">P24↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-31">
+<div class="it-head"><span class="iid">page-31</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(31)" href="javascript:void(0)">P31↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-37">
+<div class="it-head"><span class="iid">page-37</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(37)" href="javascript:void(0)">P37↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-41">
+<div class="it-head"><span class="iid">page-41</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(41)" href="javascript:void(0)">P41↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-43">
+<div class="it-head"><span class="iid">page-43</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(43)" href="javascript:void(0)">P43↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-44">
+<div class="it-head"><span class="iid">page-44</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(44)" href="javascript:void(0)">P44↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-53">
+<div class="it-head"><span class="iid">page-53</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(53)" href="javascript:void(0)">P53↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-78">
+<div class="it-head"><span class="iid">page-78</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(78)" href="javascript:void(0)">P78↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<textarea id="exportArea" placeholder="点击「导出结果 JSON」后，此处生成结果；下载文件或复制内容提交到 spotcheck/results/"></textarea>
+</div></div>
+<footer>判定口径：知识点 = 定义/要点与原页一致、无编造（对照左图）；题目 = 答案唯一可判、解析与证据一致；审计页 = 拦截正确。导出文件名建议：spotcheck-u-034-<复核人>-r1.json</footer>
+<script>
+const verdicts = {};
+function setV(btn, v) {
+  const card = btn.closest('[data-id]');
+  const id = card.dataset.id;
+  card.querySelectorAll('.vb').forEach(b => b.className = 'vb ' + (b === btn ? 'sel-' + v : ''));
+  verdicts[id] = {verdict: v, comment: card.querySelector('.comment').value};
+  updateProgress();
+}
+document.addEventListener('input', ev => {
+  if (ev.target.classList.contains('comment')) {
+    const card = ev.target.closest('[data-id]');
+    if (verdicts[card.dataset.id]) verdicts[card.dataset.id].comment = ev.target.value;
+  }
+});
+function updateProgress() {
+  const done = Object.keys(verdicts).length;
+  document.getElementById('pcount').textContent = done + ' / ' + (13);
+}
+function gotoPg(p) {
+  document.getElementById('pg-' + p).scrollIntoView({behavior: 'smooth'});
+  const el = document.getElementById('pg-' + p).querySelector('img');
+  el.style.outline = '3px solid #1a5fb4'; setTimeout(() => el.style.outline = '', 1600);
+}
+function collect() {
+  const reviewer = document.getElementById('reviewer').value.trim();
+  if (!reviewer) { alert('请先填写复核人姓名'); return null; }
+  for (const [id, v] of Object.entries(verdicts)) {
+    if (v.verdict !== 'pass' && !v.comment.trim()) { alert('条目 ' + id + ' 为不通过/存疑，必须填写原因'); return null; }
+  }
+  return {
+    unit_id: 'u-034', spec_version: 'spotcheck-v1.0', reviewer: reviewer,
+    round: 1, mode: 'spotcheck', exported_at: new Date().toISOString(),
+    summary: {items_total: 13,
+              items_judged: Object.keys(verdicts).length,
+              pass: Object.values(verdicts).filter(v => v.verdict === 'pass').length,
+              fail: Object.values(verdicts).filter(v => v.verdict === 'fail').length,
+              uncertain: Object.values(verdicts).filter(v => v.verdict === 'uncertain').length},
+    verdicts: verdicts
+  };
+}
+function exportJson() {
+  const data = collect(); if (!data) return;
+  const txt = JSON.stringify(data, null, 1);
+  document.getElementById('exportArea').value = txt;
+  const blob = new Blob([txt], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'spotcheck-u-034-' + document.getElementById('reviewer').value.trim() + '-r1.json';
+  a.click();
+}
+function copyJson() {
+  const data = collect(); if (!data) return;
+  document.getElementById('exportArea').value = JSON.stringify(data, null, 1);
+  navigator.clipboard.writeText(JSON.stringify(data)).then(() => alert('已复制，可粘贴提交到 spotcheck/results/'));
+}
+</script></body></html>

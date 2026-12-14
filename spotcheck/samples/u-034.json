@@ -1,0 +1,94 @@
+{
+ "unit_id": "u-034",
+ "spec_version": "spotcheck-v1.0",
+ "source_pdf": "pdfs/初级/32-新增-基础设施运维管理-第1部分-IT设备运维管理介绍-开放平台设备.pdf",
+ "kb_total": 16,
+ "kb_sample": [
+  "kb-u-034-002",
+  "kb-u-034-003",
+  "kb-u-034-004",
+  "kb-u-034-007",
+  "kb-u-034-015"
+ ],
+ "kb_detail": [
+  {
+   "kb_id": "kb-u-034-002",
+   "title": "",
+   "pages": [
+    8
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-034-003",
+   "title": "",
+   "pages": [
+    32
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-034-004",
+   "title": "",
+   "pages": [
+    34,
+    35
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-034-007",
+   "title": "",
+   "pages": [
+    48
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-034-015",
+   "title": "",
+   "pages": [
+    89
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  }
+ ],
+ "question_ids": [
+  "q-u-034-003",
+  "q-u-034-004",
+  "q-u-034-005",
+  "q-u-034-006",
+  "q-u-034-007",
+  "q-u-034-008",
+  "q-u-034-009",
+  "q-u-034-014",
+  "q-u-034-026"
+ ],
+ "audit_pages": [
+  24,
+  31,
+  37,
+  41,
+  43,
+  44,
+  53,
+  78
+ ],
+ "audit_pages_total": 73,
+ "note": "抽样为确定性（seed=unit_id），交叉复核双方使用同一份样本"
+}
