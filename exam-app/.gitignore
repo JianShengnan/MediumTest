@@ -1,0 +1,5 @@
+node_modules/
+dist/
+src/web/public/content/content.json
+*.log
+.DS_Store
