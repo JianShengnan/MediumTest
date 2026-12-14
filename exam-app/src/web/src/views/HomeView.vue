@@ -11,12 +11,17 @@ const levels = ['初级', '中级', '高级']
 // 展开状态：级别默认只展开第一个（初级），组默认折叠；记住用户操作
 const openLevels = ref<Record<string, boolean>>({ 初级: true })
 const openGroups = ref<Record<string, boolean>>({})
+// 课程卡片自身的折叠状态（key: unit_id）
+const openLeaves = ref<Record<string, boolean>>({})
 
 function toggleLevel(lv: string) {
   openLevels.value[lv] = !openLevels.value[lv]
 }
 function toggleGroup(key: string) {
   openGroups.value[key] = !openGroups.value[key]
+}
+function toggleLeaf(unitId: string) {
+  openLeaves.value[unitId] = !openLeaves.value[unitId]
 }
 
 /** 三级树：级别 → 组（真题集 / 单元课程）→ 课程条目 */
@@ -97,23 +102,35 @@ function dueOf(unitId: string) {
             <span class="tree-meta">{{ g.courses.length }} 个</span>
           </button>
 
-          <!-- 三级：课程条目 -->
+          <!-- 三级：课程条目（可折叠卡片） -->
           <div v-if="openGroups[g.key]" class="tree-leaves">
-            <router-link
-              v-for="c in g.courses"
-              :key="c.unit_id"
-              class="tree-leaf"
-              :to="`/course/${c.unit_id}`"
-            >
-              <span class="leaf-name">
-                <span v-if="c.role === 'golden_set'" class="badge">真题集</span>
-                {{ c.name }}
-              </span>
-              <span class="leaf-meta">
-                {{ c.unit_id }} · {{ c.pages }} 页 · 卡片 {{ cCount(c.unit_id) }} · 题目 {{ qCount(c.unit_id) }} ·
-                待复习 {{ dueOf(c.unit_id).review + dueOf(c.unit_id).fresh }}
-              </span>
-            </router-link>
+            <div v-for="c in g.courses" :key="c.unit_id" class="leaf" :class="{ open: openLeaves[c.unit_id] }">
+              <button
+                class="leaf-head"
+                :aria-expanded="!!openLeaves[c.unit_id]"
+                @click="toggleLeaf(c.unit_id)"
+              >
+                <span class="chevron">▸</span>
+                <span class="leaf-name">
+                  <span v-if="c.role === 'golden_set'" class="badge">真题集</span>
+                  {{ c.name }}
+                </span>
+                <span class="leaf-quick">
+                  题目 {{ qCount(c.unit_id) }}
+                </span>
+              </button>
+              <div v-if="openLeaves[c.unit_id]" class="leaf-body">
+                <p class="leaf-meta">
+                  {{ c.unit_id }} · {{ c.pages }} 页 · 卡片 {{ cCount(c.unit_id) }} · 题目 {{ qCount(c.unit_id) }} ·
+                  待复习 {{ dueOf(c.unit_id).review + dueOf(c.unit_id).fresh }}
+                </p>
+                <div class="btn-row">
+                  <router-link class="btn primary" :to="`/course/${c.unit_id}`">进入课程</router-link>
+                  <router-link class="btn" :to="`/quiz/${c.unit_id}`">章节练习</router-link>
+                  <router-link class="btn" :to="`/recite/${c.unit_id}`">背题模式</router-link>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -157,17 +174,34 @@ function dueOf(unitId: string) {
 .tree-group .group-row { min-height: 44px; padding: 6px 4px; }
 
 .tree-leaves { padding: 0 0 8px 18px; }
-.tree-leaf {
-  display: block;
-  padding: 8px 10px;
-  margin: 2px 0;
-  border-left: 2px solid transparent;
+.leaf {
+  margin: 4px 0;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--border);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  color: var(--fg);
+  background: var(--card);
+  transition: border-color var(--dur-fast) ease-out;
 }
-.tree-leaf:hover { border-left-color: var(--primary); background: var(--primary-weak); }
-.leaf-name { display: block; font-weight: 500; }
-.leaf-meta { display: block; color: var(--muted); font-size: var(--fs-xs); margin-top: 2px; }
+.leaf.open { border-left-color: var(--primary); }
+.leaf:hover { border-color: var(--primary); }
+.leaf-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 10px;
+  background: none;
+  border: 0;
+  color: var(--fg);
+  cursor: pointer;
+  text-align: left;
+}
+.leaf.open .chevron { transform: rotate(90deg); color: var(--primary); }
+.leaf-name { flex: 1; font-weight: 500; }
+.leaf-quick { color: var(--muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.leaf-body { padding: 0 10px 10px 34px; }
+.leaf-meta { display: block; color: var(--muted); font-size: var(--fs-xs); margin: 0 0 4px; }
 
 @media (prefers-reduced-motion: reduce) {
   .chevron { transition: none; }
