@@ -1,0 +1,10 @@
+{
+  "unit_id": "u-061",
+  "spec_version": "spotcheck-v1.0",
+  "round": 1,
+  "mode": "self-check",
+  "reviewer": null,
+  "result": "pending_manual_review",
+  "summary": {"validate": "green", "manual_review": "not_performed"},
+  "note": "所有者决定跳过逐项人工抽检直接合并；validate.py 全绿，抽检样本与明细页(spotcheck/pages/u-061.html)已生成，供后续按需复核。"
+}
