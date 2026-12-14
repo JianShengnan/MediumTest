@@ -1,0 +1,10 @@
+{
+  "unit_id": "u-001",
+  "spec_version": "spotcheck-v1.0",
+  "reviewer": "菅圣楠",
+  "round": 1,
+  "mode": "spotcheck",
+  "exported_at": "2026-12-14T10:55:38.604Z",
+  "summary": {"items_total": 15, "items_judged": 24, "pass": 24, "fail": 0, "uncertain": 0},
+  "result": "confirmed"
+}
