@@ -1,0 +1,115 @@
+{"unit_id": "u-063", "page": 1, "page_class": "cover", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "封面页：运维技术管理最佳实践，信息科技运营中心，无理论内容", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 2, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "目录页：列出架构管理、容量管理、灾备管理等章节名目", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 3, "page_class": "concept_definition", "disposition": "keep", "evidence": "第3页给出机房基础设施定位：IT 系统集中运营的载体、数字化转型所依赖的基础性和战略性资源，并说明选址限制多、建设周期长、资金投入大、需提前布局，配 IT 系统支撑金字塔", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 4, "page_class": "other", "disposition": "background", "evidence": "第4页为机房功能布局规划，说明依照 2024 年细化的机房部署规划随战略项目与应用改造推进", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 5, "page_class": "other", "disposition": "background", "evidence": "第5页为四地机房目标面积容量规划，属容量指标数据", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 6, "page_class": "other", "disposition": "background", "evidence": "第6页为机房规划的技术设计（含连续性设计）说明，属工程方案", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 7, "page_class": "other", "disposition": "background", "evidence": "第7页为中长期（2024-2033）算力需求评估，属需求测算材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 8, "page_class": "other", "disposition": "background", "evidence": "第8页为当前总安装能力与自有机房安装能力统计，属现状数据", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 9, "page_class": "other", "disposition": "background", "evidence": "第9页为同业数据中心空间规划布局对比，属调研材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 10, "page_class": "other", "disposition": "background", "evidence": "第10页为供需判断小结，属分析过程页", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 11, "page_class": "other", "disposition": "background", "evidence": "第11页为总体策略页，属规划结论的过程性表述", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 12, "page_class": "other", "disposition": "background", "evidence": "第12页为内蒙和林格尔自建园区二期施工进展说明，属项目进度", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 13, "page_class": "other", "disposition": "background", "evidence": "第13页为内蒙租用机房向自建机房搬迁方案，属项目实施安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 14, "page_class": "other", "disposition": "background", "evidence": "第14页为合肥自建园区规划沿革说明，属项目背景", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 15, "page_class": "other", "disposition": "background", "evidence": "第15页为黑山扈、海鹰机房情况介绍，属现状材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 16, "page_class": "other", "disposition": "background", "evidence": "第16页为已有机房增容改造方案，属工程方案", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 17, "page_class": "other", "disposition": "background", "evidence": "第17页为三河机房租用项目说明，属项目安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 18, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "章节分隔页：重复显示「架构管理」", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 19, "page_class": "concept_definition", "disposition": "keep", "evidence": "第19页给出技术架构定义（承上启下：向上承接应用、技术和安全架构提供服务器支撑，向下承接机房环境与物理设备部署）及其任务（集约化运营运维体系、自主可控技术架构、分布式微服务产品研发标准，并分析应用/数据/安全架构需求）", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 20, "page_class": "other", "disposition": "background", "evidence": "第20页为制定目标和能力要求的方法说明，属过程性内容", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 21, "page_class": "other", "disposition": "background", "evidence": "第21页为全球化布局视图（两种技术路线并行），属布局示意", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 22, "page_class": "other", "disposition": "background", "evidence": "第22页为算力分布视图，属布局示意", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 23, "page_class": "principle_policy", "disposition": "keep", "evidence": "第23页给出物理环境架构演进三原则：差异化演进（集中式沿用两组两地三中心、分布式四地八中心）、集中式应用逐步并入分布式环境、开发测试中心剥离生产环境（西安只作开发测试）", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 24, "page_class": "other", "disposition": "background", "evidence": "第24页为四地多中心物理环境架构视图（集中式），属架构图", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 25, "page_class": "other", "disposition": "background", "evidence": "第25页为四地多中心物理环境架构视图（分布式，含 Federation 标注），属架构图", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 26, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "章节分隔页：重复显示「架构管理」", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 27, "page_class": "principle_policy", "disposition": "keep", "evidence": "第27页说明《中国银行总行技术栈架构原则》总体原则四条：适用范围、清单管理（同类软件≤2 款、硬件≤3 款）、兼容适配（软硬解耦不绑定硬件）、新老划段（存量在满足信创等前提下可维持）", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 28, "page_class": "other", "disposition": "background", "evidence": "第28页为境内机构技术栈使用原则之联机交易类细则，属清单条目，未单独取证", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 29, "page_class": "other", "disposition": "background", "evidence": "第29页为境内机构技术栈使用原则之中间件细则，属清单条目，未单独取证", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 30, "page_class": "other", "disposition": "background", "evidence": "第30页为总行大数据平台「湖仓一体、逻辑融合」架构要求说明，属技术栈细则", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 31, "page_class": "other", "disposition": "background", "evidence": "第31页为 PC 终端芯片等技术栈细则，属清单条目", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 32, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第32页给出中银云定义（总行境内自行建设、自主运营的广义云计算平台统称，含 IaaS/PaaS/大数据/容器云），明确三个「不含」，并划分私有云、研测云、集团云、生态云四朵一级云，说明十四五暂不规划生态云", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 33, "page_class": "other", "disposition": "background", "evidence": "第33页为中银云技术演进思路（一套技术栈向两个方向演进），属技术路线说明", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 34, "page_class": "other", "disposition": "background", "evidence": "第34页为规划要点页，属方案要素罗列", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 35, "page_class": "other", "disposition": "background", "evidence": "第35页为云结构示意图（管理面、VDC 等），属架构图", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 36, "page_class": "other", "disposition": "background", "evidence": "第36页为总体部署图，属架构图", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 37, "page_class": "other", "disposition": "background", "evidence": "第37页为 IaaS 云物理部署设计，属工程方案", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 38, "page_class": "other", "disposition": "background", "evidence": "第38页为中银私有云资源清单表，属资源条目", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 39, "page_class": "principle_policy", "disposition": "keep", "evidence": "第39页给出私有云 IaaS 资源池 Region 设计五条：总行/分行/演练区 Region 隔离、单 Region 服务器规模<2000 且同类型可建多个、等保四级单独建 Region 并隔离、按同城双活异地可切在不同 VDC 建对等 Region、内蒙建全栈信创云示范工程", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 40, "page_class": "other", "disposition": "background", "evidence": "第40页为私有云 IaaS 资源池设计原则页，属设计要点罗列", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 41, "page_class": "other", "disposition": "background", "evidence": "第41页为主机组设计说明，属设计细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 42, "page_class": "other", "disposition": "background", "evidence": "第42页为私有云 IaaS VPC 设计（总行区等），属设计细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 43, "page_class": "other", "disposition": "background", "evidence": "第43页为中银研测云资源清单表，属资源条目", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 44, "page_class": "other", "disposition": "background", "evidence": "第44页为研测云 IaaS 资源池与 VPC 设计，属设计细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 45, "page_class": "other", "disposition": "background", "evidence": "第45页为中银集团云资源清单表，属资源条目", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 46, "page_class": "other", "disposition": "background", "evidence": "第46页为集团云 IaaS 资源池与 VPC 设计，属设计细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 47, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "章节分隔页：重复显示「架构管理」，引出应用架构", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 48, "page_class": "other", "disposition": "background", "evidence": "第48页为应用视角下技术架构定义与任务的说明，与第19页技术架构定义重复", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 49, "page_class": "concept_definition", "disposition": "keep", "evidence": "第49页给出应用架构定义（对实现业务流程、满足业务部门需求的应用结构和应用交互的描述）、应用与应用程序组件定义，并给出渠道整合层、用户交互层、集成层、业务服务层、数据管理层、智能分析层六层结构", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 50, "page_class": "concept_definition", "disposition": "keep", "evidence": "第50页明确合理架构分层可简化复杂架构设计、复用应用功能、减少内外部变化影响范围，并以竖井式→模块化→分层模块化三阶段图对比", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 51, "page_class": "other", "disposition": "background", "evidence": "第51页为分层分平台框架的分层说明，属各层职责罗列", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 52, "page_class": "other", "disposition": "background", "evidence": "第52页为应用部署分析方法，属方法步骤罗列", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 53, "page_class": "other", "disposition": "background", "evidence": "第53页为应用双活灾备部署模式（AA-A 等）图示，与第54页选取原则重复", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 54, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第54页给出六种应用部署模式选取原则：AA（无库/过程数据可丢、主数据几乎不变，同城异地）、AA-E（RPO 要求低、RTO 较高，最终一致双活）、PA（单元化、分区双活）、AQ（读多写少、读写分离双活、仅同城）、AA-A（交易量大、非对称双活、同城）、AS（交易量小或响应要求极高，同城异地）", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 55, "page_class": "other", "disposition": "background", "evidence": "第55页为应用部署地点确定依据（应用系统布局策略工作要求），属管理安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 56, "page_class": "other", "disposition": "background", "evidence": "第56页为应用高可用部署说明，属部署要点", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 57, "page_class": "other", "disposition": "background", "evidence": "第57页为应用灾备部署与灾难恢复级别匹配说明，属部署要点", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 58, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "章节分隔页：重复显示「架构管理」，引出容量管理", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 59, "page_class": "concept_definition", "disposition": "keep", "evidence": "第59页给出容量管理背景（2012 年参照 ITIL 制定制度、架构转型与互联网促销带来评估难度上升、监管与审计力度增强）与工作目标（参照国家标准、对标同业，通过分析评估改进保证容量满足当前与未来需要、提高资源使用效能）", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 60, "page_class": "other", "disposition": "background", "evidence": "第60页为国际、国家标准清单（含 GB/T 33136 等），属标准引用", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 61, "page_class": "other", "disposition": "background", "evidence": "第61页为国家标准中容量管理能力和技术要求条目，属标准条款罗列", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 62, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第62页给出容量管理成熟度五级（按 GB/T 33136-2024）：一级初始级、二级经验级为依赖人工经验的初级阶段，三级规范级为标准化流程与自动化监控，四级先进级为自动化分析与动态调整，五级引领级为全面智能化；我行已满足规范级、未满足先进级全部要求", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 63, "page_class": "other", "disposition": "background", "evidence": "第63页为大型商业银行同业调研结论，属调研材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 64, "page_class": "other", "disposition": "background", "evidence": "第64页为大型互联网金融机构同业调研结论，属调研材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 65, "page_class": "other", "disposition": "background", "evidence": "第65页为提升方向页，属改进举措罗列", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 66, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "章节分隔页：重复显示「容量管理」", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 67, "page_class": "other", "disposition": "background", "evidence": "第67页为容量管理工作体系说明，属组织与机制安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 68, "page_class": "principle_policy", "disposition": "keep", "evidence": "第68页给出方法论1 全生命周期：狭义容量管理仅含投产与运维，但故障复盘发现容量问题多源自开发设计阶段非功能需求考虑不足（未做限流与松耦合隔离、代码质量与性能不优），故扩至需求分析、设计、开发、测试阶段并以非功能需求落标管控", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 69, "page_class": "mechanism_process", "disposition": "keep", "evidence": "第69页给出方法论2：应用之间横向贯通三步（梳理交易路径、按同比或环比预测峰值、应用层容量评估并与预测峰值比对）；基础设施纵向穿透两步（梳理组件范围建应用台账、结合指标体系做实例级平台级评估识别瓶颈）", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 70, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第70页给出四类容量管理场景（投产前、日常、重点保障、投产变更）及各自风险来源，并说明《容量管理规范》管流程与职责、《容量管理技术实施指南》管对象范围、指标条目、阈值与标准分析方法", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 71, "page_class": "other", "disposition": "background", "evidence": "第71页为投产前容量管理各阶段要求，属流程细则", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 72, "page_class": "other", "disposition": "background", "evidence": "第72页为日常容量管理的 PD 持续改进机制，属机制说明", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 73, "page_class": "other", "disposition": "background", "evidence": "第73页为重点保障容量管理适用场景（节假日、促销、季末结息等）说明，属场景列举", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 74, "page_class": "other", "disposition": "background", "evidence": "第74页为重点保障场景下梳理系统范围的做法，属操作步骤", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 75, "page_class": "other", "disposition": "background", "evidence": "第75页为重点保障场景下预测峰值的方法，属操作步骤", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 76, "page_class": "mechanism_process", "disposition": "keep", "evidence": "第76页给出重点保障应用层容量评估三方法：对比历史峰值（架构基本不变且预测值低于历史峰值则风险可控）、对比性能测试峰值（预测值高于历史或无历史峰值时）、纵向穿透（压测结果可信度低时），并说明可信度取决于测试时间、交易混合比、挡板响应时间", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 77, "page_class": "other", "disposition": "background", "evidence": "第77页为重点保障场景下基础设施容量评估，属操作步骤", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 78, "page_class": "other", "disposition": "background", "evidence": "第78页为投产变更场景下系统资源评估，属操作步骤", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 79, "page_class": "other", "disposition": "background", "evidence": "第79页为投产变更场景下网络带宽资源评估，属操作步骤", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 80, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "章节分隔页：重复显示「容量管理」", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 81, "page_class": "other", "disposition": "background", "evidence": "第81页为容量指标技术标准说明，属指标条目罗列", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 82, "page_class": "principle_policy", "disposition": "keep", "evidence": "第82页给出容量监控定义与两种方式（实时监控超阈值自动报警、周期巡检），并给出监控原则：可明确代表性能容量情况的指标必须实时监控；周期类、非实时指标适用周期巡检（资源池每周、网络带宽按周、机房空间每月）", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 83, "page_class": "other", "disposition": "background", "evidence": "第83页为业务交易量与应用性能类容量指标示例，属指标示例", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 84, "page_class": "other", "disposition": "background", "evidence": "第84页为容量分析算法说明，属方法罗列", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 85, "page_class": "principle_policy", "disposition": "keep", "evidence": "第85页给出容量优化三类措施（应用优化、资源扩容、资源缩容）与选择原则：达关注阈值启动分析、达警戒阈值启动优化或扩容；优先应用层优化再扩容；均值高需扩容、仅峰值高优先应用优化，并给出峰值/均值四象限判断", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 86, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "章节分隔页：重复显示「容量管理」，引出灾备管理", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 87, "page_class": "other", "disposition": "background", "evidence": "第87页为监管对商业银行灾难恢复的制度要求，属监管背景", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 88, "page_class": "other", "disposition": "background", "evidence": "第88页为我行容灾体系相关制度标准清单，属制度引用", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 89, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第89页说明按业务功能、时效性要求与中断影响分析将总行信息系统分为 T1-A、T1-B、T2、T3、无灾备五级，逐级给出定义与技术要求（同城系统级/异地系统级/异地数据级等），并说明各一级分行不再分级", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 90, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "章节分隔页：重复显示「灾备管理」", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 91, "page_class": "other", "disposition": "background", "evidence": "第91页为灾备建设体系说明，属体系框架", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 92, "page_class": "other", "disposition": "background", "evidence": "第92页为中心灾备工作内容和机制，属机制说明", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 93, "page_class": "other", "disposition": "background", "evidence": "第93页为中心灾备工作内容和机制续页，属机制说明", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 94, "page_class": "other", "disposition": "background", "evidence": "第94页为灾备建设和切换能力投产准入管控措施，属管控要求", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 95, "page_class": "other", "disposition": "background", "evidence": "第95页为灾备建设涉及两中心各部门协作安排，属组织协作", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 96, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "章节分隔页：重复显示「灾备管理」", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 97, "page_class": "other", "disposition": "background", "evidence": "第97页为中国银行灾备体系架构总览，属体系图", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 98, "page_class": "other", "disposition": "background", "evidence": "第98页为基础设施四地多中心架构图，属架构图", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 99, "page_class": "concept_definition", "disposition": "keep", "evidence": "第99页说明四地双核架构下的多中心资源池布局，构建「四地多中心」基础设施与基础技术平台，支持同城双中心交易并行处理、异地分钟级整体切换，并图示同城同步、异地异步的复制关系", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 100, "page_class": "other", "disposition": "background", "evidence": "第100页为集中式架构灾备技术实现（基于存储复制），属技术细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 101, "page_class": "other", "disposition": "background", "evidence": "第101页为分布式架构灾备技术实现，属技术细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 102, "page_class": "other", "disposition": "background", "evidence": "第102页为灾备双活部署模式说明，与第54页部署模式原则重复", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 103, "page_class": "concept_definition", "disposition": "keep", "evidence": "第103页给出 IaaS/PaaS 高可用部署：Region 间不做数据复制、依靠应用架构与组件实现容灾，GCMP 统一纳管，Region 内划分 AZ 跨微模块部署，云外 NAS/对象存储做文件容灾；PaaS 侧 TDSQL 同城强同步异地异步保证 RPO=0、TSF 与 CRedis 本地高可用、CMQ 同城异步复制", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 104, "page_class": "other", "disposition": "background", "evidence": "第104页为应用架构两级注册中心部署说明，属部署细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 105, "page_class": "concept_definition", "disposition": "keep", "evidence": "第105页给出单元化部署结构：GZONE 全局区、RZONE 单元区（单元 0…N 及信创单元）、CZONE，并说明按客户号 hash 统一拆分数据分片与数据库单元、部署信创单元满足自主可控", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 106, "page_class": "mechanism_process", "disposition": "keep", "evidence": "第106页给出鸿鹄平台实现单元化架构的四个组件：交易路由转发、分库分表、单元定位（客户号 HASH）、分布式运维，并说明容灾切换时通过调整数据模型参数实现应用层流量切换、全业务单元同城秒级切换", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 107, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "章节分隔页：重复显示「灾备管理」，引出实切演练", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 108, "page_class": "other", "disposition": "background", "evidence": "第108页为信息系统灾备切换能力建设的背景，属背景材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 109, "page_class": "other", "disposition": "background", "evidence": "第109页为信息系统灾备切换演练开展情况，属工作进展", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 110, "page_class": "other", "disposition": "background", "evidence": "第110页为 2026 年人民银行库测工作安排，属年度计划", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 111, "page_class": "other", "disposition": "background", "evidence": "第111页为人民银行库测极限场景范围，属工作计划", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 112, "page_class": "other", "disposition": "background", "evidence": "第112页为库测极限场景的一键式切换脚本编排，属实施方案", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 113, "page_class": "other", "disposition": "background", "evidence": "第113页为库测极限场景重点关注事项，属工作安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 114, "page_class": "other", "disposition": "background", "evidence": "第114页为数字化转型下灾备平台建设，属建设安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-063", "page": 115, "page_class": "other", "disposition": "background", "evidence": "第115页为数字化转型下灾备体系化建设，属建设安排", "prompt_version": "admission-gate-v1.0"}
