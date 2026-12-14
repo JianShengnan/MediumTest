@@ -1,0 +1,62 @@
+{"unit_id": "u-045", "page": 1, "page_class": "cover", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "封面页：中国银行云计算平台概述，无理论内容", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 2, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "目录页：仅列算力基础、算力规划、中银云概况、中银云服务、分行云、集团云等章节名目", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 3, "page_class": "concept_definition", "disposition": "keep", "evidence": "第3页给出算力定义（处理数据、运行程序、完成任务的速度与效率）与金融算力三大关键要求（低时延、高可靠、强安全），并分四类介绍算力芯片", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 4, "page_class": "fact_metric", "disposition": "keep", "evidence": "第4页给出算力度量指标：IPS（核心数×时钟频率×IPC）、核心数、时钟频率、IPC、FLOPS（FP32/16/64、GFLOPS/TFLOPS/PFLOPS）、TOPS（INT8/INT4）", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 5, "page_class": "other", "disposition": "background", "evidence": "第5页说明我行信创 CPU 芯片构成（华为 ARM 与海光 x86 两类），属我行算力现状", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 6, "page_class": "other", "disposition": "background", "evidence": "第6页说明我行算力布局由「两地三中心」向「四地多中心双联邦」演进，属我行布局现状", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 7, "page_class": "other", "disposition": "background", "evidence": "第7页列出行内通用服务器规模与信创占比（截至 2026 年 5 月），为随统计口径变化的量化数据", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 8, "page_class": "other", "disposition": "background", "evidence": "第8页说明我行智算建设情况与 2026 年引入计划，属项目安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 9, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "章节分隔页：仅显示「算力基础」标题", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 10, "page_class": "principle_policy", "disposition": "keep", "evidence": "第10页给出基础设施规划总体思路「规划5年、看3年、1年迭代」，并以时间轴给出提前 5~10 年储备土地电力、1.5~2 年转化机柜与功率、1~3 月按模块交付、0.5 年业务储备机房资源", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 11, "page_class": "concept_definition", "disposition": "keep", "evidence": "第11页给出中长期资源规划（LRP）方法：5 年期按能耗与制冷瓶颈聚焦三类 IT 设备、颗粒度为逐年与数据中心/建筑；最近 1 年用工程与预算管理方法映射到 POD 交付单元并按季度迭代评估", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 12, "page_class": "other", "disposition": "background", "evidence": "第12页为按短期、中长期分段估算算力需求的总体说明，属方法铺垫，未出现独立可考结论", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 13, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "章节分隔页：仅显示「算力规划」标题", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 14, "page_class": "concept_definition", "disposition": "keep", "evidence": "第14页给出中银云定义（总行自行建设、自主运营的广义云计算平台统称），境内含总行云、分行云、集团云，总行云四地部署、分行云与集团云仅内蒙与合肥两地部署", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 15, "page_class": "other", "disposition": "background", "evidence": "第15页列出总行陆续发布的技术栈架构原则等文件清单，属制度背景", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 16, "page_class": "other", "disposition": "background", "evidence": "第16页说明以信创工程为推动力推动应用系统全面上云及总行上云率，属阶段性指标", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 17, "page_class": "other", "disposition": "background", "evidence": "第17页为中银云云边协同与应用系统部署优化说明，属架构演进背景", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 18, "page_class": "principle_policy", "disposition": "keep", "evidence": "第18页提出持续深化「双联邦、多层级」容灾备份体系，并按应用架构层（AP 异地多部署+DB 复制）、接入层（四地互联网出口区+SDN）、技术架构层、基础设施层分层说明", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 19, "page_class": "other", "disposition": "background", "evidence": "第19页说明依托境外信息中心建设区域云基础设施的全球化布局，属规划安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 20, "page_class": "concept_definition", "disposition": "keep", "evidence": "第20页给出云原生定义（利用云计算技术构建和运行应用的方法）与核心四要素（微服务架构、容器化部署、动态编排、持续交付）", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 21, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "章节分隔页：仅显示「中银云概况」标题", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 22, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第22页给出云服务三种部署形态：IaaS 云内直接提供、裸金属方式部署在 IaaS 云内、云外提供服务，并逐一说明典型服务与选择原因", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 23, "page_class": "concept_definition", "disposition": "keep", "evidence": "第23页给出 IaaS 定义（虚拟化形成池化的计算/存储/网络资源，经管理平台统一提供），并说明云平台与普通虚拟化平台的区别（全域资源池+高阶服务+完整云运营）", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 24, "page_class": "other", "disposition": "background", "evidence": "第24页为 IaaS 资源物理视图（ManageOne 与硬件分层示意），属架构图，无独立结论", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 25, "page_class": "other", "disposition": "background", "evidence": "第25页为 IaaS 平台可靠性设计示意（网络池、存储池等），属架构图", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 26, "page_class": "concept_definition", "disposition": "keep", "evidence": "第26页说明存算分离（计算节点提供 CPU/内存、存储节点提供分布式存储）与 7 机柜为一 POD 的高可用部署，最多容忍 2 个机柜掉电", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 27, "page_class": "concept_definition", "disposition": "keep", "evidence": "第27页说明 ManageOne 支持同城跨 Region 部署管理 2 个 Region 实现管理面高可用，业务面各 Region 相互独立、无数据复制、单 Region 故障不影响其余", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 28, "page_class": "concept_definition", "disposition": "keep", "evidence": "第28页说明 AZ 成对部署达到反亲和、应用分别部署在对称 AZ、每 AZ 独立 FusionStorage 集群相互隔离、单套故障不影响另一套可用性", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 29, "page_class": "concept_definition", "disposition": "background", "evidence": "第29页为软负载均衡 ELB 的服务说明，属具体云服务功能罗列，未形成独立可考结论", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 30, "page_class": "concept_definition", "disposition": "keep", "evidence": "第30页说明容器平台 CCE 属华为云 HCS 高阶服务、分敏捷版/标准版/Turbo 版，我行使用 Turbo 版并实现 VPC 与容器网络融合、虚拟机与容器直接互访", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 31, "page_class": "other", "disposition": "background", "evidence": "第31页为云原生技术架构（SOFA 一级注册中心等）组件罗列，属技术清单", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 32, "page_class": "other", "disposition": "background", "evidence": "第32页为 GaussDB 数据库服务说明，属产品功能罗列", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 33, "page_class": "other", "disposition": "background", "evidence": "第33页为 GaussDB 集中式存算一体部署架构图，属部署细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 34, "page_class": "other", "disposition": "background", "evidence": "第34页为 GaussDB 存算分离（Dorado）部署方案，属部署细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 35, "page_class": "other", "disposition": "background", "evidence": "第35页为 GaussDB 分布式存储一体部署架构图，属部署细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 36, "page_class": "other", "disposition": "background", "evidence": "第36页为 TDSQL 部署架构图，属部署细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 37, "page_class": "other", "disposition": "background", "evidence": "第37页为 TSF 部署架构图，属部署细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 38, "page_class": "other", "disposition": "background", "evidence": "第38页为 Redis（Credis）部署架构图，属部署细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 39, "page_class": "other", "disposition": "background", "evidence": "第39页为 TDMQ 部署架构图，属部署细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 40, "page_class": "other", "disposition": "background", "evidence": "第40页为 GBase 部署架构图，属部署细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 41, "page_class": "other", "disposition": "background", "evidence": "第41页介绍 TBDS（Tencent Big Data Suite）功能架构，属产品功能罗列", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 42, "page_class": "other", "disposition": "background", "evidence": "第42页为 TBDS 组件架构图，属部署细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 43, "page_class": "concept_definition", "disposition": "keep", "evidence": "第43页列出云外硬件外设清单（负载均衡器、SSL 加速器、加密机、DNS 服务器、签名服务器等），并给出负载均衡器定义、主备架构与 HTTP 场景 VIP+80 端口的访问过程", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 44, "page_class": "concept_definition", "disposition": "keep", "evidence": "第44页给出 SSL 加速器定义（卸载 SSL/TLS 加解密、减轻后端负担）、集群+负载均衡的高可用部署与「负载—加速器—负载」三层架构、HTTPS 443 场景", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 45, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "章节分隔页：仅显示「中银云服务」标题", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 46, "page_class": "concept_definition", "disposition": "keep", "evidence": "第46页给出分行云定义（基于自有机房自主建设、自主运维、主要服务分行的云基础设施），说明服务 37 家分行、各分行作为独立租户，并定义租户与责任划分", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 47, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第47页明确分行云业务区域为云内网区、云 DMZ 区、非云化区（内网及 DMZ）三大部分，并图示管理区、网络服务区、业务区与内蒙自建/合肥灾备两地", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 48, "page_class": "other", "disposition": "background", "evidence": "第48页为分行云服务目录清单，属服务项罗列", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 49, "page_class": "concept_definition", "disposition": "keep", "evidence": "第49页给出 VPC（虚拟私有云）定义与自定义网段/IP/路由/ACL 能力，并说明分行云多租户通过 VPC 隔离、每租户内网与 DMZ 各一个 VPC、内网 PaaS 共用一个 VPC", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 50, "page_class": "other", "disposition": "background", "evidence": "第50页为分行内网 PaaS 访问隔离策略示意（Region 维度），属部署细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 51, "page_class": "other", "disposition": "background", "evidence": "第51页为内网 PaaS 访问隔离策略续图，属部署细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 52, "page_class": "other", "disposition": "background", "evidence": "第52页为内网 PaaS 访问隔离策略（IaaS 信创维度）示意，属部署细节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 53, "page_class": "concept_definition", "disposition": "keep", "evidence": "第53页给出云数仓 GCDW（GBase Cloud Data Warehouse）定义：基于列存储的分布式大规模并行处理弹性云数据仓库，与 gbase-8a 的差异为存算分离、可单独扩容、按租户隔离，支持 K8S 与主机两种部署形式", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 54, "page_class": "concept_definition", "disposition": "keep", "evidence": "第54页给出集团云定义（基于自有机房自主建设、自主运维、主要服务各综合经营公司的云基础设施），服务 14 家综合经营公司、各公司作为独立租户", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 55, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第55页明确集团云业务区域为云内网\\DMZ 区、非云化区（内网及 DMZ）两大部分，并图示内网 IaaS/PaaS、互联网 DMZ、外联网 DMZ 与内蒙自建/合肥灾备", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 56, "page_class": "other", "disposition": "background", "evidence": "第56页为集团云服务目录清单，属服务项罗列", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 57, "page_class": "other", "disposition": "background", "evidence": "第57页为集团云管理要求（安全合规等）说明，属管理安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 58, "page_class": "other", "disposition": "background", "evidence": "第58页为集团云租户体系示意，与第60页租户管理要求重复，未单独取证", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 59, "page_class": "other", "disposition": "background", "evidence": "第59页为集团云职责分工（总行金融科技等）说明，属组织安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 60, "page_class": "principle_policy", "disposition": "keep", "evidence": "第60页给出集团云租户管理五项要求：公共/私有租户划分、隔离原则（必要互联经外联 DMZ、禁止直接互访）、租户运维「谁申请谁负责」、配额管理、资源使用禁止对外出租出借", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 61, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第61页给出运维管理「N+1」模式：N 项制度流程管理（变更、访问控制、事件、技术标准、性能和容量、服务连续性、服务请求、问题、通信与操作安全、信息科技治理）+1 项商务管理（定价模型、合同管理、持续改进）", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-045", "page": 62, "page_class": "cover", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "结束页：仅显示「谢谢！」，无内容", "prompt_version": "admission-gate-v1.0"}
