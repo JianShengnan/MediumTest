@@ -1,0 +1,45 @@
+{"unit_id": "u-049", "page": 1, "page_class": "cover", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "封面页：“十五五”增强科技支撑能力和运营效率规划（科技篇），金融科技部", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 2, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "目录页：工作经验、现状与思路、主要领域三部分", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 3, "page_class": "other", "disposition": "background", "evidence": "第3页为规划编制过程与会议时间线，含具体日期与人事安排，随项目推进变化", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 4, "page_class": "other", "disposition": "background", "evidence": "第4页说明前期工作（完整性、对标规划监管要求、现状难点问题梳理），属过程性材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 5, "page_class": "other", "disposition": "background", "evidence": "第5页梳理中央及国家层面战略要求，属政策背景", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 6, "page_class": "other", "disposition": "background", "evidence": "第6页梳理监管指导意见要求，属政策背景", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 7, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第7页给出定性目标+定量指标的设定思路及五类定性目标包含要点", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 8, "page_class": "other", "disposition": "background", "evidence": "第8页为规划框架说明（含十四五发展回顾与十五五形势分析），属结构说明", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 9, "page_class": "other", "disposition": "background", "evidence": "第9页为数字金融十五五规划框架说明", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 10, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第10页说明集团“1+7”规划体系、7个编制主题与集团规划到子规划的承接关系", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 11, "page_class": "other", "disposition": "background", "evidence": "第11页为金融科技规划量化指标表，指标值随规划与考核周期调整", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 12, "page_class": "other", "disposition": "background", "evidence": "第12页为数字金融规划量化指标表，指标值随规划调整", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 13, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "目录页：工作经验、现状与思路、主要领域", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 14, "page_class": "other", "disposition": "background", "evidence": "第14页为组织架构与人才建设现状描述，属现状材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 15, "page_class": "other", "disposition": "background", "evidence": "第15页为组织架构与人才建设举措及预期效果，属规划安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 16, "page_class": "principle_policy", "disposition": "keep", "evidence": "第16页给出四地多中心部署规划、双联架构体系与各联部署对象", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 17, "page_class": "other", "disposition": "background", "evidence": "第17页为机房建设与服务能力提升举措，属具体工程安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 18, "page_class": "other", "disposition": "background", "evidence": "第18页为技术架构转型现状（云平台推进），属现状材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 19, "page_class": "other", "disposition": "background", "evidence": "第19页为企业级技术平台体系现状，属现状材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 20, "page_class": "other", "disposition": "background", "evidence": "第20页为信创工程验收现状，属现状材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 21, "page_class": "other", "disposition": "background", "evidence": "第21页为人工智能+平台建设现状，属现状材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 22, "page_class": "other", "disposition": "background", "evidence": "第22页为人工智能+举措（智算底座等），属规划安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 23, "page_class": "other", "disposition": "background", "evidence": "第23页为数据治理现状问题，属现状材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 24, "page_class": "other", "disposition": "background", "evidence": "第24页为数据治理举措（统一数据标准等），属规划安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 25, "page_class": "other", "disposition": "background", "evidence": "第25页为全球化科技支撑现状与海外信息中心布局，属现状材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 26, "page_class": "other", "disposition": "background", "evidence": "第26页为全球化指标提升举措，含具体指标目标", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 27, "page_class": "other", "disposition": "background", "evidence": "第27页为综合化科技支撑现状，属现状材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 28, "page_class": "other", "disposition": "background", "evidence": "第28页为强化总行综合化科技支撑举措，属规划安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 29, "page_class": "other", "disposition": "background", "evidence": "第29页为分行科技服务现状，属现状材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 30, "page_class": "other", "disposition": "background", "evidence": "第30页为项目管理与研发效能现状，属现状材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 31, "page_class": "other", "disposition": "background", "evidence": "第31页为项目管理体系举措，属规划安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 32, "page_class": "other", "disposition": "background", "evidence": "第32页为需求研发与管理现状背景，属现状材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 33, "page_class": "other", "disposition": "background", "evidence": "第33页为需求研发重点举措，属规划安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 34, "page_class": "other", "disposition": "background", "evidence": "第34页为生产安全及运维管理现状，属现状材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 35, "page_class": "other", "disposition": "background", "evidence": "第35页为生产安全指标改进目标，含具体指标", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 36, "page_class": "other", "disposition": "background", "evidence": "第36页为网络安全管理组织架构现状，属现状材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 37, "page_class": "other", "disposition": "background", "evidence": "第37页为网络安全挑战与应对举措，属规划安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 38, "page_class": "other", "disposition": "background", "evidence": "第38页为制度合规管理现状，属现状材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 39, "page_class": "other", "disposition": "background", "evidence": "第39页为制度合规建设目标，属规划安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 40, "page_class": "mechanism_process", "disposition": "keep", "evidence": "第40页列出揭榜挂帅、成果复制推广、创新研发管理三项科技创新机制及组织方向", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 41, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "目录页：仅列主要领域章节", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 42, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第42页按五篇大文章分栏给出科技金融、绿色金融、普惠金融、养老金融、数字金融的支撑举措", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 43, "page_class": "other", "disposition": "background", "evidence": "第43页为公司及个金领域赋能举措罗列，属规划安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 44, "page_class": "other", "disposition": "background", "evidence": "第44页为风险领域赋能与集团风险管理平台说明，属规划安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-049", "page": 45, "page_class": "cover", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "结束页：培训结束", "prompt_version": "admission-gate-v1.0"}
