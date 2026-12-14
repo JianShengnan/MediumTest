@@ -37,12 +37,25 @@ function dueOf(unitId: string) {
 </script>
 
 <template>
-  <h1>课程（内容版本 {{ pack.content_version }}）</h1>
-  <p class="muted">
-    生成时间 {{ pack.generated_at }} · 来源 {{ pack.source }} · 共
-    {{ allCards(pack, includePreview()).length }} 张卡片、
-    {{ pack.questions.formal.length + (includePreview() ? pack.questions.preview.length : 0) }} 道题
-  </p>
+  <section class="hero">
+    <p class="hero-kicker">CERTIFICATION · STUDY</p>
+    <h1 class="hero-title">把知识点，<br />读成自己的。</h1>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">{{ allCards(pack, includePreview()).length }}</div>
+        <div class="label">知识卡片</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">{{ pack.questions.formal.length + (includePreview() ? pack.questions.preview.length : 0) }}</div>
+        <div class="label">题目</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">{{ pack.courses.length }}</div>
+        <div class="label">课程单元</div>
+      </div>
+    </div>
+    <p class="muted">内容版本 {{ pack.content_version }} · {{ pack.generated_at.slice(0, 10) }} · 今日待复习见各单元</p>
+  </section>
   <div v-for="g in grouped" :key="g.level">
     <h2>{{ g.level }}</h2>
     <router-link v-for="c in g.courses" :key="c.unit_id" class="card course-item" :to="`/course/${c.unit_id}`">

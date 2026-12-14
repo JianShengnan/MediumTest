@@ -10,7 +10,8 @@ import os
 import sys
 from datetime import datetime, timezone
 
-from fastapi import Cookie, FastAPI, HTTPException, Response
+from fastapi import Cookie, FastAPI, HTTPException, Request, Response
+from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -78,6 +79,59 @@ def create_app(db_path: str | None = None, secure_cookie: bool | None = None) ->
     @app.get("/api/health")
     def health() -> dict:
         return {"ok": True, "time": now_iso()}
+
+    # ---- 原 PDF 取流（与 vite dev 中间件同口径：支持 Range 206，PDF.js 分段加载） ----
+    import json
+    import pathlib
+
+    repo = pathlib.Path(os.environ.get("EXAM_APP_REPO", os.path.join(os.path.dirname(__file__), "..", "..", ".."))).resolve()
+    pdf_map: dict[str, pathlib.Path] = {}
+    manifest_file = repo / "manifest.jsonl"
+    if manifest_file.exists():
+        for line in manifest_file.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if row.get("unit_id"):
+                pdf_map[row["unit_id"]] = repo / row["path"]
+
+    @app.get("/pdf/{unit_id}")
+    def pdf(unit_id: str, request: Request):
+        path = pdf_map.get(unit_id)
+        if not path or not path.is_file():
+            raise HTTPException(404, f"pdf not found for unit {unit_id}")
+        size = path.stat().st_size
+        headers = {"Accept-Ranges": "bytes", "Cache-Control": "no-cache"}
+        range_header = request.headers.get("range")
+        if range_header:
+            import re
+
+            m = re.match(r"bytes=(\d*)-(\d*)", range_header)
+            start = int(m.group(1)) if m and m.group(1) else 0
+            end = int(m.group(2)) if m and m.group(2) else size - 1
+            if start > end or start >= size:
+                return Response(status_code=416, headers={"Content-Range": f"bytes */{size}"})
+            end = min(end, size - 1)
+            length = end - start + 1
+
+            def stream():
+                with open(path, "rb") as f:
+                    f.seek(start)
+                    left = length
+                    while left > 0:
+                        chunk = f.read(min(64 * 1024, left))
+                        if not chunk:
+                            break
+                        left -= len(chunk)
+                        yield chunk
+
+            return StreamingResponse(
+                stream(),
+                status_code=206,
+                media_type="application/pdf",
+                headers={**headers, "Content-Range": f"bytes {start}-{end}/{size}", "Content-Length": str(length)},
+            )
+        return FileResponse(path, media_type="application/pdf", headers=headers)
 
     @app.post("/api/register")
     def register(body: RegisterIn, response: Response) -> dict:

@@ -141,6 +141,41 @@ class ServerApiTest(unittest.TestCase):
         self.assertEqual(self.client.post("/api/sync/push", json={}).status_code, 401)
         self.assertEqual(self.client.get("/api/sync/pull").status_code, 401)
 
+    def test_pdf_range_streaming(self):
+        import json
+        import tempfile as tf
+
+        with tf.TemporaryDirectory() as repo:
+            content = b"%PDF-1.4 fake-pdf-bytes-for-range-test"
+            pdf_path = os.path.join(repo, "pdfs", "t")
+            os.makedirs(pdf_path)
+            with open(os.path.join(pdf_path, "a.pdf"), "wb") as f:
+                f.write(content)
+            with open(os.path.join(repo, "manifest.jsonl"), "w") as f:
+                f.write(json.dumps({"unit_id": "u-t1", "path": "pdfs/t/a.pdf"}) + "\n")
+
+            os.environ["EXAM_APP_REPO"] = repo
+            try:
+                app = create_app(self.tmp.name + "-pdf", secure_cookie=False)
+                client = TestClient(app)
+                full = client.get("/pdf/u-t1")
+                self.assertEqual(full.status_code, 200)
+                self.assertEqual(full.content, content)
+                self.assertEqual(full.headers["accept-ranges"], "bytes")
+
+                part = client.get("/pdf/u-t1", headers={"Range": "bytes=0-4"})
+                self.assertEqual(part.status_code, 206)
+                self.assertEqual(part.content, content[:5])
+                self.assertEqual(part.headers["content-range"], f"bytes 0-4/{len(content)}")
+
+                bad = client.get("/pdf/u-t1", headers={"Range": f"bytes={len(content)}-999"})
+                self.assertEqual(bad.status_code, 416)
+                self.assertEqual(client.get("/pdf/u-none").status_code, 404)
+            finally:
+                os.environ.pop("EXAM_APP_REPO", None)
+                if os.path.exists(self.tmp.name + "-pdf"):
+                    os.unlink(self.tmp.name + "-pdf")
+
 
 if __name__ == "__main__":
     unittest.main()

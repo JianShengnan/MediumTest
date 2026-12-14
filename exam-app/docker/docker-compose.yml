@@ -1,0 +1,31 @@
+# 用法（在仓库根目录执行）：
+#   docker compose -f exam-app/docker/docker-compose.yml up -d --build
+# 前端入口：http://<服务器>:8080（生产建议外层加 Caddy/Nginx 做 HTTPS 终结）
+services:
+  server:
+    build:
+      context: ../../
+      dockerfile: exam-app/docker/server.Dockerfile
+    volumes:
+      # manifest 与原始 PDF 只读挂载（PDF 从主机目录直接取流，不进镜像）
+      - ../../manifest.jsonl:/repo/manifest.jsonl:ro
+      - ../../pdfs:/repo/pdfs:ro
+      - exam-app-data:/data
+    environment:
+      # 仅当外层无 HTTPS（纯 HTTP 调试）时取消注释：
+      # EXAM_APP_INSECURE_COOKIE: "1"
+      TZ: Asia/Shanghai
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ../../
+      dockerfile: exam-app/docker/web.Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - server
+    restart: unless-stopped
+
+volumes:
+  exam-app-data:
