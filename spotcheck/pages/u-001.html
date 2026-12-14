@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>u-001 人工抽检</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#222}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e0e3e8;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}
+.pill{background:#eef2f7;border-radius:12px;padding:3px 12px;font-size:12px;color:#555}
+.namebox{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:13px}
+.namebox input{border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;width:120px}
+.btn{border:0;border-radius:7px;padding:7px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.btn-export{background:#1a5fb4;color:#fff} .btn-copy{background:#eef2f7;color:#333}
+.layout{display:flex;gap:0;align-items:flex-start}
+.viewer{flex:0 0 55%;max-width:55%;padding:14px 18px;overflow:visible}
+.pgwrap{margin-bottom:18px} .pgwrap img{width:100%;border:1px solid #d6dade;border-radius:8px;display:block;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pglabel{font-weight:700;color:#1a5fb4;margin-bottom:4px;font-size:14px}
+.items{flex:1;padding:14px 18px;min-width:0}
+.item,.sub-item{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.sub-item{background:#fafcfd;margin:10px 0 4px;border-left:3px solid #cdd8e6}
+.it-head{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.iid{font-family:monospace;font-weight:700;color:#1a5fb4;font-size:13px}
+.tag{background:#eef2f7;color:#555;border-radius:10px;padding:1px 9px;font-size:12px}
+.it-src{color:#999;font-size:12px;margin-left:auto}
+.plink{color:#1a5fb4;cursor:pointer;text-decoration:underline}
+.kb-def{font-size:13px;margin:4px 0} .kb-pts{font-size:13px;padding-left:18px;margin:4px 0;line-height:1.6}
+.stem{font-size:14px;margin:4px 0} .opt{font-size:13px;padding:3px 8px;margin:2px 0;border-radius:5px}
+.opt-c{background:#e8f7ee;color:#1a7f4b;font-weight:600}
+.ansl{font-size:12px;color:#555;margin-top:4px;line-height:1.5}
+.verdict{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.vb{border:1.5px solid #c8cdd6;background:#fff;border-radius:7px;padding:5px 14px;cursor:pointer;font-size:13px;font-weight:600;color:#666}
+.vb.sel-pass{background:#1a7f4b;color:#fff;border-color:#1a7f4b}
+.vb.sel-fail{background:#b3261e;color:#fff;border-color:#b3261e}
+.vb.sel-uncertain{background:#b8860b;color:#fff;border-color:#b8860b}
+.comment{flex:1;min-width:160px;border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;font-size:12px}
+.progress{position:sticky;top:52px;z-index:19;background:#eef2f7;padding:6px 18px;font-size:13px}
+.item-done .it-head{} .ok-count{color:#1a7f4b;font-weight:700}
+.acard{border-left:3px solid #b8860b}
+footer{padding:10px 18px;color:#888;font-size:12px}
+#exportArea{width:100%;height:110px;font-family:monospace;font-size:11px;margin-top:8px}
+</style></head><body>
+<header><h1>u-001 人工抽检</h1>
+<span class="pill">样本：知识点 10/50 · 题目 9 · 拦截审计 5 页</span>
+<span class="pill">规范 spotcheck-v1.0</span>
+<div class="namebox">复核人 <input id="reviewer" placeholder="姓名（导出前必填）">
+<button class="btn btn-export" onclick="exportJson()">导出结果 JSON</button>
+<button class="btn btn-copy" onclick="copyJson()">复制到剪贴板</button></div></header>
+<div class="progress" id="progress">抽检进度：<span class="ok-count" id="pcount">0 / 15</span>（知识点+拦截页已判定；题目随所属知识点一并判定，亦可单独改判）</div>
+<div class="layout">
+<div class="viewer"><div class="pgwrap" id="pg-1"><div class="pglabel">P1</div><img loading="lazy" src="../pages_img/u-001/p001.jpg" alt="P1"></div>
+<div class="pgwrap" id="pg-4"><div class="pglabel">P4</div><img loading="lazy" src="../pages_img/u-001/p004.jpg" alt="P4"></div>
+<div class="pgwrap" id="pg-7"><div class="pglabel">P7</div><img loading="lazy" src="../pages_img/u-001/p007.jpg" alt="P7"></div>
+<div class="pgwrap" id="pg-13"><div class="pglabel">P13</div><img loading="lazy" src="../pages_img/u-001/p013.jpg" alt="P13"></div>
+<div class="pgwrap" id="pg-17"><div class="pglabel">P17</div><img loading="lazy" src="../pages_img/u-001/p017.jpg" alt="P17"></div>
+<div class="pgwrap" id="pg-21"><div class="pglabel">P21</div><img loading="lazy" src="../pages_img/u-001/p021.jpg" alt="P21"></div>
+<div class="pgwrap" id="pg-23"><div class="pglabel">P23</div><img loading="lazy" src="../pages_img/u-001/p023.jpg" alt="P23"></div>
+<div class="pgwrap" id="pg-25"><div class="pglabel">P25</div><img loading="lazy" src="../pages_img/u-001/p025.jpg" alt="P25"></div>
+<div class="pgwrap" id="pg-31"><div class="pglabel">P31</div><img loading="lazy" src="../pages_img/u-001/p031.jpg" alt="P31"></div>
+<div class="pgwrap" id="pg-41"><div class="pglabel">P41</div><img loading="lazy" src="../pages_img/u-001/p041.jpg" alt="P41"></div>
+<div class="pgwrap" id="pg-61"><div class="pglabel">P61</div><img loading="lazy" src="../pages_img/u-001/p061.jpg" alt="P61"></div>
+<div class="pgwrap" id="pg-66"><div class="pglabel">P66</div><img loading="lazy" src="../pages_img/u-001/p066.jpg" alt="P66"></div>
+<div class="pgwrap" id="pg-67"><div class="pglabel">P67</div><img loading="lazy" src="../pages_img/u-001/p067.jpg" alt="P67"></div>
+<div class="pgwrap" id="pg-73"><div class="pglabel">P73</div><img loading="lazy" src="../pages_img/u-001/p073.jpg" alt="P73"></div></div>
+<div class="items">
+<div class="kcard item" data-id="kb-u-001-002">
+<div class="it-head"><span class="iid">kb-u-001-002</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(4)" href="javascript:void(0)">P4↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-001-001">
+<div class="it-head"><span class="iid">q-u-001-001</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-001-002 · P4</span></div>
+<div class="stem">现行信息科技项目中，&quot;为满足安全生产需要，以数据生产、加工和流程决策提供支撑的技术环境设备、工程机电等基础设施配套&quot;属于（）。</div><div class="opt">IT基础设施项目</div><div class="opt">IT应用项目</div><div class="opt">IT费用项目</div><div class="opt">敏态项目</div>
+<div class="ansl">答案：<b>A</b>　解析：IT项目三类划分：IT应用项目=建设和优化信息系统；IT基础设施项目=支撑安全生产的基础设施配套；IT费用项目=设备维护维修等费用。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-001-008">
+<div class="it-head"><span class="iid">kb-u-001-008</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(7)" href="javascript:void(0)">P7↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-001-006">
+<div class="it-head"><span class="iid">q-u-001-006</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-001-008 · P7</span></div>
+<div class="stem">应用项目中，战略项目以产能定需求，常规项目以需求定产能。</div>
+<div class="ansl">答案：<b>错误</b>　解析：基本原则恰好相反：战略项目以需求定产能，常规项目以产能定需求；敏态项目刚性需求和紧急项目预留产能予以保障。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-001-018">
+<div class="it-head"><span class="iid">kb-u-001-018</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(13)" href="javascript:void(0)">P13↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-001-018">
+<div class="it-head"><span class="iid">q-u-001-018</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-001-018 · P13</span></div>
+<div class="stem">敏态项目和紧急项目无须进行项目评审，由金融科技部负责审核。</div>
+<div class="ansl">答案：<b>正确</b>　解析：战略项目和常规项目需进行项目评审；敏态项目和紧急项目无须项目评审，由金融科技部负责审核。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-001-029">
+<div class="it-head"><span class="iid">kb-u-001-029</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(17)" href="javascript:void(0)">P17↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-001-029">
+<div class="it-head"><span class="iid">q-u-001-029</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-001-029 · P17</span></div>
+<div class="stem">软件交付件的&quot;四性&quot;要求包括（）。</div><div class="opt">系统性</div><div class="opt">准确性</div><div class="opt">完整性</div><div class="opt">盈利性</div>
+<div class="ansl">答案：<b>A、B、C</b>　解析：交付件管理要求保障系统性、准确性、完整性和安全性；&quot;盈利性&quot;不属于交付件四性。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-001-038">
+<div class="it-head"><span class="iid">kb-u-001-038</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(21)" href="javascript:void(0)">P21↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-001-038">
+<div class="it-head"><span class="iid">q-u-001-038</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-001-038 · P21</span></div>
+<div class="stem">项目变更管理的基本原则是（）。</div><div class="opt">项目变更不得改变原项目目标范围</div><div class="opt">项目变更可自主调整项目目标范围</div><div class="opt">变更无需评估直接实施</div><div class="opt">变更后无需重新审批</div>
+<div class="ansl">答案：<b>A</b>　解析：项目变更不得改变原项目目标范围；由项目主管部门评估是否改变原目标范围，如改变应提交原审批机构或个人审批。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-001-039">
+<div class="it-head"><span class="iid">kb-u-001-039</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(21)" href="javascript:void(0)">P21↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-001-040">
+<div class="it-head"><span class="iid">q-u-001-040</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-001-039 · P21</span></div>
+<div class="stem">实施计划变更审核中，敏态项目由谁审核？</div><div class="opt">金融科技部</div><div class="opt">业务研发部</div><div class="opt">财务管理部</div><div class="opt">信息科技运营中心</div>
+<div class="ansl">答案：<b>A</b>　解析：实施计划变更：敏态项目由金融科技部审核；常规和紧急项目需提交项目评审；60人年（含）以上或外购预算3000万（含）以上需提交数金委审议。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-001-044">
+<div class="it-head"><span class="iid">kb-u-001-044</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(31)" href="javascript:void(0)">P31↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-001-043">
+<div class="it-head"><span class="iid">q-u-001-043</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-001-044 · P31</span></div>
+<div class="stem">常规项目、战略项目为&quot;计划内&quot;，敏态项目、紧急项目为&quot;计划外&quot;。</div>
+<div class="ansl">答案：<b>正确</b>　解析：项目计划无需提前申报，仅与项目类型相关：常规、战略项目为计划内；敏态、紧急项目为计划外。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-001-045">
+<div class="it-head"><span class="iid">kb-u-001-045</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(41)" href="javascript:void(0)">P41↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-001-044">
+<div class="it-head"><span class="iid">q-u-001-044</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-001-045 · P41</span></div>
+<div class="stem">下列属于&quot;新建涉外包系统&quot;的情形有（）。</div><div class="opt">首次建立的涉外包系统（或模块）</div><div class="opt">从已有自主系统转为涉外包的系统（或模块）</div><div class="opt">引入新外包厂商的已有涉外包系统（或模块）</div><div class="opt">对已有自主系统进行日常补丁修复</div>
+<div class="ansl">答案：<b>A、B、C</b>　解析：新建涉外包系统三情形=首次建立、自主转涉外包、引入新外包厂商；日常补丁修复不属于。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-001-047">
+<div class="it-head"><span class="iid">kb-u-001-047</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(66)" href="javascript:void(0)">P66↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-001-049">
+<div class="it-head"><span class="iid">kb-u-001-049</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(73)" href="javascript:void(0)">P73↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-001-046">
+<div class="it-head"><span class="iid">q-u-001-046</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-001-049 · P73</span></div>
+<div class="stem">实施阶段变更管理中，技术评估变更由谁发起？</div><div class="opt">开发机构</div><div class="opt">项目主管部门</div><div class="opt">财务管理部</div><div class="opt">数金委</div>
+<div class="ansl">答案：<b>A</b>　解析：因需求变更或技术方案、工作量及预算、实施计划等发生变化，均在IT资产管理工具完成技术评估变更，由开发机构发起，线上流程需与立项时技术评估相同。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<h3 style="margin:16px 0 8px;color:#9a6b00">页拦截审计（确认 L1 是否漏抽）</h3>
+<div class="acard item" data-id="page-1">
+<div class="it-head"><span class="iid">page-1</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(1)" href="javascript:void(0)">P1↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-23">
+<div class="it-head"><span class="iid">page-23</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(23)" href="javascript:void(0)">P23↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-25">
+<div class="it-head"><span class="iid">page-25</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(25)" href="javascript:void(0)">P25↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-61">
+<div class="it-head"><span class="iid">page-61</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(61)" href="javascript:void(0)">P61↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-67">
+<div class="it-head"><span class="iid">page-67</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(67)" href="javascript:void(0)">P67↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<textarea id="exportArea" placeholder="点击「导出结果 JSON」后，此处生成结果；下载文件或复制内容提交到 spotcheck/results/"></textarea>
+</div></div>
+<footer>判定口径：知识点 = 定义/要点与原页一致、无编造（对照左图）；题目 = 答案唯一可判、解析与证据一致；审计页 = 拦截正确。导出文件名建议：spotcheck-u-001-<复核人>-r1.json</footer>
+<script>
+const verdicts = {};
+function setV(btn, v) {
+  const card = btn.closest('[data-id]');
+  const id = card.dataset.id;
+  card.querySelectorAll('.vb').forEach(b => b.className = 'vb ' + (b === btn ? 'sel-' + v : ''));
+  verdicts[id] = {verdict: v, comment: card.querySelector('.comment').value};
+  updateProgress();
+}
+document.addEventListener('input', ev => {
+  if (ev.target.classList.contains('comment')) {
+    const card = ev.target.closest('[data-id]');
+    if (verdicts[card.dataset.id]) verdicts[card.dataset.id].comment = ev.target.value;
+  }
+});
+function updateProgress() {
+  const done = Object.keys(verdicts).length;
+  document.getElementById('pcount').textContent = done + ' / ' + (15);
+}
+function gotoPg(p) {
+  document.getElementById('pg-' + p).scrollIntoView({behavior: 'smooth'});
+  const el = document.getElementById('pg-' + p).querySelector('img');
+  el.style.outline = '3px solid #1a5fb4'; setTimeout(() => el.style.outline = '', 1600);
+}
+function collect() {
+  const reviewer = document.getElementById('reviewer').value.trim();
+  if (!reviewer) { alert('请先填写复核人姓名'); return null; }
+  for (const [id, v] of Object.entries(verdicts)) {
+    if (v.verdict !== 'pass' && !v.comment.trim()) { alert('条目 ' + id + ' 为不通过/存疑，必须填写原因'); return null; }
+  }
+  return {
+    unit_id: 'u-001', spec_version: 'spotcheck-v1.0', reviewer: reviewer,
+    round: 1, mode: 'spotcheck', exported_at: new Date().toISOString(),
+    summary: {items_total: 15,
+              items_judged: Object.keys(verdicts).length,
+              pass: Object.values(verdicts).filter(v => v.verdict === 'pass').length,
+              fail: Object.values(verdicts).filter(v => v.verdict === 'fail').length,
+              uncertain: Object.values(verdicts).filter(v => v.verdict === 'uncertain').length},
+    verdicts: verdicts
+  };
+}
+function exportJson() {
+  const data = collect(); if (!data) return;
+  const txt = JSON.stringify(data, null, 1);
+  document.getElementById('exportArea').value = txt;
+  const blob = new Blob([txt], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'spotcheck-u-001-' + document.getElementById('reviewer').value.trim() + '-r1.json';
+  a.click();
+}
+function copyJson() {
+  const data = collect(); if (!data) return;
+  document.getElementById('exportArea').value = JSON.stringify(data, null, 1);
+  navigator.clipboard.writeText(JSON.stringify(data)).then(() => alert('已复制，可粘贴提交到 spotcheck/results/'));
+}
+</script></body></html>
