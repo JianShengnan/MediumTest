@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { judge } from '../lib/judge'
-import { isFavorite, toggleFavorite } from '../lib/store'
+import { addFeedback, isFavorite, toggleFavorite } from '../lib/store'
 import type { Question } from '../lib/types'
 import SourceLink from './SourceLink.vue'
 
@@ -19,6 +19,17 @@ const submitted = ref(false)
 const lastCorrect = ref(false)
 const hideAnswer = ref(props.mode === 'recite')
 const fav = ref(isFavorite(props.question.id))
+const showFeedback = ref(false)
+const fbKind = ref<'答案有误' | '题干有误' | '解析有误' | '其他'>('答案有误')
+const fbComment = ref('')
+const fbDone = ref(false)
+
+function submitFeedback() {
+  addFeedback(props.question.id, fbKind.value, fbComment.value.trim())
+  fbDone.value = true
+  showFeedback.value = false
+  fbComment.value = ''
+}
 
 watch(
   () => props.question.id,
@@ -27,6 +38,8 @@ watch(
     submitted.value = false
     hideAnswer.value = props.mode === 'recite'
     fav.value = isFavorite(props.question.id)
+    showFeedback.value = false
+    fbDone.value = false
   },
 )
 
@@ -70,7 +83,20 @@ const optionClass = (key: string) => {
       <button class="btn" style="min-height: 32px; padding: 0 10px" @click="fav = toggleFavorite(question.id)">
         {{ fav ? '★ 已收藏' : '☆ 收藏' }}
       </button>
+      <button class="btn" style="min-height: 32px; padding: 0 10px" title="题目纠错反馈" @click="showFeedback = !showFeedback">
+        {{ fbDone ? '✓ 已反馈' : '⚑ 反馈' }}
+      </button>
     </p>
+    <div v-if="showFeedback" class="feedback">
+      <select v-model="fbKind" class="fb-select">
+        <option>答案有误</option>
+        <option>题干有误</option>
+        <option>解析有误</option>
+        <option>其他</option>
+      </select>
+      <input v-model="fbComment" class="fb-input" placeholder="补充说明（可选）" @keyup.enter="submitFeedback" />
+      <button class="btn primary" style="min-height: 36px" @click="submitFeedback">提交反馈</button>
+    </div>
     <p style="font-weight: 500">{{ question.stem }}</p>
 
     <button
@@ -118,3 +144,12 @@ const optionClass = (key: string) => {
     </div>
   </div>
 </template>
+
+<style scoped>
+.feedback { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; align-items: center; }
+.fb-select, .fb-input {
+  min-height: 36px; padding: 4px 8px; border-radius: 8px;
+  border: 1px solid var(--border, #ccc); background: transparent; color: inherit;
+}
+.fb-input { flex: 1 1 160px; }
+</style>

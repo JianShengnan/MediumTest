@@ -1,5 +1,5 @@
 import { reactive } from 'vue'
-import type { AnswerEvent, Card, Grade, MistakeEntry, Question, ReciteEntry, ReviewState } from './types'
+import type { AnswerEvent, Card, ExamResult, FeedbackEntry, Grade, MistakeEntry, Question, ReciteEntry, ReviewState } from './types'
 import { isDue, nextReviewState, shanghaiToday } from './srs'
 
 const KEYS = {
@@ -8,6 +8,8 @@ const KEYS = {
   mistakes: 'ea_mistakes_v1',
   recite: 'ea_recite_v1',
   favorites: 'ea_favorites_v1',
+  exams: 'ea_exams_v1',
+  feedback: 'ea_feedback_v1',
 } as const
 
 function read<T>(key: string, fallback: T): T {
@@ -37,6 +39,8 @@ interface State {
   mistakes: Record<string, MistakeEntry>
   recite: Record<string, ReciteEntry>
   favorites: Record<string, boolean>
+  exams: ExamResult[]
+  feedback: FeedbackEntry[]
   today: string
 }
 
@@ -46,6 +50,8 @@ const state = reactive<State>({
   mistakes: read(KEYS.mistakes, {}),
   recite: read(KEYS.recite, {}),
   favorites: read(KEYS.favorites, {}),
+  exams: read(KEYS.exams, []),
+  feedback: read(KEYS.feedback, []),
   today: shanghaiToday(),
 })
 
@@ -55,6 +61,8 @@ function persist() {
   write(KEYS.mistakes, state.mistakes)
   write(KEYS.recite, state.recite)
   write(KEYS.favorites, state.favorites)
+  write(KEYS.exams, state.exams)
+  write(KEYS.feedback, state.feedback)
 }
 
 // ---- 记忆情况 ----
@@ -92,7 +100,7 @@ export function dueCounts(cardIds: string[]): { review: number; fresh: number } 
 }
 
 // ---- 刷题情况 ----
-export function recordAnswer(q: Question, isCorrect: boolean, mode: 'practice' | 'mistake') {
+export function recordAnswer(q: Question, isCorrect: boolean, mode: AnswerEvent['mode'] = 'practice') {
   state.events.push({
     event_id: uuid(),
     q_id: q.id,
@@ -155,6 +163,34 @@ export function isFavorite(id: string): boolean {
   return !!state.favorites[id]
 }
 
+// ---- 模拟考试成绩 ----
+export function recordExamResult(r: ExamResult) {
+  state.exams.push(r)
+  persist()
+}
+
+export function examHistory(): ExamResult[] {
+  return [...state.exams].sort((a, b) => b.occurred_at.localeCompare(a.occurred_at))
+}
+
+// ---- 题目纠错反馈（本地收集，可导出上报） ----
+export function addFeedback(qId: string, kind: FeedbackEntry['kind'], comment: string): FeedbackEntry {
+  const entry: FeedbackEntry = {
+    feedback_id: uuid(),
+    q_id: qId,
+    kind,
+    comment,
+    created_at: new Date().toISOString(),
+  }
+  state.feedback.push(entry)
+  persist()
+  return entry
+}
+
+export function feedbackList(): FeedbackEntry[] {
+  return [...state.feedback].sort((a, b) => b.created_at.localeCompare(a.created_at))
+}
+
 // ---- 统计 ----
 export function dailyStats(cardIds: string[]) {
   const today = state.today.slice(0, 10)
@@ -174,9 +210,85 @@ export function dailyStats(cardIds: string[]) {
   }
 }
 
+// ---- 云同步（PRD FR-5.2/FR-5.3：事件追加 + 幂等聚合，LWW 冲突裁决） ----
+export interface SyncState {
+  events: AnswerEvent[]
+  review: Record<string, ReviewState>
+  recite: Record<string, ReciteEntry>
+  mistakes: Record<string, MistakeEntry>
+  favorites: Record<string, boolean>
+}
+
+export function syncState(): SyncState {
+  return {
+    events: [...state.events],
+    review: { ...state.review },
+    recite: { ...state.recite },
+    mistakes: { ...state.mistakes },
+    favorites: { ...state.favorites },
+  }
+}
+
+export interface ApplyReport {
+  events: number
+  review: number
+  recite: number
+  mistakes: number
+  favorites: number
+}
+
+/** 将服务端合并后的全量状态应用到本地（与 server/merge_rules.py 同口径）。 */
+export function applyServerState(s: SyncState): ApplyReport {
+  const report: ApplyReport = { events: 0, review: 0, recite: 0, mistakes: 0, favorites: 0 }
+
+  const seen = new Set(state.events.map((e) => e.event_id))
+  for (const e of s.events) {
+    if (e.event_id && !seen.has(e.event_id)) {
+      state.events.push(e)
+      seen.add(e.event_id)
+      report.events++
+    }
+  }
+  const lww = <T extends Record<string, unknown>>(
+    local: Record<string, T>,
+    remote: Record<string, T>,
+    ts: keyof T,
+  ): number => {
+    let n = 0
+    for (const [k, v] of Object.entries(remote)) {
+      const cur = local[k]
+      if (!cur || String(v[ts] ?? '') > String(cur[ts] ?? '')) {
+        local[k] = v
+        if (cur) n++
+      }
+    }
+    return n
+  }
+  report.review = lww(state.review, s.review, 'last')
+  report.recite = lww(state.recite, s.recite, 'last_viewed_at')
+  report.mistakes = lww(state.mistakes, s.mistakes, 'last_wrong_at')
+
+  for (const [k, v] of Object.entries(s.favorites)) {
+    if (v && !state.favorites[k]) {
+      state.favorites[k] = true
+      report.favorites++
+    }
+  }
+  persist()
+  return report
+}
+
 export function exportData(): string {
   return JSON.stringify(
-    { review: state.review, events: state.events, mistakes: state.mistakes, recite: state.recite, favorites: state.favorites },
+    {
+      review: state.review,
+      events: state.events,
+      mistakes: state.mistakes,
+      recite: state.recite,
+      favorites: state.favorites,
+      exams: state.exams,
+      feedback: state.feedback,
+    },
     null,
     1,
   )

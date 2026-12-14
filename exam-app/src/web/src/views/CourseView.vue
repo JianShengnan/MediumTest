@@ -30,7 +30,7 @@ function stateLabel(kbId: string) {
     <div class="btn-row">
       <router-link class="btn primary" :to="`/quiz/${course.unit_id}`">章节练习</router-link>
       <router-link class="btn primary" :to="`/recite/${course.unit_id}`">背题模式</router-link>
-      <button class="btn" disabled title="暂无页码数据时不可用">打开原 PDF</button>
+      <router-link class="btn" :to="`/pdf/${course.unit_id}`">打开原 PDF</router-link>
     </div>
 
     <h2>知识点卡片</h2>

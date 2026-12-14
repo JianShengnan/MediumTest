@@ -82,8 +82,27 @@ export interface AnswerEvent {
   event_id: string
   q_id: string
   is_correct: boolean
-  mode: 'practice' | 'mistake'
+  mode: 'practice' | 'exam' | 'mistake' | 'daily'
   occurred_at: string
+}
+
+export interface ExamResult {
+  exam_id: string
+  occurred_at: string
+  total: number
+  answered: number
+  correct: number
+  score: number
+  full_score: number
+  duration_s: number
+}
+
+export interface FeedbackEntry {
+  feedback_id: string
+  q_id: string
+  kind: '答案有误' | '题干有误' | '解析有误' | '其他'
+  comment: string
+  created_at: string
 }
 
 export interface MistakeEntry {

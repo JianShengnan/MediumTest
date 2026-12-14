@@ -62,10 +62,12 @@ onMounted(async () => {
     <nav>
       <router-link class="btn" to="/review">复习{{ dueCount ? `（${dueCount}）` : '' }}</router-link>
       <router-link class="btn" to="/quiz">刷题</router-link>
+      <router-link class="btn" to="/exam">考试</router-link>
       <router-link class="btn" to="/recite">背题</router-link>
       <router-link class="btn" to="/mistakes">错题本</router-link>
       <router-link class="btn" to="/stats">统计</router-link>
     </nav>
+    <router-link class="btn" to="/search" title="全文搜索">🔍</router-link>
     <button class="btn" title="切换深浅模式" @click="cycleTheme">◐</button>
     <button class="btn" title="切换字号" @click="cycleFont">A</button>
   </header>
