@@ -11,6 +11,14 @@ export function serverUrl(): string {
   return (localStorage.getItem(SERVER_KEY) ?? '').replace(/\/+$/, '')
 }
 
+/**
+ * 实际 API 前缀：优先用户配置的服务器地址；未配置时回落到同源部署前缀。
+ * BASE_URL 为 '/' 时回落 ''（即 /api/...）；子路径部署（/exam/）时回落 '/exam'。
+ */
+export function apiBase(): string {
+  return serverUrl() || import.meta.env.BASE_URL.replace(/\/$/, '')
+}
+
 export function setServerUrl(url: string) {
   const trimmed = url.trim().replace(/\/+$/, '')
   if (trimmed && !/^https?:\/\//.test(trimmed)) throw new Error('服务器地址需以 http(s):// 开头')
@@ -18,8 +26,7 @@ export function setServerUrl(url: string) {
 }
 
 async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  const base = serverUrl()
-  if (!base) throw new Error('未配置同步服务器')
+  const base = apiBase()
   const res = await fetch(`${base}${path}`, {
     ...init,
     credentials: 'include',

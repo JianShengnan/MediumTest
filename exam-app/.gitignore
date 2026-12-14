@@ -6,3 +6,7 @@ src/web/public/content/content.json
 
 # 服务端本地 SQLite（运行/测试时自动创建）
 src/server/*.db
+
+# 私钥（部署机凭证，绝不入库）
+*.pem
+*.key

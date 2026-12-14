@@ -107,7 +107,7 @@ function onKeyInput(e: Event) {
 
 onMounted(async () => {
   try {
-    pdfDoc = await pdfjsLib.getDocument({ url: `/pdf/${unitId}` }).promise
+    pdfDoc = await pdfjsLib.getDocument({ url: `${import.meta.env.BASE_URL}pdf/${unitId}` }).promise
     numPages.value = pdfDoc.numPages
     pageHeights.value = new Array(pdfDoc.numPages).fill(0)
     await Promise.all([renderPage(Math.min(targetPage, pdfDoc.numPages)), renderPage(1)])

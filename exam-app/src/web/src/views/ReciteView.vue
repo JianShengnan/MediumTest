@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 import QuestionCard from '../components/QuestionCard.vue'
 import { allQuestions, includePreview, shuffled } from '../lib/content'
 import { isMemorized, markReciteViewed, toggleMemorized } from '../lib/store'
-import type { ContentPack } from '../lib/types'
+import type { ContentPack, Question } from '../lib/types'
 
 const props = defineProps<{ pack: ContentPack }>()
 const route = useRoute()

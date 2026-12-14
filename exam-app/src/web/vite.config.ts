@@ -67,7 +67,11 @@ function pdfMiddleware(): Plugin {
   }
 }
 
+// 部署前缀：默认根路径；子路径部署（如 https://域名/exam/）时传 VITE_BASE=/exam/
+const base = process.env.VITE_BASE || '/'
+
 export default defineConfig({
+  base,
   plugins: [vue(), pdfMiddleware()],
   resolve: { alias: { '@': path.resolve(here, 'src') } },
   server: { port: 5174 },

@@ -15,7 +15,8 @@ const feedback = computed(() => feedbackList())
 
 // ---- 云同步面板 ----
 const serverInput = ref(sync.serverUrl())
-const serverOn = ref(!!sync.serverUrl())
+// 同源部署（Docker + /exam/ 前缀）下无需手填地址，默认直接可用
+const serverOn = ref(true)
 const authUser = ref<sync.AuthUser | null>(null)
 const loginId = ref('')
 const loginPw = ref('')
@@ -33,7 +34,7 @@ sync
 function saveServer() {
   try {
     sync.setServerUrl(serverInput.value)
-    serverOn.value = !!sync.serverUrl()
+    serverOn.value = true
     syncMsg.value = '服务器地址已保存'
     if (serverOn.value) sync.me().then((u) => (authUser.value = u)).catch(() => (authUser.value = null))
   } catch (e) {
@@ -140,7 +141,7 @@ function download(name: string, text: string) {
       <div class="card">
         <h2 style="margin-top: 0">云同步</h2>
         <template v-if="serverOn">
-          <p class="muted">服务器：{{ serverInput || '未配置' }}</p>
+          <p class="muted">服务器：{{ serverInput || '同源（本站）' }}</p>
           <p v-if="authUser" class="muted">
             已登录：{{ authUser.email ?? authUser.phone ?? authUser.login ?? authUser.user_id }}
             <button class="btn" style="min-height: 32px" @click="doLogout">退出</button>
@@ -158,7 +159,7 @@ function download(name: string, text: string) {
             <button class="btn primary" :disabled="!authUser || syncing" @click="doSync">
               {{ syncing ? '同步中…' : '立即同步' }}
             </button>
-            <button class="btn" @click="serverOn = false; authUser = null">更改服务器</button>
+            <button class="btn" @click="serverOn = false">更改服务器</button>
           </div>
         </template>
         <template v-else>

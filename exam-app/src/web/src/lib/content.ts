@@ -7,7 +7,8 @@ export function contentVersion(): string | null {
 }
 
 export async function loadContent(): Promise<ContentPack> {
-  const res = await fetch('/content/content.json')
+  // BASE_URL 由构建期 base 决定（根路径 '/'，子路径部署为 '/exam/' 等）
+  const res = await fetch(`${import.meta.env.BASE_URL}content/content.json`)
   if (!res.ok) throw new Error(`content.json 加载失败：HTTP ${res.status}`)
   const pack = (await res.json()) as ContentPack
   cached = pack

@@ -21,6 +21,9 @@ services:
     build:
       context: ../../
       dockerfile: exam-app/docker/web.Dockerfile
+      args:
+        # 子路径部署时设为 /exam/（外层 Nginx 反代到本站根路径）；根路径部署保持 /
+        VITE_BASE: ${VITE_BASE:-/}
     ports:
       - "8080:80"
     depends_on:

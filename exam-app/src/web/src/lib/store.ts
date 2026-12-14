@@ -249,15 +249,18 @@ export function applyServerState(s: SyncState): ApplyReport {
       report.events++
     }
   }
-  const lww = <T extends Record<string, unknown>>(
+  // last-write-wins：按 ts 字段比较时间戳，远端更新才覆盖本地
+  // （interface 无隐式索引签名，故以 object 约束 + 显式取字段）
+  const lww = <T extends object>(
     local: Record<string, T>,
     remote: Record<string, T>,
-    ts: keyof T,
+    ts: string,
   ): number => {
+    const stampOf = (v: T): string => String((v as unknown as Record<string, unknown>)[ts] ?? '')
     let n = 0
     for (const [k, v] of Object.entries(remote)) {
       const cur = local[k]
-      if (!cur || String(v[ts] ?? '') > String(cur[ts] ?? '')) {
+      if (!cur || stampOf(v) > stampOf(cur)) {
         local[k] = v
         if (cur) n++
       }

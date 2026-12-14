@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import type { Card, ContentPack, Grade } from '../lib/types'
 import { allCards, includePreview } from '../lib/content'
-import { GRADE_LABELS, isDue, shanghaiToday } from '../lib/srs'
+import { GRADE_LABELS, GRADES, isDue, shanghaiToday } from '../lib/srs'
 import { DAILY_NEW_LIMIT, DAILY_REVIEW_LIMIT, dueCardIds, getReview, gradeCard, isFavorite, toggleFavorite } from '../lib/store'
 import SourceLink from '../components/SourceLink.vue'
 
@@ -78,7 +78,7 @@ function grade(g: Grade) {
           <SourceLink :unit-id="card.unit_id" :pages="card.source_pages" :from="card.kb_id" />
         </p>
         <div class="btn-row">
-          <button v-for="(label, g) in GRADE_LABELS" :key="g" class="btn" @click="grade(g as Grade)">{{ label }}</button>
+          <button v-for="g in GRADES" :key="g" class="btn" @click="grade(g)">{{ GRADE_LABELS[g] }}</button>
         </div>
       </div>
     </div>

@@ -13,6 +13,9 @@ RUN python3 exam-app/src/pipeline/sync_content.py \
 
 # ---- 阶段 2：前端构建 ----
 FROM node:22-alpine AS build
+# 部署前缀：'/' 为根路径；子路径部署（如 https://域名/exam/）传 /exam/
+ARG VITE_BASE=/
+ENV VITE_BASE=$VITE_BASE
 WORKDIR /app
 COPY exam-app/src/web/package.json exam-app/src/web/package-lock.json* ./
 RUN npm ci --no-audit --no-fund

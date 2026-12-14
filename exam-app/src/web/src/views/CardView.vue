@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import SourceLink from '../components/SourceLink.vue'
 import type { Card, ContentPack } from '../lib/types'
-import { GRADE_LABELS, shanghaiToday } from '../lib/srs'
+import { GRADE_LABELS, GRADES, shanghaiToday } from '../lib/srs'
 import { allCards, includePreview } from '../lib/content'
 import { gradeCard, getReview, isFavorite, toggleFavorite } from '../lib/store'
 
@@ -69,8 +69,8 @@ function md(text: string) {
     </p>
 
     <div class="btn-row">
-      <button v-for="(label, g) in GRADE_LABELS" :key="g" class="btn" @click="applyGrade(g as 0 | 1 | 2 | 3)">
-        {{ label }}
+      <button v-for="g in GRADES" :key="g" class="btn" @click="applyGrade(g)">
+        {{ GRADE_LABELS[g] }}
       </button>
     </div>
     <p class="muted">

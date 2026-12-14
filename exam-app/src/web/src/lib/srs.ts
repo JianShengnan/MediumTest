@@ -7,6 +7,9 @@ export const GRADE_LABELS: Record<Grade, string> = {
   3: '简单',
 }
 
+/** 四档反馈的有序取值，供模板 v-for 使用（避免字符串键强转） */
+export const GRADES: readonly Grade[] = [0, 1, 2, 3]
+
 export function addDays(iso: string, days: number): string {
   const d = new Date(`${iso}T12:00:00Z`)
   d.setUTCDate(d.getUTCDate() + days)
