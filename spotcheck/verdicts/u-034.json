@@ -1,0 +1,17 @@
+{
+  "unit_id": "u-034",
+  "spec_version": "spotcheck-v1.0",
+  "reviewer": "菅圣楠",
+  "round": 1,
+  "mode": "spotcheck",
+  "exported_at": "2026-12-14T11:18:18.208Z",
+  "summary": {"items_total": 13, "items_judged": 21, "pass": 21, "fail": 0, "uncertain": 0},
+  "verdicts": {
+    "q-u-034-003": "pass", "q-u-034-004": "pass", "kb-u-034-002": "pass", "q-u-034-005": "pass",
+    "kb-u-034-003": "pass", "q-u-034-006": "pass", "q-u-034-007": "pass", "q-u-034-008": "pass",
+    "q-u-034-009": "pass", "kb-u-034-004": "pass", "q-u-034-014": "pass", "kb-u-034-007": "pass",
+    "kb-u-034-015": "pass", "page-24": "pass", "page-31": "pass", "page-37": "pass", "page-41": "pass",
+    "page-43": "pass", "page-44": "pass", "page-53": "pass", "page-78": "pass"
+  },
+  "result": "confirmed"
+}
