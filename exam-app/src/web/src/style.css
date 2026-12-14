@@ -348,3 +348,108 @@ td { font-variant-numeric: tabular-nums; }
     to { opacity: 1; transform: none; }
   }
 }
+
+/* --------------------------------------------------------------------------
+   知识点卡片浏览器（CardView / ReviewView 共用）
+   手势：左右滑切换、上滑展开详情、下滑收起；桌面用两侧箭头 + 键盘
+   -------------------------------------------------------------------------- */
+.deck { max-width: 780px; margin: 0 auto; }
+.deck-bar { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-1); }
+.deck-back,
+.deck-star { min-height: 38px; padding: 0 12px; font-size: var(--fs-xs); }
+.deck-count {
+  flex: 1;
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+.deck-count b { font-family: var(--font-display); font-size: var(--fs-lg); color: var(--primary); }
+
+.deck-track { height: 2px; margin: 10px 0 var(--space-3); background: var(--border); border-radius: 2px; overflow: hidden; }
+.deck-track i { display: block; height: 100%; background: var(--primary); transition: width var(--dur-base) var(--ease-out); }
+
+.deck-stage { display: flex; align-items: flex-start; gap: var(--space-2); }
+.deck-arrow {
+  display: none;
+  flex: none;
+  width: 44px;
+  height: 72px;
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 84px);
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--fg);
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color var(--dur-fast) ease-out, border-color var(--dur-fast) ease-out;
+}
+@media (min-width: 601px) {
+  .deck-arrow { display: flex; }
+  /* 侧栏箭头占 44px + 8px 间距：顶栏/进度/评级与卡片左右对齐 */
+  .deck-bar,
+  .deck-grade { margin-left: 52px; margin-right: 52px; }
+  .deck-track { margin-left: 52px; margin-right: 52px; }
+}
+.deck-arrow:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.deck-arrow:disabled { opacity: 0.3; cursor: default; }
+
+/* 卡片本体：顶部朱砂细线 + 纸张阴影；横向手势交给 JS、纵向留给原生滚动 */
+.deck-card {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
+  overflow-wrap: anywhere;
+  touch-action: pan-y;
+  will-change: transform;
+}
+.deck-kicker { margin: 0 0 var(--space-1); color: var(--muted); font-size: var(--fs-xs); letter-spacing: 0.04em; }
+.deck-title { margin: 0 0 var(--space-3); font-size: var(--fs-xl); line-height: 1.22; }
+.deck-h2 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.14em;
+  color: var(--primary);
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+.deck-points { margin: 0; white-space: pre-wrap; font-size: var(--fs-md); line-height: 1.85; }
+.deck-more { margin-top: var(--space-3); min-height: 38px; padding: 0 12px; font-size: var(--fs-xs); color: var(--muted); }
+.deck-detail { margin-top: var(--space-2); padding-top: var(--space-1); border-top: 1px dashed var(--border); }
+.deck-pitfall { margin: 0; white-space: pre-wrap; color: var(--warn); font-size: var(--fs-sm); }
+.deck-source { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--border); }
+
+.deck-nav { display: flex; gap: var(--space-2); margin-top: var(--space-3); }
+.deck-nav .btn { flex: 1; }
+@media (min-width: 601px) { .deck-nav { display: none; } }
+
+.deck-grade {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+}
+.deck-grade-title { margin: 0 0 var(--space-2); font-size: var(--fs-xs); letter-spacing: 0.12em; color: var(--muted); }
+.deck-grade-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.deck-grade-row .btn { padding: 0 4px; min-height: 44px; }
+.deck-grade .muted { margin: var(--space-2) 0 0; }
+.deck-hint { margin-top: var(--space-3); text-align: center; font-size: var(--fs-xs); letter-spacing: 0.06em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .deck-card { animation: deck-in 240ms var(--ease-out); }
+  @keyframes deck-in {
+    from { opacity: 0.35; transform: translate3d(20px, 0, 0); }
+    to { opacity: 1; transform: none; }
+  }
+}

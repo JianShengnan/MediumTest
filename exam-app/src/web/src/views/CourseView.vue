@@ -9,7 +9,12 @@ const props = defineProps<{ pack: ContentPack }>()
 const route = useRoute()
 const unitId = computed(() => String(route.params.unitId))
 const course = computed(() => getCourse(props.pack, unitId.value))
-const cards = computed(() => cardsOfUnit(props.pack, unitId.value, true))
+// 与卡片浏览器同序（kb_id 升序）：列表顺序、起始卡与「1/N」进度才对得上
+const cards = computed(() =>
+  cardsOfUnit(props.pack, unitId.value, true)
+    .slice()
+    .sort((a, b) => a.kb_id.localeCompare(b.kb_id)),
+)
 const questions = computed(() => questionsOfUnit(props.pack, unitId.value, true))
 const counts = computed(() => dueCounts(cards.value.map((c) => c.kb_id)))
 
@@ -30,6 +35,9 @@ function stateLabel(kbId: string) {
     <div class="btn-row">
       <router-link class="btn primary" :to="`/quiz/${course.unit_id}`">章节练习</router-link>
       <router-link class="btn primary" :to="`/recite/${course.unit_id}`">背题模式</router-link>
+      <router-link v-if="cards.length" class="btn primary" :to="`/card/${cards[0].kb_id}`">
+        开始记卡片（{{ cards.length }}）
+      </router-link>
       <router-link class="btn" :to="`/pdf/${course.unit_id}`">打开原 PDF</router-link>
     </div>
 
