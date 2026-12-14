@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>u-038 人工抽检</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#222}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e0e3e8;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}
+.pill{background:#eef2f7;border-radius:12px;padding:3px 12px;font-size:12px;color:#555}
+.namebox{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:13px}
+.namebox input{border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;width:120px}
+.btn{border:0;border-radius:7px;padding:7px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.btn-export{background:#1a5fb4;color:#fff} .btn-copy{background:#eef2f7;color:#333}
+.layout{display:flex;gap:0;align-items:flex-start}
+.viewer{flex:0 0 55%;max-width:55%;padding:14px 18px;overflow:visible}
+.pgwrap{margin-bottom:18px} .pgwrap img{width:100%;border:1px solid #d6dade;border-radius:8px;display:block;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pglabel{font-weight:700;color:#1a5fb4;margin-bottom:4px;font-size:14px}
+.items{flex:1;padding:14px 18px;min-width:0}
+.item,.sub-item{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.sub-item{background:#fafcfd;margin:10px 0 4px;border-left:3px solid #cdd8e6}
+.it-head{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.iid{font-family:monospace;font-weight:700;color:#1a5fb4;font-size:13px}
+.tag{background:#eef2f7;color:#555;border-radius:10px;padding:1px 9px;font-size:12px}
+.it-src{color:#999;font-size:12px;margin-left:auto}
+.plink{color:#1a5fb4;cursor:pointer;text-decoration:underline}
+.kb-def{font-size:13px;margin:4px 0} .kb-pts{font-size:13px;padding-left:18px;margin:4px 0;line-height:1.6}
+.stem{font-size:14px;margin:4px 0} .opt{font-size:13px;padding:3px 8px;margin:2px 0;border-radius:5px}
+.opt-c{background:#e8f7ee;color:#1a7f4b;font-weight:600}
+.ansl{font-size:12px;color:#555;margin-top:4px;line-height:1.5}
+.verdict{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.vb{border:1.5px solid #c8cdd6;background:#fff;border-radius:7px;padding:5px 14px;cursor:pointer;font-size:13px;font-weight:600;color:#666}
+.vb.sel-pass{background:#1a7f4b;color:#fff;border-color:#1a7f4b}
+.vb.sel-fail{background:#b3261e;color:#fff;border-color:#b3261e}
+.vb.sel-uncertain{background:#b8860b;color:#fff;border-color:#b8860b}
+.comment{flex:1;min-width:160px;border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;font-size:12px}
+.progress{position:sticky;top:52px;z-index:19;background:#eef2f7;padding:6px 18px;font-size:13px}
+.item-done .it-head{} .ok-count{color:#1a7f4b;font-weight:700}
+.acard{border-left:3px solid #b8860b}
+footer{padding:10px 18px;color:#888;font-size:12px}
+#exportArea{width:100%;height:110px;font-family:monospace;font-size:11px;margin-top:8px}
+</style></head><body>
+<header><h1>u-038 人工抽检</h1>
+<span class="pill">样本：知识点 12/79 · 题目 9 · 拦截审计 3 页</span>
+<span class="pill">规范 spotcheck-v1.0</span>
+<div class="namebox">复核人 <input id="reviewer" placeholder="姓名（导出前必填）">
+<button class="btn btn-export" onclick="exportJson()">导出结果 JSON</button>
+<button class="btn btn-copy" onclick="copyJson()">复制到剪贴板</button></div></header>
+<div class="progress" id="progress">抽检进度：<span class="ok-count" id="pcount">0 / 15</span>（知识点+拦截页已判定；题目随所属知识点一并判定，亦可单独改判）</div>
+<div class="layout">
+<div class="viewer"><div class="pgwrap" id="pg-6"><div class="pglabel">P6</div><img loading="lazy" src="../pages_img/u-038/p006.jpg" alt="P6"></div>
+<div class="pgwrap" id="pg-7"><div class="pglabel">P7</div><img loading="lazy" src="../pages_img/u-038/p007.jpg" alt="P7"></div>
+<div class="pgwrap" id="pg-8"><div class="pglabel">P8</div><img loading="lazy" src="../pages_img/u-038/p008.jpg" alt="P8"></div>
+<div class="pgwrap" id="pg-9"><div class="pglabel">P9</div><img loading="lazy" src="../pages_img/u-038/p009.jpg" alt="P9"></div>
+<div class="pgwrap" id="pg-10"><div class="pglabel">P10</div><img loading="lazy" src="../pages_img/u-038/p010.jpg" alt="P10"></div>
+<div class="pgwrap" id="pg-16"><div class="pglabel">P16</div><img loading="lazy" src="../pages_img/u-038/p016.jpg" alt="P16"></div>
+<div class="pgwrap" id="pg-17"><div class="pglabel">P17</div><img loading="lazy" src="../pages_img/u-038/p017.jpg" alt="P17"></div>
+<div class="pgwrap" id="pg-18"><div class="pglabel">P18</div><img loading="lazy" src="../pages_img/u-038/p018.jpg" alt="P18"></div>
+<div class="pgwrap" id="pg-19"><div class="pglabel">P19</div><img loading="lazy" src="../pages_img/u-038/p019.jpg" alt="P19"></div>
+<div class="pgwrap" id="pg-21"><div class="pglabel">P21</div><img loading="lazy" src="../pages_img/u-038/p021.jpg" alt="P21"></div>
+<div class="pgwrap" id="pg-22"><div class="pglabel">P22</div><img loading="lazy" src="../pages_img/u-038/p022.jpg" alt="P22"></div>
+<div class="pgwrap" id="pg-25"><div class="pglabel">P25</div><img loading="lazy" src="../pages_img/u-038/p025.jpg" alt="P25"></div>
+<div class="pgwrap" id="pg-27"><div class="pglabel">P27</div><img loading="lazy" src="../pages_img/u-038/p027.jpg" alt="P27"></div>
+<div class="pgwrap" id="pg-28"><div class="pglabel">P28</div><img loading="lazy" src="../pages_img/u-038/p028.jpg" alt="P28"></div>
+<div class="pgwrap" id="pg-32"><div class="pglabel">P32</div><img loading="lazy" src="../pages_img/u-038/p032.jpg" alt="P32"></div>
+<div class="pgwrap" id="pg-33"><div class="pglabel">P33</div><img loading="lazy" src="../pages_img/u-038/p033.jpg" alt="P33"></div>
+<div class="pgwrap" id="pg-36"><div class="pglabel">P36</div><img loading="lazy" src="../pages_img/u-038/p036.jpg" alt="P36"></div>
+<div class="pgwrap" id="pg-71"><div class="pglabel">P71</div><img loading="lazy" src="../pages_img/u-038/p071.jpg" alt="P71"></div>
+<div class="pgwrap" id="pg-72"><div class="pglabel">P72</div><img loading="lazy" src="../pages_img/u-038/p072.jpg" alt="P72"></div>
+<div class="pgwrap" id="pg-73"><div class="pglabel">P73</div><img loading="lazy" src="../pages_img/u-038/p073.jpg" alt="P73"></div>
+<div class="pgwrap" id="pg-89"><div class="pglabel">P89</div><img loading="lazy" src="../pages_img/u-038/p089.jpg" alt="P89"></div>
+<div class="pgwrap" id="pg-90"><div class="pglabel">P90</div><img loading="lazy" src="../pages_img/u-038/p090.jpg" alt="P90"></div>
+<div class="pgwrap" id="pg-91"><div class="pglabel">P91</div><img loading="lazy" src="../pages_img/u-038/p091.jpg" alt="P91"></div>
+<div class="pgwrap" id="pg-94"><div class="pglabel">P94</div><img loading="lazy" src="../pages_img/u-038/p094.jpg" alt="P94"></div>
+<div class="pgwrap" id="pg-95"><div class="pglabel">P95</div><img loading="lazy" src="../pages_img/u-038/p095.jpg" alt="P95"></div>
+<div class="pgwrap" id="pg-96"><div class="pglabel">P96</div><img loading="lazy" src="../pages_img/u-038/p096.jpg" alt="P96"></div>
+<div class="pgwrap" id="pg-102"><div class="pglabel">P102</div><img loading="lazy" src="../pages_img/u-038/p102.jpg" alt="P102"></div>
+<div class="pgwrap" id="pg-147"><div class="pglabel">P147</div><img loading="lazy" src="../pages_img/u-038/p147.jpg" alt="P147"></div>
+<div class="pgwrap" id="pg-150"><div class="pglabel">P150</div><img loading="lazy" src="../pages_img/u-038/p150.jpg" alt="P150"></div>
+<div class="pgwrap" id="pg-166"><div class="pglabel">P166</div><img loading="lazy" src="../pages_img/u-038/p166.jpg" alt="P166"></div>
+<div class="pgwrap" id="pg-167"><div class="pglabel">P167</div><img loading="lazy" src="../pages_img/u-038/p167.jpg" alt="P167"></div>
+<div class="pgwrap" id="pg-168"><div class="pglabel">P168</div><img loading="lazy" src="../pages_img/u-038/p168.jpg" alt="P168"></div>
+<div class="pgwrap" id="pg-169"><div class="pglabel">P169</div><img loading="lazy" src="../pages_img/u-038/p169.jpg" alt="P169"></div>
+<div class="pgwrap" id="pg-202"><div class="pglabel">P202</div><img loading="lazy" src="../pages_img/u-038/p202.jpg" alt="P202"></div>
+<div class="pgwrap" id="pg-203"><div class="pglabel">P203</div><img loading="lazy" src="../pages_img/u-038/p203.jpg" alt="P203"></div>
+<div class="pgwrap" id="pg-204"><div class="pglabel">P204</div><img loading="lazy" src="../pages_img/u-038/p204.jpg" alt="P204"></div></div>
+<div class="items">
+<div class="kcard item" data-id="kb-u-038-003">
+<div class="it-head"><span class="iid">kb-u-038-003</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(6)" href="javascript:void(0)">P6↗</a> <a class="plink" onclick="gotoPg(7)" href="javascript:void(0)">P7↗</a> <a class="plink" onclick="gotoPg(8)" href="javascript:void(0)">P8↗</a> <a class="plink" onclick="gotoPg(9)" href="javascript:void(0)">P9↗</a> <a class="plink" onclick="gotoPg(10)" href="javascript:void(0)">P10↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-038-001">
+<div class="it-head"><span class="iid">q-u-038-001</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-038-003 · P10</span></div>
+<div class="stem">IT服务管理的核心理念是（）。</div><div class="opt">以客户为中心、以流程为导向、注重服务品质和服务成本的平衡</div><div class="opt">以技术为中心、以项目为导向、注重交付进度</div><div class="opt">以成本为中心、以人员为导向、注重组织扩张</div><div class="opt">以产品为中心、以市场为导向、注重营销推广</div>
+<div class="ansl">答案：<b>A</b>　解析：ITSM核心理念=以客户为中心、以流程为导向、注重服务品质和服务成本的平衡。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-038-007">
+<div class="it-head"><span class="iid">kb-u-038-007</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(16)" href="javascript:void(0)">P16↗</a> <a class="plink" onclick="gotoPg(17)" href="javascript:void(0)">P17↗</a> <a class="plink" onclick="gotoPg(18)" href="javascript:void(0)">P18↗</a> <a class="plink" onclick="gotoPg(19)" href="javascript:void(0)">P19↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-038-003">
+<div class="it-head"><span class="iid">q-u-038-003</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-038-007 · P17</span></div>
+<div class="stem">ITIL的全称是（）。</div><div class="opt">Information Technology Infrastructure Library</div><div class="opt">Information Technology Integrated Learning</div><div class="opt">Internet Technology Infrastructure Layout</div><div class="opt">Information Technology Investment List</div>
+<div class="ansl">答案：<b>A</b>　解析：ITIL=Information Technology Infrastructure Library，信息技术基础架构（最佳实践）库。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-038-039">
+<div class="it-head"><span class="iid">q-u-038-039</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-038-007 · P19</span></div>
+<div class="stem">国际标准化组织(ISO)和国际电工委员会(IEC)在ITIL V2.0基础上形成并发布了IT服务管理的国际标准ISO/IEC 20000。</div>
+<div class="ansl">答案：<b>正确</b>　解析：ITIL是事实上的IT服务管理标准，ISO和IEC在ITIL V2.0基础上形成并发布ISO/IEC 20000。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-038-008">
+<div class="it-head"><span class="iid">kb-u-038-008</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(21)" href="javascript:void(0)">P21↗</a> <a class="plink" onclick="gotoPg(22)" href="javascript:void(0)">P22↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-038-004">
+<div class="it-head"><span class="iid">q-u-038-004</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-038-008 · P21</span></div>
+<div class="stem">ITIL V3.0的发布时间是（）。</div><div class="opt">2007年5月</div><div class="opt">2001年5月</div><div class="opt">1989年5月</div><div class="opt">2002年5月</div>
+<div class="ansl">答案：<b>A</b>　解析：1989年10卷本=ITIL1.0，2001年=ITIL2.0，2007年5月发布ITIL V3.0。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-038-010">
+<div class="it-head"><span class="iid">kb-u-038-010</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(27)" href="javascript:void(0)">P27↗</a> <a class="plink" onclick="gotoPg(28)" href="javascript:void(0)">P28↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-038-013">
+<div class="it-head"><span class="iid">kb-u-038-013</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(32)" href="javascript:void(0)">P32↗</a> <a class="plink" onclick="gotoPg(33)" href="javascript:void(0)">P33↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-038-014">
+<div class="it-head"><span class="iid">kb-u-038-014</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(36)" href="javascript:void(0)">P36↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-038-024">
+<div class="it-head"><span class="iid">q-u-038-024</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-038-014 · P36</span></div>
+<div class="stem">服务组合管理的范围（服务组合中的服务状态）包括（）。</div><div class="opt">计划交付的服务(Plans to deliver)</div><div class="opt">已经交付的服务(Currently delivered)</div><div class="opt">已经退休的服务(Have been withdrawn)</div><div class="opt">尚未构思的服务(Ideation only)</div>
+<div class="ansl">答案：<b>A、B、C</b>　解析：服务组合管理范围三类=计划交付/已交付/已退休；D为干扰项。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-038-040">
+<div class="it-head"><span class="iid">q-u-038-040</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-038-014 · P36</span></div>
+<div class="stem">服务组合管理中，&quot;已经交付的服务(Currently delivered)&quot;指所有已经被淘汰或退役的服务。</div>
+<div class="ansl">答案：<b>错误</b>　解析：已经交付的服务=所有客户可用的服务；已经退休的服务(Have been withdrawn)才是已被淘汰或退役的服务。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-038-027">
+<div class="it-head"><span class="iid">kb-u-038-027</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(71)" href="javascript:void(0)">P71↗</a> <a class="plink" onclick="gotoPg(72)" href="javascript:void(0)">P72↗</a> <a class="plink" onclick="gotoPg(73)" href="javascript:void(0)">P73↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-038-034">
+<div class="it-head"><span class="iid">kb-u-038-034</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(89)" href="javascript:void(0)">P89↗</a> <a class="plink" onclick="gotoPg(90)" href="javascript:void(0)">P90↗</a> <a class="plink" onclick="gotoPg(91)" href="javascript:void(0)">P91↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-038-036">
+<div class="it-head"><span class="iid">kb-u-038-036</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(94)" href="javascript:void(0)">P94↗</a> <a class="plink" onclick="gotoPg(95)" href="javascript:void(0)">P95↗</a> <a class="plink" onclick="gotoPg(96)" href="javascript:void(0)">P96↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-038-038">
+<div class="it-head"><span class="iid">kb-u-038-038</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(102)" href="javascript:void(0)">P102↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-038-014">
+<div class="it-head"><span class="iid">q-u-038-014</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-038-038 · P102</span></div>
+<div class="stem">服务转换五流程中，&quot;发布和部署管理&quot;还包含的子流程是（）。</div><div class="opt">服务验证和测试、变更评价</div><div class="opt">服务级别管理、可用性管理</div><div class="opt">事件管理、问题管理</div><div class="opt">需求管理、业务关系管理</div>
+<div class="ansl">答案：<b>A</b>　解析：服务转换五流程中的发布和部署管理包含服务验证和测试、变更评价。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-038-030">
+<div class="it-head"><span class="iid">q-u-038-030</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-038-038 · P102</span></div>
+<div class="stem">服务转换五流程包括（）。</div><div class="opt">转换计划和支持</div><div class="opt">变更管理</div><div class="opt">服务资产及配置管理</div><div class="opt">知识管理</div>
+<div class="ansl">答案：<b>A、B、C、D</b>　解析：服务转换五流程=转换计划和支持/变更管理/服务资产及配置管理/发布和部署管理（含服务验证和测试、变更评价）/知识管理，四项均属之。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-038-062">
+<div class="it-head"><span class="iid">kb-u-038-062</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(166)" href="javascript:void(0)">P166↗</a> <a class="plink" onclick="gotoPg(167)" href="javascript:void(0)">P167↗</a> <a class="plink" onclick="gotoPg(168)" href="javascript:void(0)">P168↗</a> <a class="plink" onclick="gotoPg(169)" href="javascript:void(0)">P169↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-038-076">
+<div class="it-head"><span class="iid">kb-u-038-076</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(202)" href="javascript:void(0)">P202↗</a> <a class="plink" onclick="gotoPg(203)" href="javascript:void(0)">P203↗</a> <a class="plink" onclick="gotoPg(204)" href="javascript:void(0)">P204↗</a></span></div>
+<div class="kb-def"></div>
+<ul class="kb-pts"></ul>
+<div class="qcard sub-item" data-id="q-u-038-020">
+<div class="it-head"><span class="iid">q-u-038-020</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-038-076 · P207</span></div>
+<div class="stem">PDCA循环中，A(Action)阶段的正确做法是（）。</div><div class="opt">对成功的经验予以标准化，对失败的教训也要总结</div><div class="opt">直接关闭所有问题</div><div class="opt">将所有工作交回计划阶段重新开始</div><div class="opt">只记录问题不做任何处理</div>
+<div class="ansl">答案：<b>A</b>　解析：A阶段=对总结检查的结果进行处理，对成功的经验加以肯定并予以标准化，对失败的教训也要总结、引起重视。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<h3 style="margin:16px 0 8px;color:#9a6b00">页拦截审计（确认 L1 是否漏抽）</h3>
+<div class="acard item" data-id="page-25">
+<div class="it-head"><span class="iid">page-25</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(25)" href="javascript:void(0)">P25↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-147">
+<div class="it-head"><span class="iid">page-147</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(147)" href="javascript:void(0)">P147↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-150">
+<div class="it-head"><span class="iid">page-150</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(150)" href="javascript:void(0)">P150↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<textarea id="exportArea" placeholder="点击「导出结果 JSON」后，此处生成结果；下载文件或复制内容提交到 spotcheck/results/"></textarea>
+</div></div>
+<footer>判定口径：知识点 = 定义/要点与原页一致、无编造（对照左图）；题目 = 答案唯一可判、解析与证据一致；审计页 = 拦截正确。导出文件名建议：spotcheck-u-038-<复核人>-r1.json</footer>
+<script>
+const verdicts = {};
+function setV(btn, v) {
+  const card = btn.closest('[data-id]');
+  const id = card.dataset.id;
+  card.querySelectorAll('.vb').forEach(b => b.className = 'vb ' + (b === btn ? 'sel-' + v : ''));
+  verdicts[id] = {verdict: v, comment: card.querySelector('.comment').value};
+  updateProgress();
+}
+document.addEventListener('input', ev => {
+  if (ev.target.classList.contains('comment')) {
+    const card = ev.target.closest('[data-id]');
+    if (verdicts[card.dataset.id]) verdicts[card.dataset.id].comment = ev.target.value;
+  }
+});
+function updateProgress() {
+  const done = Object.keys(verdicts).length;
+  document.getElementById('pcount').textContent = done + ' / ' + (15);
+}
+function gotoPg(p) {
+  document.getElementById('pg-' + p).scrollIntoView({behavior: 'smooth'});
+  const el = document.getElementById('pg-' + p).querySelector('img');
+  el.style.outline = '3px solid #1a5fb4'; setTimeout(() => el.style.outline = '', 1600);
+}
+function collect() {
+  const reviewer = document.getElementById('reviewer').value.trim();
+  if (!reviewer) { alert('请先填写复核人姓名'); return null; }
+  for (const [id, v] of Object.entries(verdicts)) {
+    if (v.verdict !== 'pass' && !v.comment.trim()) { alert('条目 ' + id + ' 为不通过/存疑，必须填写原因'); return null; }
+  }
+  return {
+    unit_id: 'u-038', spec_version: 'spotcheck-v1.0', reviewer: reviewer,
+    round: 1, mode: 'spotcheck', exported_at: new Date().toISOString(),
+    summary: {items_total: 15,
+              items_judged: Object.keys(verdicts).length,
+              pass: Object.values(verdicts).filter(v => v.verdict === 'pass').length,
+              fail: Object.values(verdicts).filter(v => v.verdict === 'fail').length,
+              uncertain: Object.values(verdicts).filter(v => v.verdict === 'uncertain').length},
+    verdicts: verdicts
+  };
+}
+function exportJson() {
+  const data = collect(); if (!data) return;
+  const txt = JSON.stringify(data, null, 1);
+  document.getElementById('exportArea').value = txt;
+  const blob = new Blob([txt], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'spotcheck-u-038-' + document.getElementById('reviewer').value.trim() + '-r1.json';
+  a.click();
+}
+function copyJson() {
+  const data = collect(); if (!data) return;
+  document.getElementById('exportArea').value = JSON.stringify(data, null, 1);
+  navigator.clipboard.writeText(JSON.stringify(data)).then(() => alert('已复制，可粘贴提交到 spotcheck/results/'));
+}
+</script></body></html>

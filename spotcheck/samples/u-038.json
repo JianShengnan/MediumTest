@@ -1,0 +1,193 @@
+{
+ "unit_id": "u-038",
+ "spec_version": "spotcheck-v1.0",
+ "source_pdf": "pdfs/初级/33-修改-IT运维管理最佳实践（ITIL）-无录制需求.pdf",
+ "kb_total": 79,
+ "kb_sample": [
+  "kb-u-038-003",
+  "kb-u-038-007",
+  "kb-u-038-008",
+  "kb-u-038-010",
+  "kb-u-038-013",
+  "kb-u-038-014",
+  "kb-u-038-027",
+  "kb-u-038-034",
+  "kb-u-038-036",
+  "kb-u-038-038",
+  "kb-u-038-062",
+  "kb-u-038-076"
+ ],
+ "kb_detail": [
+  {
+   "kb_id": "kb-u-038-003",
+   "title": "",
+   "pages": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-038-007",
+   "title": "",
+   "pages": [
+    16,
+    17,
+    18,
+    19
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-038-008",
+   "title": "",
+   "pages": [
+    21,
+    22
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-038-010",
+   "title": "",
+   "pages": [
+    27,
+    28
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-038-013",
+   "title": "",
+   "pages": [
+    32,
+    33
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-038-014",
+   "title": "",
+   "pages": [
+    36
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-038-027",
+   "title": "",
+   "pages": [
+    71,
+    72,
+    73
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-038-034",
+   "title": "",
+   "pages": [
+    89,
+    90,
+    91
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-038-036",
+   "title": "",
+   "pages": [
+    94,
+    95,
+    96
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-038-038",
+   "title": "",
+   "pages": [
+    102
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-038-062",
+   "title": "",
+   "pages": [
+    166,
+    167,
+    168,
+    169
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  },
+  {
+   "kb_id": "kb-u-038-076",
+   "title": "",
+   "pages": [
+    202,
+    203,
+    204
+   ],
+   "definition": "",
+   "points": [],
+   "disposition": "keep",
+   "examability": "objective"
+  }
+ ],
+ "question_ids": [
+  "q-u-038-001",
+  "q-u-038-003",
+  "q-u-038-004",
+  "q-u-038-014",
+  "q-u-038-020",
+  "q-u-038-024",
+  "q-u-038-030",
+  "q-u-038-039",
+  "q-u-038-040"
+ ],
+ "audit_pages": [
+  25,
+  147,
+  150
+ ],
+ "audit_pages_total": 26,
+ "note": "抽样为确定性（seed=unit_id），交叉复核双方使用同一份样本"
+}
