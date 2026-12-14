@@ -1,0 +1,40 @@
+{"unit_id": "u-024", "page": 1, "page_class": "cover", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "封面页：应用安全测试技术培训，软件中心信息安全与合规部，2026年6月，无理论内容", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 2, "page_class": "toc", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "目录页：仅列出五章名称（必要性、实施流程、实施方法、工具解析、人才培养）", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 3, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第1章分节目录页：重复目录并高亮当前章节，无正文内容", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 4, "page_class": "principle_policy", "disposition": "keep", "evidence": "第4页正文提出安全测试是三条不可突破的底线，分栏给出监管合规、数据与隐私保护、业务与声誉三条底线的依据与结论", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 5, "page_class": "comparison", "disposition": "keep", "evidence": "第5页对比安全测试阶段（成本基准1倍、1天内解决）与上线以后（成本倍数30-100倍、数天至数周），论证安全左移", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 6, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第2章分节目录页：仅高亮当前章节标题", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 7, "page_class": "concept_definition", "disposition": "keep", "evidence": "第7页给出开发阶段安全测评六种方式与应用安全测试定义，并以发现/评估/修复/预防四步图示闭环", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 8, "page_class": "mechanism_process", "disposition": "keep", "evidence": "第8页说明在功能测试阶段开展、正式版本发布前完成实施、投产前完成报告评审归档，配 V 模型对应关系", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 9, "page_class": "principle_policy", "disposition": "keep", "evidence": "第9页规定软件中心与分行/境外机构的测评范围与再测时限，并列出 9 类需重点覆盖的业务场景", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 10, "page_class": "mechanism_process", "disposition": "keep", "evidence": "第10页明确流程分准备、实施、修复 3 阶段，流程图标出开发阶段代码安全检测与上线运行阶段渗透测试", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 11, "page_class": "mechanism_process", "disposition": "keep", "evidence": "第11页将安全测试准备拆为确定范围、编写案例、准备资源三项，并给出回答测什么与如何测的定位", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 12, "page_class": "mechanism_process", "disposition": "keep", "evidence": "第12页列出执行测试案例与提交测试问题两步，底部强调权限控制、交易逻辑、会话管理类问题须重点排查", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 13, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第13页风险分级矩阵表给出特高危/高危/中危/低危四档，按资金安全、应用权限、系统权限、敏感信息泄露定义并附场示例", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 14, "page_class": "mechanism_process", "disposition": "keep", "evidence": "第14页按问题分析修复、安全问题验证、安全测试报告编写三个动作说明闭环，要求上线前应修尽修", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 15, "page_class": "principle_policy", "disposition": "keep", "evidence": "第15页给出测试范围与过程、漏洞成果与修复有效性、报告文档三个关键检查点及交叉测试要求", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 16, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第3章分节目录页：仅高亮当前章节标题", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 17, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第17页说明四大实施指南分别适配 Web、Android、iOS、Windows 客户端四种形态，并给出各指南聚焦点", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 18, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第18页明确 Web 测试方法划分 9 类 53 项，逐类列出名称与测试点数量", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 19, "page_class": "taxonomy_framework", "disposition": "background", "evidence": "第19页为 Web 53 项测试点明细清单，逐条罗列测试点名，属分类参照物，无新增一般性结论", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 20, "page_class": "mixed", "disposition": "keep", "evidence": "第20页给出测试点八个说明维度，并以测试敏感数据传输表格示例字段结构与威胁等级判定口径", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 21, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第21页明确 Android 测试方法划分 8 类 41 项，逐类列出名称与测试点数量", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 22, "page_class": "taxonomy_framework", "disposition": "background", "evidence": "第22页为 Android 41 项测试点明细清单，逐条罗列测试点名，属分类参照物", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 23, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第23页明确 iOS 测试方法划分 6 类 31 项，逐类列出名称与测试点数量", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 24, "page_class": "taxonomy_framework", "disposition": "background", "evidence": "第24页为 iOS 31 项测试点明细清单，逐条罗列测试点名，属分类参照物", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 25, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第25页明确 Windows 客户端测试方法划分 6 类 22 项，逐类列出名称与测试点数量", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 26, "page_class": "taxonomy_framework", "disposition": "background", "evidence": "第26页为 Windows 客户端 22 项测试点明细清单，逐条罗列测试点名，属分类参照物", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 27, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第4章分节目录页：仅高亮当前章节标题", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 28, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第28页表格按工具名称、类型、适用场景列出六款工具，并给出工具服务于人的定位结论", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 29, "page_class": "mechanism_process", "disposition": "keep", "evidence": "第29页给出自动化扫描、主力核心、专项验证、其他辅助的工具链分工与两条工具选择原则", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 30, "page_class": "principle_policy", "disposition": "keep", "evidence": "第30页分工具来源合规、测试行为合规、数据处理合规三栏列明禁止事项与要求", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 31, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第5章分节目录页：仅高亮当前章节标题", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 32, "page_class": "principle_policy", "disposition": "keep", "evidence": "第32页以监管要求、主动防御、业务理解、能力沉淀四块论证内部安全测试能力建设的必要性", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 33, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第33页能力模型图由范围评估、任务实施、问题闭环管理三部分构成，逐项给出能力定位", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 34, "page_class": "mechanism_process", "disposition": "keep", "evidence": "第34页按课程培训、靶场模拟训练、真实项目实战三阶段递进，并给出知识沉淀与复盘循环", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 35, "page_class": "example_dump", "disposition": "background", "evidence": "第35页为第一阶段核心理论课程清单（计算机基础、网络安全基础、CTF 方向等），属素材罗列，随资源调整", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 36, "page_class": "example_dump", "disposition": "background", "evidence": "第36页为第二阶段靶场与工具训练清单，含具体靶场站点与平台名称，属随外部资源变化的推荐项", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 37, "page_class": "example_dump", "disposition": "background", "evidence": "第37页为第三阶段真实项目实战的具体参与方式与内容罗列，属组织性安排，无一般性结论", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 38, "page_class": "mechanism_process", "disposition": "keep", "evidence": "第38页按常规任务与重/难任务两类场景，分别列出内部人员与外部厂商的四阶段分工", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 39, "page_class": "principle_policy", "disposition": "keep", "evidence": "第39页明确应用安全测试不等于漏洞扫描、不同于渗透测试，并给出人员培养渠道与重点关注的漏洞类别", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-024", "page": 40, "page_class": "cover", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "封底致谢页：仅含标识与致谢字样", "prompt_version": "admission-gate-v1.0"}
