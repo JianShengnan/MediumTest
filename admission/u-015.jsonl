@@ -1,0 +1,98 @@
+{"unit_id": "u-015", "page": 1, "page_class": "cover", "disposition": "reject", "reason": "封面页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "封面页"}
+{"unit_id": "u-015", "page": 2, "page_class": "transition", "disposition": "reject", "reason": "第一篇鸿鹄平台组件介绍过渡页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "第一篇鸿鹄平台组件介绍过渡页"}
+{"unit_id": "u-015", "page": 3, "page_class": "toc", "disposition": "reject", "reason": "目录页（五章）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（五章）"}
+{"unit_id": "u-015", "page": 4, "page_class": "concept_definition", "disposition": "keep", "reason": "组件定位：T-UPC单元定位服务与单元/业务要素概念", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 5, "page_class": "concept_definition", "disposition": "keep", "reason": "功能概述：单元定位SDK(T-DDF)与交易路由SDK(T-UPC)", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 6, "page_class": "mechanism_process", "disposition": "keep", "reason": "定位单元主要功能：单元配置/数据同步/数据核对补偿", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 7, "page_class": "mechanism_process", "disposition": "keep", "reason": "数据同步机制：业务侧T-DDF直接同步、T-UPC跨单元转发", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 8, "page_class": "mechanism_process", "disposition": "keep", "reason": "数据核对补偿：数据核对与补录机制", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 9, "page_class": "toc", "disposition": "reject", "reason": "目录页（第二章）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（第二章）"}
+{"unit_id": "u-015", "page": 10, "page_class": "concept_definition", "disposition": "keep", "reason": "交易路由简介：交易路由由网关/应用中间件层面提供统一解决方案", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 11, "page_class": "mechanism_process", "disposition": "keep", "reason": "路由机制：T-DDF交易路由当前实现的服务间调用机制", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 12, "page_class": "mechanism_process", "disposition": "keep", "reason": "基本原理：服务A调用服务B的路由全过程", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 13, "page_class": "mechanism_process", "disposition": "keep", "reason": "交易路由关键功能：故障转移", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 14, "page_class": "mechanism_process", "disposition": "keep", "reason": "交易路由关键功能：单组件切换与版本要求", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 15, "page_class": "toc", "disposition": "reject", "reason": "目录页（第三章）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（第三章）"}
+{"unit_id": "u-015", "page": 16, "page_class": "concept_definition", "disposition": "keep", "reason": "分布式批处理引擎T-DJSE：概念与定位", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 17, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "T-DJSE主要模块功能总览", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 18, "page_class": "principle_policy", "disposition": "keep", "reason": "调度技术：一级调度与二级调度", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 19, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "批处理作业适用场景：金融行业常见批处理", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 20, "page_class": "toc", "disposition": "reject", "reason": "目录页（第四章）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（第四章）"}
+{"unit_id": "u-015", "page": 21, "page_class": "concept_definition", "disposition": "keep", "reason": "幂等的概念：数学幂等与分布式系统幂等定义", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 22, "page_class": "fact_metric", "disposition": "keep", "reason": "为什么需要幂等：常见重复原因表", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 23, "page_class": "mechanism_process", "disposition": "keep", "reason": "幂等常见应用场景：分布式系统设计/数据操作/消息消费", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 24, "page_class": "concept_definition", "disposition": "keep", "reason": "幂等在行内应用必要性", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 25, "page_class": "toc", "disposition": "reject", "reason": "目录页（T-DDF幂等章节）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（T-DDF幂等章节）"}
+{"unit_id": "u-015", "page": 26, "page_class": "concept_definition", "disposition": "keep", "reason": "鸿鹄幂等组件介绍及使用场景", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 27, "page_class": "mechanism_process", "disposition": "keep", "reason": "幂等组件主要功能：注解式幂等与编排式幂等", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 28, "page_class": "mechanism_process", "disposition": "keep", "reason": "幂等组件处理流程", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 29, "page_class": "mechanism_process", "disposition": "keep", "reason": "应用配置示例与注解原理", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 30, "page_class": "mechanism_process", "disposition": "keep", "reason": "使用方式一：注解式幂等", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 31, "page_class": "mechanism_process", "disposition": "keep", "reason": "使用方式二：编排式幂等", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 32, "page_class": "toc", "disposition": "reject", "reason": "目录页（注意事项）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（注意事项）"}
+{"unit_id": "u-015", "page": 33, "page_class": "principle_policy", "disposition": "keep", "reason": "幂等使用总体要求", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 34, "page_class": "principle_policy", "disposition": "keep", "reason": "幂等组件使用约束", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 35, "page_class": "concept_definition", "disposition": "keep", "reason": "什么是非功能需求：NFR定义", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 36, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "非功能需求分类：性能/安全性/易用性/系统完整性/可维护性", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 37, "page_class": "transition", "disposition": "reject", "reason": "性能调优章节过渡页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "性能调优章节过渡页"}
+{"unit_id": "u-015", "page": 38, "page_class": "principle_policy", "disposition": "keep", "reason": "分布式架构微服务性能调优策略及原则", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 39, "page_class": "mechanism_process", "disposition": "keep", "reason": "常见程序调优设计方案：池化技术", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 40, "page_class": "mechanism_process", "disposition": "keep", "reason": "调优技术：减少耗时与性能优化", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 41, "page_class": "mechanism_process", "disposition": "keep", "reason": "常见负载均衡算法：轮询/随机/加权/哈希", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 42, "page_class": "mechanism_process", "disposition": "keep", "reason": "常用性能调优工具及命令", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 43, "page_class": "mechanism_process", "disposition": "keep", "reason": "离线分析诊断方法", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 44, "page_class": "transition", "disposition": "reject", "reason": "第二篇星汉平台过渡页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "第二篇星汉平台过渡页"}
+{"unit_id": "u-015", "page": 45, "page_class": "concept_definition", "disposition": "keep", "reason": "星汉平台定位与目标", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 46, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "星汉平台能力现状", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 47, "page_class": "toc", "disposition": "reject", "reason": "目录页（星汉平台）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（星汉平台）"}
+{"unit_id": "u-015", "page": 48, "page_class": "mechanism_process", "disposition": "keep", "reason": "星汉平台典型支持场景-新线数据应用建设", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 49, "page_class": "mechanism_process", "disposition": "keep", "reason": "星汉平台典型支持场景-旧线集市重构", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 50, "page_class": "mechanism_process", "disposition": "keep", "reason": "星汉平台典型支持场景-信创改造", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 51, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "信创相关工具介绍：数据迁移/核对/SQL转换/调度迁移", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 52, "page_class": "mechanism_process", "disposition": "keep", "reason": "信创改造流程：切源/迁移/验证/开发/运行", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 53, "page_class": "mechanism_process", "disposition": "keep", "reason": "星汉平台典型支持场景-机房搬迁", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 54, "page_class": "mechanism_process", "disposition": "keep", "reason": "机房搬迁流程：迁移/验证/新需求开发", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 55, "page_class": "mechanism_process", "disposition": "keep", "reason": "星汉平台使用流程-分析类应用整体实施流程", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 56, "page_class": "toc", "disposition": "reject", "reason": "目录页（使用流程）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（使用流程）"}
+{"unit_id": "u-015", "page": 57, "page_class": "mechanism_process", "disposition": "keep", "reason": "星汉平台使用流程-数据溯源", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 58, "page_class": "mechanism_process", "disposition": "keep", "reason": "星汉平台使用流程-数据加工", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 59, "page_class": "mechanism_process", "disposition": "keep", "reason": "星汉平台使用流程-批量运行监控", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 60, "page_class": "mechanism_process", "disposition": "keep", "reason": "星汉平台使用流程-接入准备", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 61, "page_class": "mechanism_process", "disposition": "keep", "reason": "星汉平台公共技术组件申请流程", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 62, "page_class": "transition", "disposition": "reject", "reason": "第三篇瀚海平台过渡页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "第三篇瀚海平台过渡页"}
+{"unit_id": "u-015", "page": 63, "page_class": "toc", "disposition": "reject", "reason": "目录页（瀚海平台）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（瀚海平台）"}
+{"unit_id": "u-015", "page": 64, "page_class": "concept_definition", "disposition": "keep", "reason": "瀚海平台简介：定位与技术栈", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 65, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "平台组件：三大技术组件", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 66, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "能力全景", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 67, "page_class": "toc", "disposition": "reject", "reason": "目录页（核心能力）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（核心能力）"}
+{"unit_id": "u-015", "page": 68, "page_class": "mechanism_process", "disposition": "keep", "reason": "开发框架：六大技术栈基础开发框架", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 69, "page_class": "mechanism_process", "disposition": "keep", "reason": "开发框架：Vue3升级与组件", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 70, "page_class": "mechanism_process", "disposition": "keep", "reason": "鸿蒙框架升级", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 71, "page_class": "fact_metric", "disposition": "keep", "reason": "案例：手机银行教育专区", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 72, "page_class": "principle_policy", "disposition": "keep", "reason": "安全防护：ASDK提供安全能力", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 73, "page_class": "mechanism_process", "disposition": "keep", "reason": "防篡改防泄漏方案", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 74, "page_class": "mechanism_process", "disposition": "keep", "reason": "DevOps：NPM/Gradle/XCode构建插件", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 75, "page_class": "concept_definition", "disposition": "keep", "reason": "场景能力：离线版文字识别", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 76, "page_class": "toc", "disposition": "reject", "reason": "目录页（信创工作）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（信创工作）"}
+{"unit_id": "u-015", "page": 77, "page_class": "mechanism_process", "disposition": "keep", "reason": "信创任务路线图：客户端应用与Web应用路线", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 78, "page_class": "mechanism_process", "disposition": "keep", "reason": "信创任务路线图：能力提升目标", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 79, "page_class": "mechanism_process", "disposition": "keep", "reason": "信创支持能力一：代码移植解决方案", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 80, "page_class": "mechanism_process", "disposition": "keep", "reason": "信创支持能力二：信创终端适配指引", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 81, "page_class": "mechanism_process", "disposition": "keep", "reason": "信创支持能力三：Web端开发框架", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 82, "page_class": "mechanism_process", "disposition": "keep", "reason": "信创支持能力四：前后端分离解决方案", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 83, "page_class": "mechanism_process", "disposition": "keep", "reason": "信创支持能力四：前后端分离技术要点", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 84, "page_class": "mechanism_process", "disposition": "keep", "reason": "信创支持能力五：Web端性能检测工具", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 85, "page_class": "mechanism_process", "disposition": "keep", "reason": "信创支持能力六：前端低代码平台", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 86, "page_class": "toc", "disposition": "reject", "reason": "目录页（鸿蒙工作）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（鸿蒙工作）"}
+{"unit_id": "u-015", "page": 87, "page_class": "fact_metric", "disposition": "keep", "reason": "鸿蒙系统介绍：HarmonyOS技术特点", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 88, "page_class": "mechanism_process", "disposition": "keep", "reason": "鸿蒙应用适配策略", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 89, "page_class": "concept_definition", "disposition": "keep", "reason": "瀚海平台鸿蒙支持现状", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 90, "page_class": "other", "disposition": "reject", "reason": "结束前过渡/重复页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "结束前过渡/重复页"}
+{"unit_id": "u-015", "page": 91, "page_class": "mechanism_process", "disposition": "keep", "reason": "瀚海平台鸿蒙支持开发工具与流程", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 92, "page_class": "concept_definition", "disposition": "keep", "reason": "鸿蒙支持：HarmonyOS NEXT升级问题与应对", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 93, "page_class": "other", "disposition": "reject", "reason": "页码重复/过渡页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "页码重复/过渡页"}
+{"unit_id": "u-015", "page": 94, "page_class": "other", "disposition": "reject", "reason": "页码重复/过渡页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "页码重复/过渡页"}
+{"unit_id": "u-015", "page": 95, "page_class": "other", "disposition": "reject", "reason": "页码重复/过渡页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "页码重复/过渡页"}
+{"unit_id": "u-015", "page": 96, "page_class": "other", "disposition": "reject", "reason": "页码重复/过渡页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "页码重复/过渡页"}
+{"unit_id": "u-015", "page": 97, "page_class": "concept_definition", "disposition": "keep", "reason": "瀚海平台鸿蒙支持后续工作方向", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-015", "page": 98, "page_class": "other", "disposition": "reject", "reason": "致谢结束页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "致谢结束页"}
