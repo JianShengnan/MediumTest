@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>u-036 人工抽检</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#222}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e0e3e8;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}
+.pill{background:#eef2f7;border-radius:12px;padding:3px 12px;font-size:12px;color:#555}
+.namebox{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:13px}
+.namebox input{border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;width:120px}
+.btn{border:0;border-radius:7px;padding:7px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.btn-export{background:#1a5fb4;color:#fff} .btn-copy{background:#eef2f7;color:#333}
+.layout{display:flex;gap:0;align-items:flex-start}
+.viewer{flex:0 0 55%;max-width:55%;padding:14px 18px;overflow:visible}
+.pgwrap{margin-bottom:18px} .pgwrap img{width:100%;border:1px solid #d6dade;border-radius:8px;display:block;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pglabel{font-weight:700;color:#1a5fb4;margin-bottom:4px;font-size:14px}
+.items{flex:1;padding:14px 18px;min-width:0}
+.item,.sub-item{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.sub-item{background:#fafcfd;margin:10px 0 4px;border-left:3px solid #cdd8e6}
+.it-head{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.iid{font-family:monospace;font-weight:700;color:#1a5fb4;font-size:13px}
+.tag{background:#eef2f7;color:#555;border-radius:10px;padding:1px 9px;font-size:12px}
+.it-src{color:#999;font-size:12px;margin-left:auto}
+.plink{color:#1a5fb4;cursor:pointer;text-decoration:underline}
+.kb-def{font-size:13px;margin:4px 0} .kb-pts{font-size:13px;padding-left:18px;margin:4px 0;line-height:1.6}
+.stem{font-size:14px;margin:4px 0} .opt{font-size:13px;padding:3px 8px;margin:2px 0;border-radius:5px}
+.opt-c{background:#e8f7ee;color:#1a7f4b;font-weight:600}
+.ansl{font-size:12px;color:#555;margin-top:4px;line-height:1.5}
+.verdict{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.vb{border:1.5px solid #c8cdd6;background:#fff;border-radius:7px;padding:5px 14px;cursor:pointer;font-size:13px;font-weight:600;color:#666}
+.vb.sel-pass{background:#1a7f4b;color:#fff;border-color:#1a7f4b}
+.vb.sel-fail{background:#b3261e;color:#fff;border-color:#b3261e}
+.vb.sel-uncertain{background:#b8860b;color:#fff;border-color:#b8860b}
+.comment{flex:1;min-width:160px;border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;font-size:12px}
+.progress{position:sticky;top:52px;z-index:19;background:#eef2f7;padding:6px 18px;font-size:13px}
+.item-done .it-head{} .ok-count{color:#1a7f4b;font-weight:700}
+.acard{border-left:3px solid #b8860b}
+footer{padding:10px 18px;color:#888;font-size:12px}
+#exportArea{width:100%;height:110px;font-family:monospace;font-size:11px;margin-top:8px}
+</style></head><body>
+<header><h1>u-036 人工抽检</h1>
+<span class="pill">样本：知识点 7/31 · 题目 6 · 拦截审计 3 页</span>
+<span class="pill">规范 spotcheck-v1.0</span>
+<div class="namebox">复核人 <input id="reviewer" placeholder="姓名（导出前必填）">
+<button class="btn btn-export" onclick="exportJson()">导出结果 JSON</button>
+<button class="btn btn-copy" onclick="copyJson()">复制到剪贴板</button></div></header>
+<div class="progress" id="progress">抽检进度：<span class="ok-count" id="pcount">0 / 10</span>（知识点+拦截页已判定；题目随所属知识点一并判定，亦可单独改判）</div>
+<div class="layout">
+<div class="viewer"><div class="pgwrap" id="pg-3"><div class="pglabel">P3</div><img loading="lazy" src="../pages_img/u-036/p003.jpg" alt="P3"></div>
+<div class="pgwrap" id="pg-7"><div class="pglabel">P7</div><img loading="lazy" src="../pages_img/u-036/p007.jpg" alt="P7"></div>
+<div class="pgwrap" id="pg-8"><div class="pglabel">P8</div><img loading="lazy" src="../pages_img/u-036/p008.jpg" alt="P8"></div>
+<div class="pgwrap" id="pg-9"><div class="pglabel">P9</div><img loading="lazy" src="../pages_img/u-036/p009.jpg" alt="P9"></div>
+<div class="pgwrap" id="pg-11"><div class="pglabel">P11</div><img loading="lazy" src="../pages_img/u-036/p011.jpg" alt="P11"></div>
+<div class="pgwrap" id="pg-13"><div class="pglabel">P13</div><img loading="lazy" src="../pages_img/u-036/p013.jpg" alt="P13"></div>
+<div class="pgwrap" id="pg-14"><div class="pglabel">P14</div><img loading="lazy" src="../pages_img/u-036/p014.jpg" alt="P14"></div>
+<div class="pgwrap" id="pg-28"><div class="pglabel">P28</div><img loading="lazy" src="../pages_img/u-036/p028.jpg" alt="P28"></div>
+<div class="pgwrap" id="pg-31"><div class="pglabel">P31</div><img loading="lazy" src="../pages_img/u-036/p031.jpg" alt="P31"></div>
+<div class="pgwrap" id="pg-36"><div class="pglabel">P36</div><img loading="lazy" src="../pages_img/u-036/p036.jpg" alt="P36"></div></div>
+<div class="items">
+<div class="kcard item" data-id="kb-u-036-003">
+<div class="it-head"><span class="iid">kb-u-036-003</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(7)" href="javascript:void(0)">P7↗</a></span></div>
+<div class="kb-def">数据中心供电系统包括变配电系统、备用发电机组系统、不间断电源系统、机房末级配电系统等，上下游关系十分紧密</div>
+<ul class="kb-pts"><li>数据中心供电系统包括变配电系统、备用发电机组系统、不间断电源（UPS）系统、机房末级配电系统等，上下游关系十分紧密。在设计建造和后期运维过程中，不仅要关注各节点关键设备，也要充分了解供电系统上下游情况、系统零地电压等，在故障发生时全面排查、避免遗漏盲区。</li></ul>
+<div class="qcard sub-item" data-id="q-u-036-001">
+<div class="it-head"><span class="iid">q-u-036-001</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-036-003 · P7</span></div>
+<div class="stem">机房供电系统包括（）。</div><div class="opt">变配电系统</div><div class="opt">备用发电机组系统</div><div class="opt">不间断电源系统</div><div class="opt">机房末级配电系统</div><div class="opt">人力资源管理系统</div>
+<div class="ansl">答案：<b>A、B、C、D</b>　解析：供电系统含变配电/备用发电机组/UPS/末级配电，不含人力资源系统。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-036-004">
+<div class="it-head"><span class="iid">kb-u-036-004</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(8)" href="javascript:void(0)">P8↗</a></span></div>
+<div class="kb-def">UPS主机逐步小型化，特别是400KVA至600KVA的设备集成度很高，三相四线制与负载率相近，日常运行中发现UPS主机负载准确率在50%以内，效率达到96%</div>
+<ul class="kb-pts"><li>UPS主机逐步小型化，400KVA至600KVA设备集成度很高，三相四线制与负载率相近。日常运行中发现UPS主机负载准确率在50%以内、效率可达96%。机房内已按10KW以上功率铺设地板，极易出现一般低密度机柜散热速率不足问题，不能按大功率UPS布局与没流组织，必要时可单独设置风道装置以避免产生过热现象。</li></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-036-005">
+<div class="it-head"><span class="iid">kb-u-036-005</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(9)" href="javascript:void(0)">P9↗</a></span></div>
+<div class="kb-def">UPS主机实际运行中下游一般认为容错性负载，此时UPS主机提供的实际功率、承载的负载为负荷低于标称最大功率；通常按UPS负载率在80%以内是安全的</div>
+<ul class="kb-pts"><li>UPS主机实际运行中下游一般认为容错性负载，此时UPS主机提供的实际功率、承载的负载可能低于标称最大功率，取决于功率因数。一般情况按照UPS负载率在80%以内是安全的。在部署过程中，可由UPS主机读取功率因数、容量与负载关系，确认是否超出UPS的负载范围等要素，需要详细核对该UPS主机负载性质及负载率，避免超载。常见容错性负载：IT设备；常见感性负载：柴油发电机、变压器、空调、水泵等机电设备。</li></ul>
+<div class="qcard sub-item" data-id="q-u-036-004">
+<div class="it-head"><span class="iid">q-u-036-004</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-036-005 · P9</span></div>
+<div class="stem">一般情况下，UPS负载率在多少以内被认为是安全的？</div><div class="opt">80%</div><div class="opt">50%</div><div class="opt">96%</div><div class="opt">100%</div>
+<div class="ansl">答案：<b>A</b>　解析：一般按UPS负载率在80%以内是安全的；50%以内是结论准确率相关表述。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-036-007">
+<div class="it-head"><span class="iid">kb-u-036-007</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(11)" href="javascript:void(0)">P11↗</a></span></div>
+<div class="kb-def">蓄电池放电率对容量影响很大，10小时放电率的放电电流为0.1C10(A)，放电终止电压为1.8V×6=10.8V</div>
+<ul class="kb-pts"><li>电池监控无法有效监测到电池等故障，监控只显示电压、电流等参数，无法发现电池鼓包、漏液、极性接反等物理损伤，这些隐藏问题仅靠参数监控难以被察觉。因此电池需要配合日常巡检和定期测试。核对性放电测试是发现电池实际容量的有效手段，部分电池的内阻增大及极板硫化等故障，在日常监控中数据变化不明显，会在负载测试时暴露问题；日常监控显示电池组电压正常，但放电测试时可能发现存在内阻偏高等问题。</li></ul>
+<div class="qcard sub-item" data-id="q-u-036-005">
+<div class="it-head"><span class="iid">q-u-036-005</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-036-007 · P11</span></div>
+<div class="stem">定期核对性放电测试可发现仅靠电压电流参数监控无法发现的电池容量问题。</div>
+<div class="ansl">答案：<b>正确</b>　解析：电池监控只显示电压电流等参数，无法发现鼓包漏液等物理损伤与容量衰减，需核对性放电测试。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-036-009">
+<div class="it-head"><span class="iid">kb-u-036-009</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(13)" href="javascript:void(0)">P13↗</a></span></div>
+<div class="kb-def">列头柜系统单电源故障：设计中应考虑采用双路电源供电隔离；A、B路列头柜的柜体、电源线进线出现应尽量做到完全隔离</div>
+<ul class="kb-pts"><li>列头柜系统单电源故障：设计中应采用双路电源供电隔离，A、B路列头柜的柜体、电源线进线应尽量做到完全隔离。电源线路电缆避免由不同方向、不同通信敷设，增设电缆时必须确认连接端子按要求紧固，避免连接导致发热。电缆绝缘层破损要未及时发现，存在线头烧坏风险，每块电缆应做好标识，并在线上柱上配电柜加装过流保护装置。机房内的双电源设备要明确接入不同电源，避免两路电源接入同一个PDU，机柜内PDU要做明显标识，区分A、B路。</li></ul>
+<div class="qcard sub-item" data-id="q-u-036-008">
+<div class="it-head"><span class="iid">q-u-036-008</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-036-009 · P13</span></div>
+<div class="stem">机房内双电源设备接入PDU的正确做法是（）。</div><div class="opt">分别接入不同PDU并区分A/B路</div><div class="opt">接入同一PDU的两个插口</div><div class="opt">只接A路PDU</div><div class="opt">无需标识</div>
+<div class="ansl">答案：<b>A</b>　解析：双电源设备应明确接入不同电源，避免两路接入同一个PDU，PDU要做明显标识区分A/B路。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-036-022">
+<div class="it-head"><span class="iid">kb-u-036-022</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(31)" href="javascript:void(0)">P31↗</a></span></div>
+<div class="kb-def">动环监控通过采集UPS、配电柜、空调、机房环境分布温度进行监控</div>
+<ul class="kb-pts"><li>传统2N供电架构：AC→UPS→AC→PSU→DC，在电流传输过程中，存在多次交直流转换环节，每一次转换都会产生能量损耗，导致整体供电效率偏低。核心节能变革方向：减少转换次数、提升转换效率。主流技术对比：高频模块化UPS（母线转换效率高达99.5%，支持热插拔模块化架构，可根据机房IT负载的变化动态扩容）；高压直流HVDC技术。</li></ul>
+<div class="qcard sub-item" data-id="q-u-036-020">
+<div class="it-head"><span class="iid">q-u-036-020</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-036-022 · P31</span></div>
+<div class="stem">传统2N供电架构的电流转换链路是（）。</div><div class="opt">AC→UPS→AC→PSU→DC</div><div class="opt">AC→DC</div><div class="opt">DC→AC→DC</div><div class="opt">AC→HVDC→DC</div>
+<div class="ansl">答案：<b>A</b>　解析：传统2N架构为AC→UPS→AC→PSU→DC，多次交直流转换产生损耗。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-036-021">
+<div class="it-head"><span class="iid">q-u-036-021</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-036-022 · P31</span></div>
+<div class="stem">供配电系统节能的核心变革方向是（）。</div><div class="opt">减少转换次数、提升转换效率</div><div class="opt">增加转换环节</div><div class="opt">提高供电电压至220V</div><div class="opt">取消UPS</div>
+<div class="ansl">答案：<b>A</b>　解析：核心=减少转换次数+提升转换效率。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-036-026">
+<div class="it-head"><span class="iid">kb-u-036-026</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(36)" href="javascript:void(0)">P36↗</a></span></div>
+<div class="kb-def">800V HVDC成为AI算力新标配：基于稳定的电源供给，800V高压直流技术通过减少电源转换环节，可有效降低传输损耗，提升机柜功率密度</div>
+<ul class="kb-pts"><li>制冷系统节能核心方向：最大化利用自然冷源（充分利用冬季及过渡季节的自然冷源，延长自然冷却时间、减少压缩机制冷时长）与采用更高效率的制冷介质（如冷板式液冷、浸没式液冷，以液体替代空气作为传热介质，大幅提升换热效率）。技术演进路线：风冷优化（机械风冷，提升压缩机效率与换热技术）；自然冷却（Free Cooling，引入冷源，在合适工况下替代压缩机制冷）；液冷技术（Liquid Cooling，冷板式与浸没式两条细分方向，逐渐成为高密度机柜的主流选择）。</li></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<h3 style="margin:16px 0 8px;color:#9a6b00">页拦截审计（确认 L1 是否漏抽）</h3>
+<div class="acard item" data-id="page-3">
+<div class="it-head"><span class="iid">page-3</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(3)" href="javascript:void(0)">P3↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-14">
+<div class="it-head"><span class="iid">page-14</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(14)" href="javascript:void(0)">P14↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-28">
+<div class="it-head"><span class="iid">page-28</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(28)" href="javascript:void(0)">P28↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<textarea id="exportArea" placeholder="点击「导出结果 JSON」后，此处生成结果；下载文件或复制内容提交到 spotcheck/results/"></textarea>
+</div></div>
+<footer>判定口径：知识点 = 定义/要点与原页一致、无编造（对照左图）；题目 = 答案唯一可判、解析与证据一致；审计页 = 拦截正确。导出文件名建议：spotcheck-u-036-<复核人>-r1.json</footer>
+<script>
+const verdicts = {};
+function setV(btn, v) {
+  const card = btn.closest('[data-id]');
+  const id = card.dataset.id;
+  card.querySelectorAll('.vb').forEach(b => b.className = 'vb ' + (b === btn ? 'sel-' + v : ''));
+  verdicts[id] = {verdict: v, comment: card.querySelector('.comment').value};
+  updateProgress();
+}
+document.addEventListener('input', ev => {
+  if (ev.target.classList.contains('comment')) {
+    const card = ev.target.closest('[data-id]');
+    if (verdicts[card.dataset.id]) verdicts[card.dataset.id].comment = ev.target.value;
+  }
+});
+function updateProgress() {
+  const done = Object.keys(verdicts).length;
+  document.getElementById('pcount').textContent = done + ' / ' + (10);
+}
+function gotoPg(p) {
+  document.getElementById('pg-' + p).scrollIntoView({behavior: 'smooth'});
+  const el = document.getElementById('pg-' + p).querySelector('img');
+  el.style.outline = '3px solid #1a5fb4'; setTimeout(() => el.style.outline = '', 1600);
+}
+function collect() {
+  const reviewer = document.getElementById('reviewer').value.trim();
+  if (!reviewer) { alert('请先填写复核人姓名'); return null; }
+  for (const [id, v] of Object.entries(verdicts)) {
+    if (v.verdict !== 'pass' && !v.comment.trim()) { alert('条目 ' + id + ' 为不通过/存疑，必须填写原因'); return null; }
+  }
+  return {
+    unit_id: 'u-036', spec_version: 'spotcheck-v1.0', reviewer: reviewer,
+    round: 1, mode: 'spotcheck', exported_at: new Date().toISOString(),
+    summary: {items_total: 10,
+              items_judged: Object.keys(verdicts).length,
+              pass: Object.values(verdicts).filter(v => v.verdict === 'pass').length,
+              fail: Object.values(verdicts).filter(v => v.verdict === 'fail').length,
+              uncertain: Object.values(verdicts).filter(v => v.verdict === 'uncertain').length},
+    verdicts: verdicts
+  };
+}
+function exportJson() {
+  const data = collect(); if (!data) return;
+  const txt = JSON.stringify(data, null, 1);
+  document.getElementById('exportArea').value = txt;
+  const blob = new Blob([txt], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'spotcheck-u-036-' + document.getElementById('reviewer').value.trim() + '-r1.json';
+  a.click();
+}
+function copyJson() {
+  const data = collect(); if (!data) return;
+  document.getElementById('exportArea').value = JSON.stringify(data, null, 1);
+  navigator.clipboard.writeText(JSON.stringify(data)).then(() => alert('已复制，可粘贴提交到 spotcheck/results/'));
+}
+</script></body></html>
