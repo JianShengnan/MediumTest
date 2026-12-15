@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>u-015 人工抽检</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#222}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e0e3e8;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}
+.pill{background:#eef2f7;border-radius:12px;padding:3px 12px;font-size:12px;color:#555}
+.namebox{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:13px}
+.namebox input{border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;width:120px}
+.btn{border:0;border-radius:7px;padding:7px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.btn-export{background:#1a5fb4;color:#fff} .btn-copy{background:#eef2f7;color:#333}
+.layout{display:flex;gap:0;align-items:flex-start}
+.viewer{flex:0 0 55%;max-width:55%;padding:14px 18px;overflow:visible}
+.pgwrap{margin-bottom:18px} .pgwrap img{width:100%;border:1px solid #d6dade;border-radius:8px;display:block;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pglabel{font-weight:700;color:#1a5fb4;margin-bottom:4px;font-size:14px}
+.items{flex:1;padding:14px 18px;min-width:0}
+.item,.sub-item{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.sub-item{background:#fafcfd;margin:10px 0 4px;border-left:3px solid #cdd8e6}
+.it-head{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.iid{font-family:monospace;font-weight:700;color:#1a5fb4;font-size:13px}
+.tag{background:#eef2f7;color:#555;border-radius:10px;padding:1px 9px;font-size:12px}
+.it-src{color:#999;font-size:12px;margin-left:auto}
+.plink{color:#1a5fb4;cursor:pointer;text-decoration:underline}
+.kb-def{font-size:13px;margin:4px 0} .kb-pts{font-size:13px;padding-left:18px;margin:4px 0;line-height:1.6}
+.stem{font-size:14px;margin:4px 0} .opt{font-size:13px;padding:3px 8px;margin:2px 0;border-radius:5px}
+.opt-c{background:#e8f7ee;color:#1a7f4b;font-weight:600}
+.ansl{font-size:12px;color:#555;margin-top:4px;line-height:1.5}
+.verdict{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.vb{border:1.5px solid #c8cdd6;background:#fff;border-radius:7px;padding:5px 14px;cursor:pointer;font-size:13px;font-weight:600;color:#666}
+.vb.sel-pass{background:#1a7f4b;color:#fff;border-color:#1a7f4b}
+.vb.sel-fail{background:#b3261e;color:#fff;border-color:#b3261e}
+.vb.sel-uncertain{background:#b8860b;color:#fff;border-color:#b8860b}
+.comment{flex:1;min-width:160px;border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;font-size:12px}
+.progress{position:sticky;top:52px;z-index:19;background:#eef2f7;padding:6px 18px;font-size:13px}
+.item-done .it-head{} .ok-count{color:#1a7f4b;font-weight:700}
+.acard{border-left:3px solid #b8860b}
+footer{padding:10px 18px;color:#888;font-size:12px}
+#exportArea{width:100%;height:110px;font-family:monospace;font-size:11px;margin-top:8px}
+</style></head><body>
+<header><h1>u-015 人工抽检</h1>
+<span class="pill">样本：知识点 7/34 · 题目 6 · 拦截审计 3 页</span>
+<span class="pill">规范 spotcheck-v1.0</span>
+<div class="namebox">复核人 <input id="reviewer" placeholder="姓名（导出前必填）">
+<button class="btn btn-export" onclick="exportJson()">导出结果 JSON</button>
+<button class="btn btn-copy" onclick="copyJson()">复制到剪贴板</button></div></header>
+<div class="progress" id="progress">抽检进度：<span class="ok-count" id="pcount">0 / 10</span>（知识点+拦截页已判定；题目随所属知识点一并判定，亦可单独改判）</div>
+<div class="layout">
+<div class="viewer"><div class="pgwrap" id="pg-24"><div class="pglabel">P24</div><img loading="lazy" src="../pages_img/u-015/p024.jpg" alt="P24"></div>
+<div class="pgwrap" id="pg-26"><div class="pglabel">P26</div><img loading="lazy" src="../pages_img/u-015/p026.jpg" alt="P26"></div>
+<div class="pgwrap" id="pg-27"><div class="pglabel">P27</div><img loading="lazy" src="../pages_img/u-015/p027.jpg" alt="P27"></div>
+<div class="pgwrap" id="pg-28"><div class="pglabel">P28</div><img loading="lazy" src="../pages_img/u-015/p028.jpg" alt="P28"></div>
+<div class="pgwrap" id="pg-32"><div class="pglabel">P32</div><img loading="lazy" src="../pages_img/u-015/p032.jpg" alt="P32"></div>
+<div class="pgwrap" id="pg-33"><div class="pglabel">P33</div><img loading="lazy" src="../pages_img/u-015/p033.jpg" alt="P33"></div>
+<div class="pgwrap" id="pg-34"><div class="pglabel">P34</div><img loading="lazy" src="../pages_img/u-015/p034.jpg" alt="P34"></div>
+<div class="pgwrap" id="pg-38"><div class="pglabel">P38</div><img loading="lazy" src="../pages_img/u-015/p038.jpg" alt="P38"></div>
+<div class="pgwrap" id="pg-62"><div class="pglabel">P62</div><img loading="lazy" src="../pages_img/u-015/p062.jpg" alt="P62"></div>
+<div class="pgwrap" id="pg-64"><div class="pglabel">P64</div><img loading="lazy" src="../pages_img/u-015/p064.jpg" alt="P64"></div>
+<div class="pgwrap" id="pg-67"><div class="pglabel">P67</div><img loading="lazy" src="../pages_img/u-015/p067.jpg" alt="P67"></div>
+<div class="pgwrap" id="pg-74"><div class="pglabel">P74</div><img loading="lazy" src="../pages_img/u-015/p074.jpg" alt="P74"></div>
+<div class="pgwrap" id="pg-84"><div class="pglabel">P84</div><img loading="lazy" src="../pages_img/u-015/p084.jpg" alt="P84"></div>
+<div class="pgwrap" id="pg-87"><div class="pglabel">P87</div><img loading="lazy" src="../pages_img/u-015/p087.jpg" alt="P87"></div>
+<div class="pgwrap" id="pg-88"><div class="pglabel">P88</div><img loading="lazy" src="../pages_img/u-015/p088.jpg" alt="P88"></div></div>
+<div class="items">
+<div class="kcard item" data-id="kb-u-015-013">
+<div class="it-head"><span class="iid">kb-u-015-013</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(24)" href="javascript:void(0)">P24↗</a> <a class="plink" onclick="gotoPg(26)" href="javascript:void(0)">P26↗</a></span></div>
+<div class="kb-def">幂等组件通过对服务和子服务的请求通过配置业务请求标识和幂等键，实现服务请求幂等</div>
+<ul class="kb-pts"><li>幂等是构建高可靠、高可用分布式系统的基石之一，通过保证重复操作不会产生额外副作用，简化了系统的错误处理和重试逻辑，从而提升了系统的健壮性和数据的一致性。在金融科技领域，如银行核心系统、支付结算系统中，幂等设计更是保障资金安全、防止重复扣款和重复记账的核心技术手段。鸿鹄幂等组件：为使用平台提供的微服务提供技术幂等支持的组件，对服务和子服务的请求通过配置业务请求标识和幂等键，实现服务请求幂等。</li></ul>
+<div class="qcard sub-item" data-id="q-u-015-012">
+<div class="it-head"><span class="iid">q-u-015-012</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-015-013 · P26</span></div>
+<div class="stem">鸿鹄幂等组件实现服务请求幂等的机制是（）。</div><div class="opt">通过配置业务请求标识和幂等键</div><div class="opt">通过增加服务器</div><div class="opt">通过定时任务</div><div class="opt">通过日志审计</div>
+<div class="ansl">答案：<b>A</b>　解析：幂等组件通过对服务请求配置业务请求标识和幂等键实现幂等。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-015-014">
+<div class="it-head"><span class="iid">kb-u-015-014</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(27)" href="javascript:void(0)">P27↗</a></span></div>
+<div class="kb-def">幂等功能：自定义幂等流程/运行中自定义返回/业务失败幂等返回/防重判断/联合主键/支持结构化明细化/自定义选择拼接shardingKey</div>
+<ul class="kb-pts"><li>注解式幂等功能：自定义幂等流程、运行中自定义返回、业务失败幂等返回、防重判断、联合主键、支持结构化和明细化、自定义选择拼接shardingKey。编排式幂等：在开放平台的新接口页面，将接口类型选择为业务接口时，可以选择是否开启幂等。幂等组件使用&quot;交易码+幂等字段&quot;作为幂等流水表的唯一索引（主键）。同一组调用同一个业务请求，重复请求根据幂等键判断是否需要执行业务逻辑。</li></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-015-017">
+<div class="it-head"><span class="iid">kb-u-015-017</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(33)" href="javascript:void(0)">P33↗</a> <a class="plink" onclick="gotoPg(34)" href="javascript:void(0)">P34↗</a></span></div>
+<div class="kb-def">非功能需求(非功能性需求NFR)，也可称为软件开发的约束，是软件产品为满足用户需求而必须具备除功能需求以外的特性</div>
+<ul class="kb-pts"><li>幂等使用总体要求：使用幂等组件的业务操作，必须在中国银行行政数据规范中定义幂等键业务标识；使用幂等组件，幂等请求需在请求头或参数（如ISO、RunTimeException）中体现幂等操作，否则幂等组件和业务参数校验不通过；幂等组件适用于联机联机时交易，在交易执行期间无需商务人员手工干预或落地处理；幂等组件提供幂等功能，幂等组件记录请求返回报文，在收到幂等请求时将这些信息返回给请求方。约束：注解式通过@Idempotent标识；业务发起方需要保证幂等键唯一且幂等字段不为空；建议配置组件允许全链路追踪相关配置；幂等组件使用完之后需要检查；幂等组件需要与业务数据在同一个事务中，避免不一致。</li></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-015-019">
+<div class="it-head"><span class="iid">kb-u-015-019</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(38)" href="javascript:void(0)">P38↗</a></span></div>
+<div class="kb-def">分布式架构微服务性能调优：用数据说话/深入理解业务逻辑/适度优化</div>
+<ul class="kb-pts"><li>随着全行云化建设，越来越多大楼的组件将于基于都在平台提供的底层框架，以及下沉的暴露的T-SF提供的PASS层，因此组件数量、调用链路的趋多，相比以往跑在单节点的中间件组件而言，对于分布式架构下的服务的性能要求也越来越高，各组件千差万别，而基于最大无瓶颈的单一指标的性能表现往往无法在可接受的范围内，微服务性能问题定位与排查越来越难。调优原则：用数据说话（必须通过工具、测试、日志等方式找出系统cpu、内存、带宽等详细数据，然后分析定位出问题的地方，并且针对问题具体因素进行优化）；深入理解业务逻辑；适度优化（优化必须遵循边缘收益递减规律，而不是无止境的在一个方向上持续优化，往往会有另一个可优化的目标，达到目标后，就可以停止优化了）。</li></ul>
+<div class="qcard sub-item" data-id="q-u-015-017">
+<div class="it-head"><span class="iid">q-u-015-017</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-015-019 · P38</span></div>
+<div class="stem">分布式架构微服务性能调优原则包括（）。</div><div class="opt">用数据说话</div><div class="opt">深入理解业务逻辑</div><div class="opt">适度优化</div><div class="opt">无限优化</div>
+<div class="ansl">答案：<b>A、B、C</b>　解析：三原则=用数据说话/深入理解业务逻辑/适度优化；优化遵循边际收益递减。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-015-026">
+<div class="it-head"><span class="iid">kb-u-015-026</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(64)" href="javascript:void(0)">P64↗</a> <a class="plink" onclick="gotoPg(28)" href="javascript:void(0)">P28↗</a></span></div>
+<div class="kb-def">瀚海平台作为企业级移动端基础技术平台，目标致力于为集团移动端和PC等终端应用提供核心技术支撑</div>
+<ul class="kb-pts"><li>瀚海平台作为企业级移动端基础技术平台，目标致力于为集团移动端和PC等终端应用提供核心技术支撑，包括iOS、Android、鸿蒙、H5、小程序、Web技术栈，支撑前端产品设计、开发、测试、运维、运营等生命周期的 All in one 研发全生命周期，有效降低技术门槛、减少研发成本、全方位服务赋能产品。六大技术栈：iOS、Android、鸿蒙、H5、小程序、Web；五个生命周期阶段：设计、开发、测试、运维、运营。建设目标：降低前端研发人员的认知负担、充分释放产能；为前端应用构建安全屏障、助力信创攻关提速；统筹前端技术生态治理，促进人员和应用&quot;质&quot;发展。</li></ul>
+<div class="qcard sub-item" data-id="q-u-015-024">
+<div class="it-head"><span class="iid">q-u-015-024</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-015-026 · P64</span></div>
+<div class="stem">瀚海平台的技术栈包括（）。</div><div class="opt">iOS</div><div class="opt">Android</div><div class="opt">鸿蒙</div><div class="opt">H5</div><div class="opt">小程序</div><div class="opt">Web</div>
+<div class="ansl">答案：<b>A、B、C、D、E、F</b>　解析：六大技术栈=iOS/Android/鸿蒙/H5/小程序/Web。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-015-030">
+<div class="it-head"><span class="iid">kb-u-015-030</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(74)" href="javascript:void(0)">P74↗</a> <a class="plink" onclick="gotoPg(84)" href="javascript:void(0)">P84↗</a></span></div>
+<div class="kb-def">防篡改方案：报文原文→SM4加密→加密报文→Hmac加密→hmac摘要，非对称加密方式</div>
+<ul class="kb-pts"><li>DevOps：瀚海平台提供统一的NPM、Gradle和XCode构建插件（分别适用于H5/Web、Android、iOS应用），并且支持自动部署和发布，支持前端应用构建 DevOps 流水线。前端低代码平台：为满足前端开发需求，PO业务人员大概率、缩短搭建页面的话求，瀚海平台构建了WEB低代码设计、表单引擎等低代码开发能力，实现完成页面、自动编排、自动集成功能构建、参数化配置、模板复用、导出代码等更高效的方式，实现前端应用全生命周期的标准化作业，有效提升研发效能。</li></ul>
+<div class="qcard sub-item" data-id="q-u-015-027">
+<div class="it-head"><span class="iid">q-u-015-027</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-015-030 · P74</span></div>
+<div class="stem">瀚海平台针对H5/Web、Android、iOS应用分别提供的构建插件是（）。</div><div class="opt">NPM/Gradle/XCode</div><div class="opt">Gradle/NPM/XCode</div><div class="opt">XCode/NPM/Gradle</div><div class="opt">Maven/Gradle/NPM</div>
+<div class="ansl">答案：<b>A</b>　解析：NPM/Gradle/XCode分别适用于H5-Web/Android/iOS。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-015-033">
+<div class="it-head"><span class="iid">kb-u-015-033</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(87)" href="javascript:void(0)">P87↗</a> <a class="plink" onclick="gotoPg(88)" href="javascript:void(0)">P88↗</a></span></div>
+<div class="kb-def">信创任务路线图：客户应用与Web应用两条路线，信创基本要求/信创终端适配/信创测试适配</div>
+<ul class="kb-pts"><li>鸿蒙系统（HarmonyOS）是华为自主研发的面向全场景智慧生活场景的操作系统，通过分布式架构实现手机、平板、家电等多设备无缝协同，以下哪些技术方面，与安卓、iOS不同，意味着开发者需要针对鸿蒙系统重新编写应用程序，引入新的工具链、开发框架、DevOps技术栈等。鸿蒙应用适配策略：优先基础功能与公共机制开发（5.0.0.102开始兼容Android，已兼容HarmonyOS 5.0.1 Release，鸿蒙Already released来开发验收规范框架）；厂商SDK适配（在手机应用建设过程中，涉及较多基础能力依赖SDK，如个应用存在依赖SDK，需按照厂商适配广域网适配，部分sdk可适配（如ctc接入、人脸认证、手机号认证、璞《APP新能力如》已在厂商侧广泛适配）；业务功能开发（基于 Anatol、iOS、鸿蒙三端开发，可沿用原有H5业务开发模式，手机银行可在鸿蒙版本兼容、业务功能同用）。</li></ul>
+<div class="qcard sub-item" data-id="q-u-015-030">
+<div class="it-head"><span class="iid">q-u-015-030</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-015-033 · P87</span></div>
+<div class="stem">鸿蒙系统（HarmonyOS）采用的架构是（）。</div><div class="opt">分布式架构</div><div class="opt">集中式架构</div><div class="opt">单机架构</div><div class="opt">分层架构</div>
+<div class="ansl">答案：<b>A</b>　解析：鸿蒙采用分布式架构实现手机/平板/家电等多设备无缝协同。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-015-031">
+<div class="it-head"><span class="iid">q-u-015-031</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-015-033 · P88</span></div>
+<div class="stem">鸿蒙应用适配策略包括（）。</div><div class="opt">优先基础功能与公共机制开发</div><div class="opt">厂商SDK适配</div><div class="opt">业务功能开发</div><div class="opt">完全放弃原有H5</div>
+<div class="ansl">答案：<b>A、B、C</b>　解析：适配策略=基础功能与公共机制/厂商SDK/业务功能开发。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<h3 style="margin:16px 0 8px;color:#9a6b00">页拦截审计（确认 L1 是否漏抽）</h3>
+<div class="acard item" data-id="page-32">
+<div class="it-head"><span class="iid">page-32</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(32)" href="javascript:void(0)">P32↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-62">
+<div class="it-head"><span class="iid">page-62</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(62)" href="javascript:void(0)">P62↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-67">
+<div class="it-head"><span class="iid">page-67</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(67)" href="javascript:void(0)">P67↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<textarea id="exportArea" placeholder="点击「导出结果 JSON」后，此处生成结果；下载文件或复制内容提交到 spotcheck/results/"></textarea>
+</div></div>
+<footer>判定口径：知识点 = 定义/要点与原页一致、无编造（对照左图）；题目 = 答案唯一可判、解析与证据一致；审计页 = 拦截正确。导出文件名建议：spotcheck-u-015-<复核人>-r1.json</footer>
+<script>
+const verdicts = {};
+function setV(btn, v) {
+  const card = btn.closest('[data-id]');
+  const id = card.dataset.id;
+  card.querySelectorAll('.vb').forEach(b => b.className = 'vb ' + (b === btn ? 'sel-' + v : ''));
+  verdicts[id] = {verdict: v, comment: card.querySelector('.comment').value};
+  updateProgress();
+}
+document.addEventListener('input', ev => {
+  if (ev.target.classList.contains('comment')) {
+    const card = ev.target.closest('[data-id]');
+    if (verdicts[card.dataset.id]) verdicts[card.dataset.id].comment = ev.target.value;
+  }
+});
+function updateProgress() {
+  const done = Object.keys(verdicts).length;
+  document.getElementById('pcount').textContent = done + ' / ' + (10);
+}
+function gotoPg(p) {
+  document.getElementById('pg-' + p).scrollIntoView({behavior: 'smooth'});
+  const el = document.getElementById('pg-' + p).querySelector('img');
+  el.style.outline = '3px solid #1a5fb4'; setTimeout(() => el.style.outline = '', 1600);
+}
+function collect() {
+  const reviewer = document.getElementById('reviewer').value.trim();
+  if (!reviewer) { alert('请先填写复核人姓名'); return null; }
+  for (const [id, v] of Object.entries(verdicts)) {
+    if (v.verdict !== 'pass' && !v.comment.trim()) { alert('条目 ' + id + ' 为不通过/存疑，必须填写原因'); return null; }
+  }
+  return {
+    unit_id: 'u-015', spec_version: 'spotcheck-v1.0', reviewer: reviewer,
+    round: 1, mode: 'spotcheck', exported_at: new Date().toISOString(),
+    summary: {items_total: 10,
+              items_judged: Object.keys(verdicts).length,
+              pass: Object.values(verdicts).filter(v => v.verdict === 'pass').length,
+              fail: Object.values(verdicts).filter(v => v.verdict === 'fail').length,
+              uncertain: Object.values(verdicts).filter(v => v.verdict === 'uncertain').length},
+    verdicts: verdicts
+  };
+}
+function exportJson() {
+  const data = collect(); if (!data) return;
+  const txt = JSON.stringify(data, null, 1);
+  document.getElementById('exportArea').value = txt;
+  const blob = new Blob([txt], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'spotcheck-u-015-' + document.getElementById('reviewer').value.trim() + '-r1.json';
+  a.click();
+}
+function copyJson() {
+  const data = collect(); if (!data) return;
+  document.getElementById('exportArea').value = JSON.stringify(data, null, 1);
+  navigator.clipboard.writeText(JSON.stringify(data)).then(() => alert('已复制，可粘贴提交到 spotcheck/results/'));
+}
+</script></body></html>
