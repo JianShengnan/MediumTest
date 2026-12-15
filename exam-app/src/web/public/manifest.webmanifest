@@ -1,0 +1,15 @@
+{
+  "name": "认证考试 · 记忆与刷题",
+  "short_name": "考试记忆",
+  "description": "知识点记忆卡片、原 PDF 查看、题库刷题与背题",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#11151c",
+  "theme_color": "#2f6fed",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
