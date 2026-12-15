@@ -1,0 +1,55 @@
+{"unit_id": "u-053", "page": 1, "page_class": "cover", "disposition": "reject", "reason": "封面页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "封面页"}
+{"unit_id": "u-053", "page": 2, "page_class": "other", "disposition": "reject", "reason": "课程介绍（目标/内容/考察形式）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "课程介绍（目标/内容/考察形式）"}
+{"unit_id": "u-053", "page": 3, "page_class": "toc", "disposition": "reject", "reason": "目录页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页"}
+{"unit_id": "u-053", "page": 4, "page_class": "toc", "disposition": "reject", "reason": "课程要点摘要", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "课程要点摘要"}
+{"unit_id": "u-053", "page": 5, "page_class": "principle_policy", "disposition": "keep", "reason": "业务需求的八大基准原则", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 6, "page_class": "concept_definition", "disposition": "keep", "reason": "需求分析设计定义、目标与核心目的", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 7, "page_class": "comparison", "disposition": "keep", "reason": "业务需求分析方法演变", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 8, "page_class": "comparison", "disposition": "keep", "reason": "需求分析设计方法对比：传统与基于业务架构", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 9, "page_class": "principle_policy", "disposition": "keep", "reason": "传统需求分析设计方法问题", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 10, "page_class": "principle_policy", "disposition": "keep", "reason": "基于业务架构的需求分析设计：起源与核心理念", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 11, "page_class": "mechanism_process", "disposition": "keep", "reason": "我行基于业务架构的需求分析设计：架构与能力接入原则", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 12, "page_class": "principle_policy", "disposition": "keep", "reason": "需求分析设计的目标", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 13, "page_class": "principle_policy", "disposition": "keep", "reason": "我行需求分析设计相关工艺与发布部门", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 14, "page_class": "mechanism_process", "disposition": "keep", "reason": "项目管理中需求分析设计涉及环节", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 15, "page_class": "mechanism_process", "disposition": "keep", "reason": "需求分析设计的主要流程与融智中心职责", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 16, "page_class": "concept_definition", "disposition": "keep", "reason": "需求分析设计的作用", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 17, "page_class": "mechanism_process", "disposition": "keep", "reason": "需求分析与实施环节衔接：需求侧", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 18, "page_class": "mechanism_process", "disposition": "keep", "reason": "需求分析与实施环节衔接：设计侧", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 19, "page_class": "toc", "disposition": "reject", "reason": "目录页（第二章）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（第二章）"}
+{"unit_id": "u-053", "page": 20, "page_class": "toc", "disposition": "reject", "reason": "课程要点摘要", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "课程要点摘要"}
+{"unit_id": "u-053", "page": 21, "page_class": "principle_policy", "disposition": "keep", "reason": "基于业务架构的需求分析设计前导：企业级与企业IT架构", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 22, "page_class": "mechanism_process", "disposition": "keep", "reason": "基于业务架构的需求分析设计方法", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 23, "page_class": "mechanism_process", "disposition": "keep", "reason": "如何开展基于业务架构的需求分析设计", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 24, "page_class": "mechanism_process", "disposition": "keep", "reason": "需求分析设计整体思路三步法", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 25, "page_class": "mechanism_process", "disposition": "keep", "reason": "业务领域分析两项任务", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 26, "page_class": "example_dump", "disposition": "reject", "reason": "业务领域分析示例（案例罗列，理论已在kb抽）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "业务领域分析示例（案例罗列，理论已在kb抽）"}
+{"unit_id": "u-053", "page": 27, "page_class": "mechanism_process", "disposition": "keep", "reason": "业务组件分析两项任务", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 28, "page_class": "example_dump", "disposition": "reject", "reason": "业务组件分析示例（案例罗列）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "业务组件分析示例（案例罗列）"}
+{"unit_id": "u-053", "page": 29, "page_class": "mechanism_process", "disposition": "keep", "reason": "业务数据分析三项任务", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 30, "page_class": "example_dump", "disposition": "reject", "reason": "业务数据分析示例（案例罗列）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "业务数据分析示例（案例罗列）"}
+{"unit_id": "u-053", "page": 31, "page_class": "mechanism_process", "disposition": "keep", "reason": "IT实施承接需求分析设计", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 32, "page_class": "mechanism_process", "disposition": "keep", "reason": "IT实施承接：领域/组件与实施分层映射", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 33, "page_class": "mechanism_process", "disposition": "keep", "reason": "IT实施承接：设计环节衔接", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 34, "page_class": "toc", "disposition": "reject", "reason": "目录页（第三章）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（第三章）"}
+{"unit_id": "u-053", "page": 35, "page_class": "mechanism_process", "disposition": "keep", "reason": "实践一需求流程框架与活动方法", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 36, "page_class": "mechanism_process", "disposition": "keep", "reason": "实践一业务领域分析步骤", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 37, "page_class": "mechanism_process", "disposition": "keep", "reason": "实践一探究业务需求本质", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 38, "page_class": "mechanism_process", "disposition": "keep", "reason": "实践一定位主要业务领域", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 39, "page_class": "mechanism_process", "disposition": "keep", "reason": "实践一拆解需求梳理业务步骤", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 40, "page_class": "mechanism_process", "disposition": "keep", "reason": "实践一按角色归纳定位业务组件", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 41, "page_class": "mechanism_process", "disposition": "keep", "reason": "实践一梳理数据域及主题域", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 42, "page_class": "mechanism_process", "disposition": "keep", "reason": "实践一核对数据实体与业务组件", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 43, "page_class": "concept_definition", "disposition": "keep", "reason": "实践一公共能力接入与成果分析", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 44, "page_class": "mixed", "disposition": "keep", "reason": "实践二背景与总体目标（方法论部分）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 45, "page_class": "mixed", "disposition": "keep", "reason": "实践二公共能力接入分析", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 46, "page_class": "principle_policy", "disposition": "keep", "reason": "需求分析设计中的架构审视与整合", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 47, "page_class": "other", "disposition": "reject", "reason": "课程总结（要点回顾）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "课程总结（要点回顾）"}
+{"unit_id": "u-053", "page": 48, "page_class": "principle_policy", "disposition": "keep", "reason": "需求分析设计提升架构能力三要求", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 49, "page_class": "transition", "disposition": "reject", "reason": "过渡页（十五五课题介绍）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "过渡页（十五五课题介绍）"}
+{"unit_id": "u-053", "page": 50, "page_class": "principle_policy", "disposition": "keep", "reason": "十五五数字金融子规划业务架构课题概要与目标", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 51, "page_class": "principle_policy", "disposition": "keep", "reason": "十五五工作措施任务：强化顶层设计", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 52, "page_class": "principle_policy", "disposition": "keep", "reason": "十五五工作措施任务：赋能业务发展", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 53, "page_class": "principle_policy", "disposition": "keep", "reason": "十五五工作措施任务：支撑IT实施", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 54, "page_class": "principle_policy", "disposition": "keep", "reason": "十五五工作措施任务：健全标准机制", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-053", "page": 55, "page_class": "other", "disposition": "reject", "reason": "致谢结束页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "致谢结束页"}
