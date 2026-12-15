@@ -81,7 +81,7 @@ for gi, start in enumerate(range(0, n, cells_per_grid), 1):
         d.rectangle([2, 2, 2 + tw, 2 + th], fill=(255, 210, 0))
         d.text((10, 8), f"P{m['page']}", fill=(0, 0, 0))
         ims.append(im)
-    row_h = [max(ims[r * 2 + j].height for j in (0, 1) if r * 2 + j < len(ims)) for r in range(2)]
+    row_h = [max((ims[r * 2 + j].height for j in (0, 1) if r * 2 + j < len(ims)), default=0) for r in range(2)]
     W = CELL_W * 2 + PAD * 3
     H = sum(row_h) + PAD * 3
     grid = Image.new('RGB', (W, H), (40, 40, 40))
