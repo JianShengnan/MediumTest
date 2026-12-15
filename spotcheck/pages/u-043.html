@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>u-043 人工抽检</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#222}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e0e3e8;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}
+.pill{background:#eef2f7;border-radius:12px;padding:3px 12px;font-size:12px;color:#555}
+.namebox{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:13px}
+.namebox input{border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;width:120px}
+.btn{border:0;border-radius:7px;padding:7px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.btn-export{background:#1a5fb4;color:#fff} .btn-copy{background:#eef2f7;color:#333}
+.layout{display:flex;gap:0;align-items:flex-start}
+.viewer{flex:0 0 55%;max-width:55%;padding:14px 18px;overflow:visible}
+.pgwrap{margin-bottom:18px} .pgwrap img{width:100%;border:1px solid #d6dade;border-radius:8px;display:block;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pglabel{font-weight:700;color:#1a5fb4;margin-bottom:4px;font-size:14px}
+.items{flex:1;padding:14px 18px;min-width:0}
+.item,.sub-item{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.sub-item{background:#fafcfd;margin:10px 0 4px;border-left:3px solid #cdd8e6}
+.it-head{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.iid{font-family:monospace;font-weight:700;color:#1a5fb4;font-size:13px}
+.tag{background:#eef2f7;color:#555;border-radius:10px;padding:1px 9px;font-size:12px}
+.it-src{color:#999;font-size:12px;margin-left:auto}
+.plink{color:#1a5fb4;cursor:pointer;text-decoration:underline}
+.kb-def{font-size:13px;margin:4px 0} .kb-pts{font-size:13px;padding-left:18px;margin:4px 0;line-height:1.6}
+.stem{font-size:14px;margin:4px 0} .opt{font-size:13px;padding:3px 8px;margin:2px 0;border-radius:5px}
+.opt-c{background:#e8f7ee;color:#1a7f4b;font-weight:600}
+.ansl{font-size:12px;color:#555;margin-top:4px;line-height:1.5}
+.verdict{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.vb{border:1.5px solid #c8cdd6;background:#fff;border-radius:7px;padding:5px 14px;cursor:pointer;font-size:13px;font-weight:600;color:#666}
+.vb.sel-pass{background:#1a7f4b;color:#fff;border-color:#1a7f4b}
+.vb.sel-fail{background:#b3261e;color:#fff;border-color:#b3261e}
+.vb.sel-uncertain{background:#b8860b;color:#fff;border-color:#b8860b}
+.comment{flex:1;min-width:160px;border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;font-size:12px}
+.progress{position:sticky;top:52px;z-index:19;background:#eef2f7;padding:6px 18px;font-size:13px}
+.item-done .it-head{} .ok-count{color:#1a7f4b;font-weight:700}
+.acard{border-left:3px solid #b8860b}
+footer{padding:10px 18px;color:#888;font-size:12px}
+#exportArea{width:100%;height:110px;font-family:monospace;font-size:11px;margin-top:8px}
+</style></head><body>
+<header><h1>u-043 人工抽检</h1>
+<span class="pill">样本：知识点 8/36 · 题目 7 · 拦截审计 3 页</span>
+<span class="pill">规范 spotcheck-v1.0</span>
+<div class="namebox">复核人 <input id="reviewer" placeholder="姓名（导出前必填）">
+<button class="btn btn-export" onclick="exportJson()">导出结果 JSON</button>
+<button class="btn btn-copy" onclick="copyJson()">复制到剪贴板</button></div></header>
+<div class="progress" id="progress">抽检进度：<span class="ok-count" id="pcount">0 / 11</span>（知识点+拦截页已判定；题目随所属知识点一并判定，亦可单独改判）</div>
+<div class="layout">
+<div class="viewer"><div class="pgwrap" id="pg-3"><div class="pglabel">P3</div><img loading="lazy" src="../pages_img/u-043/p003.jpg" alt="P3"></div>
+<div class="pgwrap" id="pg-5"><div class="pglabel">P5</div><img loading="lazy" src="../pages_img/u-043/p005.jpg" alt="P5"></div>
+<div class="pgwrap" id="pg-7"><div class="pglabel">P7</div><img loading="lazy" src="../pages_img/u-043/p007.jpg" alt="P7"></div>
+<div class="pgwrap" id="pg-11"><div class="pglabel">P11</div><img loading="lazy" src="../pages_img/u-043/p011.jpg" alt="P11"></div>
+<div class="pgwrap" id="pg-20"><div class="pglabel">P20</div><img loading="lazy" src="../pages_img/u-043/p020.jpg" alt="P20"></div>
+<div class="pgwrap" id="pg-26"><div class="pglabel">P26</div><img loading="lazy" src="../pages_img/u-043/p026.jpg" alt="P26"></div>
+<div class="pgwrap" id="pg-32"><div class="pglabel">P32</div><img loading="lazy" src="../pages_img/u-043/p032.jpg" alt="P32"></div>
+<div class="pgwrap" id="pg-41"><div class="pglabel">P41</div><img loading="lazy" src="../pages_img/u-043/p041.jpg" alt="P41"></div>
+<div class="pgwrap" id="pg-44"><div class="pglabel">P44</div><img loading="lazy" src="../pages_img/u-043/p044.jpg" alt="P44"></div>
+<div class="pgwrap" id="pg-54"><div class="pglabel">P54</div><img loading="lazy" src="../pages_img/u-043/p054.jpg" alt="P54"></div>
+<div class="pgwrap" id="pg-56"><div class="pglabel">P56</div><img loading="lazy" src="../pages_img/u-043/p056.jpg" alt="P56"></div></div>
+<div class="items">
+<div class="kcard item" data-id="kb-u-043-001">
+<div class="it-head"><span class="iid">kb-u-043-001</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(3)" href="javascript:void(0)">P3↗</a></span></div>
+<div class="kb-def">党的十八大以来，以习近平同志为核心的党中央敏锐洞察全球科技发展趋势，高度重视人工智能发展，作出一系列战略部署</div>
+<ul class="kb-pts"><li>党的十八大以来，党中央高度重视人工智能发展，作出一系列战略部署。2018年10月十九届中央政治局集体学习人工智能发展现状和趋势；2024年2026年政府工作报告连续提出深化人工智能研发应用、开展&quot;人工智能+&quot;行动；2025年8月国务院印发《关于深入实施&quot;人工智能+&quot;行动的意见》，推动人工智能与经济、社会各领域深度融合。</li></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-043-003">
+<div class="it-head"><span class="iid">kb-u-043-003</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(5)" href="javascript:void(0)">P5↗</a></span></div>
+<div class="kb-def">第一次浪潮符号主义、第二次浪潮专家系统、第三次浪潮深度学习/大模型；能力增强、成本降低</div>
+<ul class="kb-pts"><li>人工智能发展经历三次浪潮：第一次浪潮（1956-1970年代）符号主义与早期机器学习探索；第二次浪潮（1980-2000年代）专家系统兴起与统计机器学习；第三次浪潮（2012年至今）深度学习与大模型，2025年DeepSeek、2026年OpenClaw推动AI进入新阶段。整体趋势是能力持续增强、成本不断降低（AI平权）。</li></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-043-005">
+<div class="it-head"><span class="iid">kb-u-043-005</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(7)" href="javascript:void(0)">P7↗</a></span></div>
+<div class="kb-def">人工智能&gt;机器学习&gt;神经网络&gt;深度学习层次关系</div>
+<ul class="kb-pts"><li>人工智能（AI）是最大的概念，机器学习（ML）是AI的一个子领域（使计算机从数据中学习而无需显式编程）；神经网络是机器学习的一个重要分支（模拟生物神经网络结构）；深度学习是神经网络的更深入发展方向（基于多层神经网络自动学习特征表示）。层次由外到内依次为：人工智能→机器学习→神经网络→深度学习。</li></ul>
+<div class="qcard sub-item" data-id="q-u-043-002">
+<div class="it-head"><span class="iid">q-u-043-002</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-043-005 · P7</span></div>
+<div class="stem">人工智能、机器学习、神经网络、深度学习的包含关系正确的是（）。</div><div class="opt">人工智能⊃机器学习⊃神经网络⊃深度学习</div><div class="opt">深度学习⊃神经网络⊃机器学习⊃人工智能</div><div class="opt">机器学习⊃人工智能⊃深度学习⊃神经网络</div><div class="opt">神经网络⊃深度学习⊃人工智能⊃机器学习</div>
+<div class="ansl">答案：<b>A</b>　解析：层次由外到内为人工智能→机器学习→神经网络→深度学习。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-043-009">
+<div class="it-head"><span class="iid">kb-u-043-009</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(11)" href="javascript:void(0)">P11↗</a></span></div>
+<div class="kb-def">智能体Agentic演进：从被动响应到自主规划执行；OpenClaw是可远程操控、能自主执行的AI助手</div>
+<ul class="kb-pts"><li>应用范式从Agentic演进：2025-2026年AI Agent从&quot;对话&quot;开始走向&quot;生产与生活&quot;。智能体是能自主规划、调用工具并执行任务的AI程序，从被动响应转向自主执行。OpenClaw是可远程操控、能自主执行的AI助手，可连接手机App、浏览器等实现指令下达与任务执行，体现&quot;大模型代替人执行&quot;的新范式。</li></ul>
+<div class="qcard sub-item" data-id="q-u-043-006">
+<div class="it-head"><span class="iid">q-u-043-006</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-043-009 · P11</span></div>
+<div class="stem">智能体（Agent）相对于传统对话AI的核心特征是（）。</div><div class="opt">自主规划并调用工具执行任务</div><div class="opt">仅能进行文字问答</div><div class="opt">只能处理图像</div><div class="opt">无法访问外部工具</div>
+<div class="ansl">答案：<b>A</b>　解析：智能体核心是自主规划、工具调用与任务执行，从被动响应走向自主执行。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-043-017">
+<div class="it-head"><span class="iid">kb-u-043-017</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(20)" href="javascript:void(0)">P20↗</a></span></div>
+<div class="kb-def">两款机制保障：敏捷高效的AI赋能机制、安全可靠的AI治理机制</div>
+<ul class="kb-pts"><li>两款机制保障：敏捷高效的AI赋能机制（构建AI赋能保障体系，健全模型测评和安全治理两道机制，构筑全面、可信的发展安全屏障，确保有序运营、安全可靠运行）；安全可靠的AI治理机制（建立可信AI、增益合规治理框架，落实AI分级分类管理，防范模型幻觉、数据泄露等风险）。</li></ul>
+<div class="qcard sub-item" data-id="q-u-043-009">
+<div class="it-head"><span class="iid">q-u-043-009</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-043-017 · P20</span></div>
+<div class="stem">&quot;326&quot;人工智能体系中的&quot;2&quot;指的是（）。</div><div class="opt">两款机制保障</div><div class="opt">两类模型</div><div class="opt">两项技术</div><div class="opt">两个部门</div>
+<div class="ansl">答案：<b>A</b>　解析：2指敏捷高效的AI赋能机制与安全可靠的AI治理机制。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-043-023">
+<div class="it-head"><span class="iid">kb-u-043-023</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(26)" href="javascript:void(0)">P26↗</a></span></div>
+<div class="kb-def">AI应用风险管控：明确责任/制度与管控/守住底线/遵循伦理</div>
+<ul class="kb-pts"><li>AI应用风险管控四方面：明确责任（业务条线与人工智能团队承担相应责任，建立问责机制）、制度与管控（制定AI应用管理办法，操作规范和责任追究机制，关键流程纳入人工审核、禁止处理涉密数据）、守住底线（严禁将正式业务生成或敏感信息未经脱敏输入公网大模型或第三方平台，防范数据泄露和大模型幻觉）、遵循伦理（开展科技伦理审查与监测，坚持公平、透明、可解释原则）。</li></ul>
+<div class="qcard sub-item" data-id="q-u-043-016">
+<div class="it-head"><span class="iid">q-u-043-016</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-043-023 · P26</span></div>
+<div class="stem">AI应用风险管控包括（）。</div><div class="opt">明确责任</div><div class="opt">制度与管控</div><div class="opt">守住底线</div><div class="opt">遵循伦理</div>
+<div class="ansl">答案：<b>A、B、C、D</b>　解析：风险管控四方面=明确责任/制度与管控/守住底线/遵循伦理。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-043-017">
+<div class="it-head"><span class="iid">q-u-043-017</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-043-023 · P26</span></div>
+<div class="stem">可将含敏感信息的业务数据未经脱敏直接输入公网大模型以提升效率。</div>
+<div class="ansl">答案：<b>错误</b>　解析：严禁将正式业务生成或敏感信息未经脱敏输入公网大模型或第三方平台。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-043-032">
+<div class="it-head"><span class="iid">kb-u-043-032</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(54)" href="javascript:void(0)">P54↗</a></span></div>
+<div class="kb-def">RAG流程：数据索引（加载文档/切分文本/向量化/存储向量数据库）与数据检索召回生成</div>
+<ul class="kb-pts"><li>大模型对文本不同位置的利用能力不同。论文&quot;Lost in the Middle: How Language Models Use Long Contexts&quot;通过实验验证：当与问题相关的参考文本片段位于输入的开头或结尾时，问答准确率最高；位于中间位置时，模型表现明显下降，甚至弱于未提供参考文档。因此应避免将包含正确答案的参考文本片段放在LLM输入的中间部分。</li></ul>
+<div class="qcard sub-item" data-id="q-u-043-025">
+<div class="it-head"><span class="iid">q-u-043-025</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-043-032 · P54</span></div>
+<div class="stem">根据Lost in the Middle研究，模型对文本中间位置的信息利用率最高。</div>
+<div class="ansl">答案：<b>错误</b>　解析：模型对开头和结尾信息利用率高，中间位置表现最差。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-043-034">
+<div class="it-head"><span class="iid">kb-u-043-034</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(56)" href="javascript:void(0)">P56↗</a></span></div>
+<div class="kb-def">切块策略：固定大小文本切块/基于句子的文本切块/特殊格式文本切块/基于语义的文本切块</div>
+<ul class="kb-pts"><li>召回文本重排序主要是为了解决召回内容片段较多时（如果召回较少，很可能包含答案的片段无法召回），大模型无法有效从大量文档中选出答案的问题。流程：用户问题→输入召回多个候选文档片段→结合问题与片段计算相关性→重排序处理后→检索排序结果→相关文档排在前面，从而提升答案准确性。</li></ul>
+<div class="qcard sub-item" data-id="q-u-043-027">
+<div class="it-head"><span class="iid">q-u-043-027</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-043-034 · P56</span></div>
+<div class="stem">重排序技术主要解决的问题是（）。</div><div class="opt">召回片段较多时大模型难以有效选出答案</div><div class="opt">模型参数过小</div><div class="opt">算力成本过高</div><div class="opt">数据无法存储</div>
+<div class="ansl">答案：<b>A</b>　解析：重排序解决大量召回片段中有效选出答案的问题。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<h3 style="margin:16px 0 8px;color:#9a6b00">页拦截审计（确认 L1 是否漏抽）</h3>
+<div class="acard item" data-id="page-32">
+<div class="it-head"><span class="iid">page-32</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(32)" href="javascript:void(0)">P32↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-41">
+<div class="it-head"><span class="iid">page-41</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(41)" href="javascript:void(0)">P41↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-44">
+<div class="it-head"><span class="iid">page-44</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(44)" href="javascript:void(0)">P44↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<textarea id="exportArea" placeholder="点击「导出结果 JSON」后，此处生成结果；下载文件或复制内容提交到 spotcheck/results/"></textarea>
+</div></div>
+<footer>判定口径：知识点 = 定义/要点与原页一致、无编造（对照左图）；题目 = 答案唯一可判、解析与证据一致；审计页 = 拦截正确。导出文件名建议：spotcheck-u-043-<复核人>-r1.json</footer>
+<script>
+const verdicts = {};
+function setV(btn, v) {
+  const card = btn.closest('[data-id]');
+  const id = card.dataset.id;
+  card.querySelectorAll('.vb').forEach(b => b.className = 'vb ' + (b === btn ? 'sel-' + v : ''));
+  verdicts[id] = {verdict: v, comment: card.querySelector('.comment').value};
+  updateProgress();
+}
+document.addEventListener('input', ev => {
+  if (ev.target.classList.contains('comment')) {
+    const card = ev.target.closest('[data-id]');
+    if (verdicts[card.dataset.id]) verdicts[card.dataset.id].comment = ev.target.value;
+  }
+});
+function updateProgress() {
+  const done = Object.keys(verdicts).length;
+  document.getElementById('pcount').textContent = done + ' / ' + (11);
+}
+function gotoPg(p) {
+  document.getElementById('pg-' + p).scrollIntoView({behavior: 'smooth'});
+  const el = document.getElementById('pg-' + p).querySelector('img');
+  el.style.outline = '3px solid #1a5fb4'; setTimeout(() => el.style.outline = '', 1600);
+}
+function collect() {
+  const reviewer = document.getElementById('reviewer').value.trim();
+  if (!reviewer) { alert('请先填写复核人姓名'); return null; }
+  for (const [id, v] of Object.entries(verdicts)) {
+    if (v.verdict !== 'pass' && !v.comment.trim()) { alert('条目 ' + id + ' 为不通过/存疑，必须填写原因'); return null; }
+  }
+  return {
+    unit_id: 'u-043', spec_version: 'spotcheck-v1.0', reviewer: reviewer,
+    round: 1, mode: 'spotcheck', exported_at: new Date().toISOString(),
+    summary: {items_total: 11,
+              items_judged: Object.keys(verdicts).length,
+              pass: Object.values(verdicts).filter(v => v.verdict === 'pass').length,
+              fail: Object.values(verdicts).filter(v => v.verdict === 'fail').length,
+              uncertain: Object.values(verdicts).filter(v => v.verdict === 'uncertain').length},
+    verdicts: verdicts
+  };
+}
+function exportJson() {
+  const data = collect(); if (!data) return;
+  const txt = JSON.stringify(data, null, 1);
+  document.getElementById('exportArea').value = txt;
+  const blob = new Blob([txt], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'spotcheck-u-043-' + document.getElementById('reviewer').value.trim() + '-r1.json';
+  a.click();
+}
+function copyJson() {
+  const data = collect(); if (!data) return;
+  document.getElementById('exportArea').value = JSON.stringify(data, null, 1);
+  navigator.clipboard.writeText(JSON.stringify(data)).then(() => alert('已复制，可粘贴提交到 spotcheck/results/'));
+}
+</script></body></html>
