@@ -1,0 +1,66 @@
+{"unit_id": "u-043", "page": 1, "page_class": "cover", "disposition": "reject", "reason": "封面页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "封面页"}
+{"unit_id": "u-043", "page": 2, "page_class": "toc", "disposition": "reject", "reason": "目录页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页"}
+{"unit_id": "u-043", "page": 3, "page_class": "principle_policy", "disposition": "keep", "reason": "党中央高度重视人工智能发展：人工智能成为国家战略", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 4, "page_class": "principle_policy", "disposition": "keep", "reason": "国务院及各部委强化人工智能发展和管理政策", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 5, "page_class": "mechanism_process", "disposition": "keep", "reason": "人工智能技术发展三次浪潮与能力增强成本降低", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 6, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "AI理论三个主要流派：符号主义/连接主义/行为主义", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 7, "page_class": "concept_definition", "disposition": "keep", "reason": "人工智能/机器学习/神经网络/深度学习层次关系", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 8, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "机器学习三大主流派：监督/无监督/强化学习", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 9, "page_class": "fact_metric", "disposition": "keep", "reason": "近年来大模型发展趋势曲线", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 10, "page_class": "principle_policy", "disposition": "keep", "reason": "DeepSeek技术破局： AI平权与开源开放创新", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 11, "page_class": "concept_definition", "disposition": "keep", "reason": "智能体成为新范式：从对话到自主执行", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 12, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "人工智能驱动银行业数智化转型九大趋势", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 13, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "AI落地关键要素六大要素", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 14, "page_class": "fact_metric", "disposition": "keep", "reason": "金融业积极开展大模型建设实践", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 15, "page_class": "toc", "disposition": "reject", "reason": "目录页（第二章）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（第二章）"}
+{"unit_id": "u-043", "page": 16, "page_class": "principle_policy", "disposition": "keep", "reason": "十五五时期全面实施人工智能+行动", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 17, "page_class": "fact_metric", "disposition": "keep", "reason": "我行人工智能建设历程", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 18, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "326人工智能体系与三大平台基座", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 19, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "人工智能+建设规划：三大平台基座能力", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 20, "page_class": "principle_policy", "disposition": "keep", "reason": "人工智能+建设规划：两款机制保障", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 21, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "人工智能+建设规划：六大范式赋能", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 22, "page_class": "fact_metric", "disposition": "keep", "reason": "人工智能应用落地方向：60%问答类/30%文档类/10%创新类", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 23, "page_class": "mechanism_process", "disposition": "keep", "reason": "AI应用的生命周期五阶段", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 24, "page_class": "principle_policy", "disposition": "keep", "reason": "人工智能应用中的业务管理", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 25, "page_class": "principle_policy", "disposition": "keep", "reason": "人工智能应用的成本管理", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 26, "page_class": "principle_policy", "disposition": "keep", "reason": "人工智能应用的风险管控", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 27, "page_class": "fact_metric", "disposition": "keep", "reason": "场景建设进展-信贷关键成效数据", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 28, "page_class": "fact_metric", "disposition": "keep", "reason": "场景建设进展-营销关键成效数据", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 29, "page_class": "fact_metric", "disposition": "keep", "reason": "场景建设进展-运营关键成效数据", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 30, "page_class": "ui_screenshot", "disposition": "reject", "reason": "场景建设进展-客服界面截图（无一般理论结论）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "场景建设进展-客服界面截图（无一般理论结论）"}
+{"unit_id": "u-043", "page": 31, "page_class": "fact_metric", "disposition": "keep", "reason": "场景建设进展-审计关键成效数据", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 32, "page_class": "ui_screenshot", "disposition": "reject", "reason": "场景建设进展-办公界面截图（无一般理论结论）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "场景建设进展-办公界面截图（无一般理论结论）"}
+{"unit_id": "u-043", "page": 33, "page_class": "fact_metric", "disposition": "keep", "reason": "场景建设进展-科技关键成效数据", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 34, "page_class": "toc", "disposition": "reject", "reason": "目录页（第三章）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（第三章）"}
+{"unit_id": "u-043", "page": 35, "page_class": "concept_definition", "disposition": "keep", "reason": "BOCAI平台定位：AI编制助手", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 36, "page_class": "principle_policy", "disposition": "keep", "reason": "BOCAI平台模型管理：评测基准与大小模型互补", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 37, "page_class": "principle_policy", "disposition": "keep", "reason": "BOCAI平台运营机制：分层管理/运营交流/揭榜挂帅/调研问卷", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 38, "page_class": "concept_definition", "disposition": "keep", "reason": "BOCAI平台功能模块六大范围", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 39, "page_class": "principle_policy", "disposition": "keep", "reason": "BOCAI平台激励分行机制", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 40, "page_class": "mixed", "disposition": "keep", "reason": "对话交互方式理论说明（界面操作部分不取）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 41, "page_class": "ui_screenshot", "disposition": "reject", "reason": "BOCAI助手应用列表截图（界面操作细节）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "BOCAI助手应用列表截图（界面操作细节）"}
+{"unit_id": "u-043", "page": 42, "page_class": "ui_screenshot", "disposition": "reject", "reason": "桌面端界面截图（界面操作细节）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "桌面端界面截图（界面操作细节）"}
+{"unit_id": "u-043", "page": 43, "page_class": "mixed", "disposition": "keep", "reason": "知识库助手的类型说明（界面操作部分不取）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 44, "page_class": "ui_screenshot", "disposition": "reject", "reason": "知识库查询界面截图（界面操作细节）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "知识库查询界面截图（界面操作细节）"}
+{"unit_id": "u-043", "page": 45, "page_class": "concept_definition", "disposition": "keep", "reason": "BOCAI助手类型：Copilot/桌面端/知识库/智能体", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 46, "page_class": "ui_screenshot", "disposition": "reject", "reason": "模型框架操作截图（界面操作细节）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "模型框架操作截图（界面操作细节）"}
+{"unit_id": "u-043", "page": 47, "page_class": "ui_screenshot", "disposition": "reject", "reason": "模型框架操作截图（界面操作细节）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "模型框架操作截图（界面操作细节）"}
+{"unit_id": "u-043", "page": 48, "page_class": "principle_policy", "disposition": "keep", "reason": "提示词工程：从输入到输出4步与5个核心变量", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 49, "page_class": "principle_policy", "disposition": "keep", "reason": "金融行业更需要提示词工程：合规与专业壁垒", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 50, "page_class": "mechanism_process", "disposition": "keep", "reason": "提示词核心步骤：System Prompt/Few-Shot/CoT", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 51, "page_class": "ui_screenshot", "disposition": "reject", "reason": "提示词创建调试界面截图（界面操作细节）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "提示词创建调试界面截图（界面操作细节）"}
+{"unit_id": "u-043", "page": 52, "page_class": "concept_definition", "disposition": "keep", "reason": "检索增强生成RAG概念", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 53, "page_class": "mechanism_process", "disposition": "keep", "reason": "RAG数据索引与检索召回生成流程", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 54, "page_class": "fact_metric", "disposition": "keep", "reason": "参考文档位置：Lost in the Middle现象", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 55, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "RAG切块策略四类", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 56, "page_class": "mechanism_process", "disposition": "keep", "reason": "重排序解决召回内容片段较多问题", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 57, "page_class": "ui_screenshot", "disposition": "reject", "reason": "知识查询助手界面截图（界面操作细节）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "知识查询助手界面截图（界面操作细节）"}
+{"unit_id": "u-043", "page": 58, "page_class": "ui_screenshot", "disposition": "reject", "reason": "知识查询助手使用演示截图", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "知识查询助手使用演示截图"}
+{"unit_id": "u-043", "page": 59, "page_class": "concept_definition", "disposition": "keep", "reason": "智能体助手8类节点定义", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 60, "page_class": "ui_screenshot", "disposition": "reject", "reason": "智能体助手创建工作流截图（界面操作细节）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "智能体助手创建工作流截图（界面操作细节）"}
+{"unit_id": "u-043", "page": 61, "page_class": "ui_screenshot", "disposition": "reject", "reason": "智能体助手工作流节点添加截图", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "智能体助手工作流节点添加截图"}
+{"unit_id": "u-043", "page": 62, "page_class": "ui_screenshot", "disposition": "reject", "reason": "运行查看结果截图（界面操作细节）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "运行查看结果截图（界面操作细节）"}
+{"unit_id": "u-043", "page": 63, "page_class": "ui_screenshot", "disposition": "reject", "reason": "智能体节点配置截图（界面操作细节）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "智能体节点配置截图（界面操作细节）"}
+{"unit_id": "u-043", "page": 64, "page_class": "mixed", "disposition": "keep", "reason": "API接入调用方法与请求头/请求体参数说明", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-043", "page": 65, "page_class": "ui_screenshot", "disposition": "reject", "reason": "Postman调用示例截图（界面操作细节）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "Postman调用示例截图（界面操作细节）"}
+{"unit_id": "u-043", "page": 66, "page_class": "other", "disposition": "reject", "reason": "致谢结束页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "致谢结束页"}
