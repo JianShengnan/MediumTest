@@ -1,0 +1,43 @@
+{"unit_id": "u-036", "page": 1, "page_class": "cover", "disposition": "reject", "reason": "封面页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "封面页"}
+{"unit_id": "u-036", "page": 2, "page_class": "toc", "disposition": "reject", "reason": "目录页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页"}
+{"unit_id": "u-036", "page": 3, "page_class": "transition", "disposition": "reject", "reason": "章节过渡页（总行机房整体布局规划）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "章节过渡页（总行机房整体布局规划）"}
+{"unit_id": "u-036", "page": 4, "page_class": "fact_metric", "disposition": "keep", "reason": "总行机房四地多中心整体布局规划及容量数据", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 5, "page_class": "principle_policy", "disposition": "keep", "reason": "我行技术标准和运维要求（制度清单）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 6, "page_class": "transition", "disposition": "reject", "reason": "章节过渡页（机房供电系统及运维）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "章节过渡页（机房供电系统及运维）"}
+{"unit_id": "u-036", "page": 7, "page_class": "concept_definition", "disposition": "keep", "reason": "机房供电系统组成：变配电/备用发电/不间断电源/机房配电", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 8, "page_class": "fact_metric", "disposition": "keep", "reason": "UPS主机散热问题：容量与负载率关系", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 9, "page_class": "principle_policy", "disposition": "keep", "reason": "UPS主机承担负载能力：功率因数与VA/W关系", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 10, "page_class": "mechanism_process", "disposition": "keep", "reason": "UPS主机电容问题与监控探头布设", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 11, "page_class": "mechanism_process", "disposition": "keep", "reason": "蓄电池监控：核对性放电测试与容量重要性", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 12, "page_class": "fact_metric", "disposition": "keep", "reason": "蓄电池容量参数：C10/C1/C0.25与YD/T3438标准", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 13, "page_class": "principle_policy", "disposition": "keep", "reason": "机房内线系统：列头柜单电源故障/强弱电分离/电源管理", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 14, "page_class": "transition", "disposition": "reject", "reason": "章节过渡页（机房制冷系统及运维）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "章节过渡页（机房制冷系统及运维）"}
+{"unit_id": "u-036", "page": 15, "page_class": "comparison", "disposition": "keep", "reason": "制冷系统核心任务与风冷/水冷系统对比", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 16, "page_class": "comparison", "disposition": "keep", "reason": "制冷系统常见故障：高压告警/低压告警/漏水/温度异常", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 17, "page_class": "mechanism_process", "disposition": "keep", "reason": "注意散热设备季节前维护：温度与湿度设定", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 18, "page_class": "mechanism_process", "disposition": "keep", "reason": "冬季夏季制冷器压力调节与室外机清洁", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 19, "page_class": "mechanism_process", "disposition": "keep", "reason": "关注水塔对散热盘管腐蚀作用与阻垢剂", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 20, "page_class": "mechanism_process", "disposition": "keep", "reason": "机房空调的气流组织优化", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 21, "page_class": "mechanism_process", "disposition": "keep", "reason": "精细化节能运行参数设定", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 22, "page_class": "fact_metric", "disposition": "keep", "reason": "冷冻水系统节能：冷冻泵负载与能效曲线", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 23, "page_class": "mechanism_process", "disposition": "keep", "reason": "冷冻水系统节能运行提示：系统控制与群控", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 24, "page_class": "transition", "disposition": "reject", "reason": "章节过渡页（机房动环监控系统及运维）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "章节过渡页（机房动环监控系统及运维）"}
+{"unit_id": "u-036", "page": 25, "page_class": "concept_definition", "disposition": "keep", "reason": "动力监控系统：实时监控与智能告警两大核心能力", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 26, "page_class": "mechanism_process", "disposition": "keep", "reason": "动环监控维护：告警参数布设与有效性测试", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 27, "page_class": "principle_policy", "disposition": "keep", "reason": "动环监控：定期核查监控覆盖率与智能化应用", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 28, "page_class": "transition", "disposition": "reject", "reason": "章节过渡页（绿色高效节能机房技术）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "章节过渡页（绿色高效节能机房技术）"}
+{"unit_id": "u-036", "page": 29, "page_class": "concept_definition", "disposition": "keep", "reason": "技术篇总览：两大核心系统", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 30, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "技术篇总览：三大技术路径", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 31, "page_class": "comparison", "disposition": "keep", "reason": "供配电系统节能：从AC到DC的变革与传统2N架构", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 32, "page_class": "comparison", "disposition": "keep", "reason": "供配电系统节能：主流技术对比（高频模块化UPS与HVDC）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 33, "page_class": "fact_metric", "disposition": "keep", "reason": "800V HVDC成为AI算力新标配：背景与核心优势", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 34, "page_class": "principle_policy", "disposition": "keep", "reason": "模块化UPS的优势：高效率/高可用性/弹性扩容/市场趋势", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 35, "page_class": "mechanism_process", "disposition": "keep", "reason": "高压直流HVDC核心原理与能效提升", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 36, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "制冷系统节能核心方向与三大技术演进路线", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 37, "page_class": "comparison", "disposition": "keep", "reason": "自然冷却技术分类：新风冷却与间接蒸发冷却", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 38, "page_class": "mechanism_process", "disposition": "keep", "reason": "自然冷却与间接蒸发冷却核心原理及PUE降低", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 39, "page_class": "mechanism_process", "disposition": "keep", "reason": "冷板式液冷核心散热原理与方案定位", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 40, "page_class": "mechanism_process", "disposition": "keep", "reason": "浸没式液冷未来方向：核心原理与优势", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 41, "page_class": "principle_policy", "disposition": "keep", "reason": "存量机房改造面临挑战与改造原则", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 42, "page_class": "mechanism_process", "disposition": "keep", "reason": "存量机房改造常用技术手段：供电与制冷系统改造", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-036", "page": 43, "page_class": "other", "disposition": "reject", "reason": "致谢结束页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "致谢结束页"}
