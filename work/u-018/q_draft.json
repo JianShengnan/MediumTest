@@ -1,0 +1,1248 @@
+[
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "TDSQL 是腾讯云数据库团队维护的金融级分布式架构（）内核分支。",
+  "options": [
+   "A. Oracle",
+   "B. MySQL/MariaDB",
+   "C. PostgreSQL",
+   "D. Teradata"
+  ],
+  "answer": "B",
+  "explanation": "第3页：TDSQL 是腾讯云数据库团队维护的金融级分布式架构 MySQL/MariaDB 内核分支，腾讯90%的金融、计费、交易类业务核心系统承载在 TDSQL 中。",
+  "kb": "kb-u-018-001",
+  "pages": [
+   3
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "multi",
+  "stem": "TDSQL 的核心特性包括（）。",
+  "options": [
+   "A. 强一致高可用",
+   "B. 全球部署架构",
+   "C. 分布式水平扩展",
+   "D. 高性能",
+   "E. 单机不可扩展"
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "explanation": "第3页：TDSQL 具备强一致高可用、全球部署架构、分布式水平扩展、高性能、企业级安全等特性，并提供智能DBA、自动化运营、监控告警等配套设施；E 与\"分布式水平扩展\"相反。",
+  "kb": "kb-u-018-001",
+  "pages": [
+   3
+  ],
+  "difficulty": 2,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "judge",
+  "stem": "在 TDSQL 中，每个 SET 可以属于多个实例，每个逻辑分片也可以存放在多个 SET 上。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": "错误",
+  "explanation": "第4页：每个SET只能属于一个实例；每个逻辑分片只能存放在一个SET；SET与逻辑分片关系为 SET : 逻辑分片 = 1 : N。题干与原文相反。",
+  "kb": "kb-u-018-002",
+  "pages": [
+   4
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "TDSQL 的强同步复制要求主机等待（）应答成功后才返回客户端成功。",
+  "options": [
+   "A. 所有备机",
+   "B. 至少一台备机",
+   "C. 至少半数备机",
+   "D. 不需要等待备机"
+  ],
+  "answer": "B",
+  "explanation": "第6页：强同步（TDSQL独有复制方式）为主机等待至少一台备机应答成功后才返回客户端成功；任何一笔应答前端成功的请求，除在主机落盘成功外还会在其中一台备机落盘成功。",
+  "kb": "kb-u-018-004",
+  "pages": [
+   6
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "multi",
+  "stem": "关于 TDSQL 主备复制的表述，符合原文的有（）。",
+  "options": [
+   "A. 异步复制主节点不等从节点应答直接返回客户端成功",
+   "B. 半同步复制主节点在一定条件下等待从节点应答再返回成功",
+   "C. 强同步机制是 TDSQL 数据不会丢、不会错的最核心保障",
+   "D. 强同步在原生异步复制基础上做了性能改良，接近异步复制性能",
+   "E. 强同步要求所有备机都落盘成功才能返回"
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "explanation": "第6页：异步、半同步、强同步的语义如上；强同步机制是TDSQL数据不会丢、不会错的最核心的保障，并在原生异步复制基础上做了性能改良，接近异步复制性能；强同步只要求\"至少一台备机\"应答成功，E 错误。",
+  "kb": "kb-u-018-004",
+  "pages": [
+   6
+  ],
+  "difficulty": 3,
+  "bloom": "understand"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "按照数据库设计规范，TDSQL 中数据库的定位是（）。",
+  "options": [
+   "A. 承担全部业务计算的平台",
+   "B. 保证 ACID 特性的关系数据持久化存储系统",
+   "C. 只用于存放文件的存储系统",
+   "D. 用于替代应用层逻辑的开发平台"
+  ],
+  "answer": "B",
+  "explanation": "第7页：数据库定位（强制）——数据库只作为一个保证ACID特性的关系数据的持久化存储系统，用于数据存储、进行增删改查操作；需要由数据库进行的计算应移到应用层处理。",
+  "kb": "kb-u-018-005",
+  "pages": [
+   7
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "judge",
+  "stem": "在 TDSQL 数据库端使用 md5()、sha() 等函数进行运算是推荐做法，不会影响索引使用。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": "错误",
+  "explanation": "第7页：禁止在TDSQL数据库端做运算（比如md5()、sha()等），否则会导致函数运算所耗列上的索引失效，还会影响数据库性能、增加数据库CPU和IO负载。",
+  "kb": "kb-u-018-005",
+  "pages": [
+   7
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "按照应用层设计规范，联机场景禁止返回大的记录集，其阈值是（）条记录。",
+  "options": [
+   "A. 100",
+   "B. 500",
+   "C. 1000",
+   "D. 10000"
+  ],
+  "answer": "C",
+  "explanation": "第8页：联机场景禁止返回大的记录集（1000条记录）；批量场景统筹考虑JVM的配置情况，禁止返回过大的记录集，过大的记录集返回应用容易引起应用OOM。",
+  "kb": "kb-u-018-006",
+  "pages": [
+   8
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "multi",
+  "stem": "按照数据库安全设计原则，下列属于强制要求的有（）。",
+  "options": [
+   "A. 数据库用户权限授权按照最小分配原则",
+   "B. 数据库管理和使用人员权限分离",
+   "C. 除核心维护人员外，其他用户不能拥有 SUPER 权限账号",
+   "D. 测试环境、演练环境和生产环境中用户权限设置保持一致",
+   "E. 允许在数据库中存储加密后的密码明文"
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "explanation": "第9页：强制项包括最小分配原则授权（TDSQL权限支持到字段级别）、管理与使用权限分离、除核心维护人员外不得拥有SUPER权限账号、三套环境权限设置一致、按数据安全等级设计备份恢复策略；禁止使用简单密码，严格禁止在数据库中存储任何形式的密码明文，E 错误。",
+  "kb": "kb-u-018-007",
+  "pages": [
+   9
+  ],
+  "difficulty": 2,
+  "bloom": "understand"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "TDSQL 数据库模型设计规范要求的默认隔离级别是（）。",
+  "options": [
+   "A. READ-UNCOMMITTED",
+   "B. READ-COMMITTED",
+   "C. REPEATABLE-READ",
+   "D. SERIALIZABLE"
+  ],
+  "answer": "B",
+  "explanation": "第10页：数据库默认隔离级别 READ-COMMITTED；该隔离级别可以提高并发处理能力，通过降低间隙锁概率以提升事务性能。",
+  "kb": "kb-u-018-008",
+  "pages": [
+   10
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "multi",
+  "stem": "按照数据库模型设计规范，被禁止使用的对象或数据类型包括（）。",
+  "options": [
+   "A. 自定义函数、存储过程",
+   "B. 触发器、视图",
+   "C. 外键、事件、游标",
+   "D. 在数据库中存储二进制文件等大数据（如视频、PDF、压缩包、可执行程序）",
+   "E. 使用 InnoDB 存储引擎"
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "explanation": "第10页：禁止使用自定义函数、存储过程、触发器、视图、TDSQL_SEQUENCE、外键、事件、游标，推荐都在应用程序端实现；禁止在数据库中存储二进制文件等大数据。E 相反，规范强制要求使用默认的 InnoDB 存储引擎。",
+  "kb": "kb-u-018-008",
+  "pages": [
+   10
+  ],
+  "difficulty": 2,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "按照对象命名规范，TDSQL 数据库对象的名称长度禁止超过（）个字符。",
+  "options": [
+   "A. 16",
+   "B. 32",
+   "C. 64",
+   "D. 128"
+  ],
+  "answer": "B",
+  "explanation": "第11页：名字长度禁止超过32个字符；越长的字符每次解析的开销越大，32个字符是基于最佳实践，平衡了性能和可用性。",
+  "kb": "kb-u-018-009",
+  "pages": [
+   11
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "按照库设计规范，创建数据库时应显式指定字符集为（），默认 collation 为 utf8mb4_bin。",
+  "options": [
+   "A. utf8",
+   "B. utf8mb4",
+   "C. gbk",
+   "D. latin1"
+  ],
+  "answer": "B",
+  "explanation": "第12页：创建数据库时显式指定字符集为utf8mb4，显式设定collation，默认使用utf8mb4_bin；考虑国际化、生僻字及存储表情等场景统一使用utf8mb4。",
+  "kb": "kb-u-018-010",
+  "pages": [
+   12
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "按照表设计规范，分区表在主经过压测时，作为统一的分区表数据量参考线的是（）。",
+  "options": [
+   "A. 500W",
+   "B. 1000W",
+   "C. 2000W",
+   "D. 5000W"
+  ],
+  "answer": "C",
+  "explanation": "第13页：分区表在主经过压测时，2000W作为统一的分区表数据量参考线；分区表的分布上限为100（如包含二级分区，一、二级分区乘积小于100）。",
+  "kb": "kb-u-018-011",
+  "pages": [
+   13
+  ],
+  "difficulty": 2,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "judge",
+  "stem": "字段设计规范允许使用 TIMESTAMP 类型存储时间，因为它不受时区影响且时间范围足够大。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": "错误",
+  "explanation": "第14页：禁止使用TIMESTAMP类型，因为TIMESTAMP受到时区的影响，同时只能使用到2038年（32位有符号整数秒数到2038-01-19溢出）；DATETIME存入原值存储、不受时区影响且范围可到9999-12-31。",
+  "kb": "kb-u-018-012",
+  "pages": [
+   14
+  ],
+  "difficulty": 1,
+  "bloom": "understand"
+ },
+ {
+  "qid": null,
+  "qtype": "multi",
+  "stem": "字段设计规范中禁止使用的大对象类型包括（）。",
+  "options": [
+   "A. MEDIUMBLOB",
+   "B. LONGBLOB",
+   "C. MEDIUMTEXT",
+   "D. LONGTEXT",
+   "E. VARCHAR(50)"
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "explanation": "第15页：禁止使用MEDIUMBLOB、LONGBLOB、MEDIUMTEXT、LONGTEXT类型，这些类型存储大量数据会占用大量磁盘空间、查询性能大幅下降、大字段更新事务时间长；VARCHAR(50) 属正常字符类型，不在禁止范围内。",
+  "kb": "kb-u-018-013",
+  "pages": [
+   15
+  ],
+  "difficulty": 2,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "按照主键设计规范，核心业务表的主键禁止使用自增列，主要原因是（）。",
+  "options": [
+   "A. 自增列无法保证唯一",
+   "B. 自增列无业务含义、迁移合并易冲突、分布式下易重复且高并发下锁竞争成瓶颈",
+   "C. 自增列不能被索引",
+   "D. 自增列占用空间太大"
+  ],
+  "answer": "B",
+  "explanation": "第16页：核心业务表主键禁止使用自增列的四条理由——业务逻辑局限性（无业务含义）、数据迁移与合并风险（自增列值可能冲突）、分布式系统难题（各节点独立生成易重复）、高并发场景下自增ID生成可能引起锁竞争成为瓶颈。",
+  "kb": "kb-u-018-014",
+  "pages": [
+   16
+  ],
+  "difficulty": 2,
+  "bloom": "understand"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "按照索引设计规范，建立联合索引时应把（）的字段放在最前面。",
+  "options": [
+   "A. 长度最短",
+   "B. 区分度最高",
+   "C. 更新最频繁",
+   "D. 数据类型为字符型"
+  ],
+  "answer": "B",
+  "explanation": "第18页：多考虑建立联合索引，并把区分度最高的字段放在最前面；区分度高的字段能快速缩小数据范围，置于首位可迅速定位，比如 user_id 的区分度可由 select count(distinct user_id) 计算。",
+  "kb": "kb-u-018-016",
+  "pages": [
+   18
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "judge",
+  "stem": "索引设计规范要求对频繁更新的字段优先建立索引，以加快更新后的查询速度。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": "错误",
+  "explanation": "第18页：频繁更新的字段禁止建索引——每次更新索引字段，数据库不仅要修改数据，还得更新相关索引结构；索引占用额外存储空间；更新操作易使索引页产生碎片，降低存储效率、影响查询性能。",
+  "kb": "kb-u-018-016",
+  "pages": [
+   18
+  ],
+  "difficulty": 1,
+  "bloom": "understand"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GaussDB 分布式架构采用（）架构，具有线性扩展能力。",
+  "options": [
+   "A. 主从复制 + Share-Disk",
+   "B. MPP + Share-Nothing",
+   "C. 单机多实例",
+   "D. 共享存储集群"
+  ],
+  "answer": "B",
+  "explanation": "第20页：GaussDB分布式采用MPP（大规模并行处理）+ Share-Nothing架构，具有线性扩展能力，突破单机性能瓶颈，解决互联网化业务的峰值流量压力和超大规模数据处理问题。",
+  "kb": "kb-u-018-017",
+  "pages": [
+   20
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GaussDB 中提供全局事务控制所需信息、采用多版本并发控制（MVCC）机制的组件是（）。",
+  "options": [
+   "A. CM（集群管理模块）",
+   "B. GTM（全局事务控制器）",
+   "C. WLM（工作负载管理器）",
+   "D. ETCD"
+  ],
+  "answer": "B",
+  "explanation": "第21页：全局事务控制器（GTM）提供全局事务控制所需的信息，采用多版本并发控制MVCC机制；CM负责管理和监控分布式系统各功能单元与物理资源；WLM控制系统资源分配；ETCD用于共享配置和服务发现。",
+  "kb": "kb-u-018-018",
+  "pages": [
+   21
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "multi",
+  "stem": "GaussDB 中 CN 与 DN 的职责包括（）。",
+  "options": [
+   "A. CN 是整个系统的业务入口和结果返回",
+   "B. CN 接收来自业务应用的访问请求，分解任务并调度任务分片并行执行",
+   "C. DN 执行查询任务分片的逻辑实体",
+   "D. DN 负责共享配置与服务发现",
+   "E. CN 负责磁盘空间管理"
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "explanation": "第21页：CN——整个系统的业务入口和结果返回，接收业务应用访问请求，分解任务并调度任务分片并行执行；DN——执行查询任务分片的逻辑实体；共享配置和服务发现由 ETCD 负责（D 错误）。",
+  "kb": "kb-u-018-018",
+  "pages": [
+   21
+  ],
+  "difficulty": 2,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "multi",
+  "stem": "GaussDB 中 Schema 的作用包括（）。",
+  "options": [
+   "A. 允许多个用户使用一个数据库而不干扰其他用户",
+   "B. 把数据库对象组织成逻辑组，更便于管理",
+   "C. 形成命名空间，避免对象的名字冲突",
+   "D. 包含表及其他数据库对象、数据类型、函数、操作符等",
+   "E. 直接决定数据文件在磁盘上的物理位置"
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "explanation": "第23页：Schema 的四项作用为多用户隔离、逻辑组便于管理、命名空间避免重名、包含表及其他对象/数据类型/函数/操作符；决定数据文件物理位置的是表空间（Tablespace），E 错误。",
+  "kb": "kb-u-018-020",
+  "pages": [
+   23
+  ],
+  "difficulty": 2,
+  "bloom": "understand"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "在 GaussDB 中，关于表空间与模式的区别，正确的是（）。",
+  "options": [
+   "A. 表空间是逻辑组织，模式是物理存储",
+   "B. 表空间为物理存储（磁盘级别）且可跨数据库，模式为逻辑组织且仅限单个数据库内部",
+   "C. 二者作用域完全相同",
+   "D. 表空间只需普通用户权限，模式需要管理员权限"
+  ],
+  "answer": "B",
+  "explanation": "第24页对比表：表空间层次为物理存储（磁盘级别）、作用域可跨数据库（同一实例下所有数据库）、需要管理员权限、用于优化存储性能或管理磁盘空间；模式为逻辑组织（数据库内部）、作用域限于单个数据库、细粒度用户权限（如 GRANT USAGE）、用于逻辑分组与避免命名冲突。",
+  "kb": "kb-u-018-021",
+  "pages": [
+   24
+  ],
+  "difficulty": 2,
+  "bloom": "understand"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GaussDB 支持多种兼容模式，其中模式 A 对应的数据库语法是（）。",
+  "options": [
+   "A. mysql 语法",
+   "B. Oracle 语法",
+   "C. Teradata 语法",
+   "D. PostgreSQL 语法"
+  ],
+  "answer": "B",
+  "explanation": "第26页：模式A对应Oracle语法；模式B对应mysql语法；模式C对应Teradata语法；模式PG对应PostgreSQL语法；模式ORA对应分布式Oracle语法。中心统一要求采用A模式。",
+  "kb": "kb-u-018-023",
+  "pages": [
+   26
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "按照 GaussDB 数据库设计常用原则，创建数据库时必须指定字符集为（），并与客户端编码字符集统一。",
+  "options": [
+   "A. GBK",
+   "B. UTF8",
+   "C. LATIN1",
+   "D. ASCII"
+  ],
+  "answer": "B",
+  "explanation": "第27页：创建数据库时必须指定字符集为UTF8，且必须选择与客户端统一的编码字符集；建库时建议指定数据的排序顺序，参数为 LC_CTYPE 和 LC_COLLATE。",
+  "kb": "kb-u-018-024",
+  "pages": [
+   27
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "judge",
+  "stem": "国产数据库的模式和用户是强绑定的，用户创建后只能使用同名模式，不能单独创建模式或指定其他模式。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": "错误",
+  "explanation": "第28页：国产数据库的模式和用户是弱绑定的，虽然创建用户的同时会自动创建一个同名模式，但用户也可以单独创建模式，并且为用户指定其他的模式。",
+  "kb": "kb-u-018-025",
+  "pages": [
+   28
+  ],
+  "difficulty": 1,
+  "bloom": "understand"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GaussDB 生产环境禁止使用 Public Schema，主要原因是（）。",
+  "options": [
+   "A. 会显著增加存储空间占用",
+   "B. 权限滥用可能导致恶意对象注入和数据泄露，且默认 search_path 含 public 可能导致优化器错误选择索引和表",
+   "C. public 模式无法创建任何对象",
+   "D. public 模式不支持中文"
+  ],
+  "answer": "B",
+  "explanation": "第29页：生产环境禁止使用Public Schema，需创建服务业务的Schema，原因包括安全风险（权限滥用可能导致恶意对象注入和数据泄露）与性能隐患（默认search_path包含public，可能导致优化器错误的选择索引和表）。",
+  "kb": "kb-u-018-026",
+  "pages": [
+   29
+  ],
+  "difficulty": 2,
+  "bloom": "understand"
+ },
+ {
+  "qid": null,
+  "qtype": "multi",
+  "stem": "GaussDB 的特殊模式包括（）。",
+  "options": [
+   "A. pg_temp",
+   "B. pg_catalog",
+   "C. $user",
+   "D. public",
+   "E. sys_temp"
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "explanation": "第30页：特殊模式包括 pg_temp（存储临时对象，仅当前会话可见，会话结束自动删除）、pg_catalog（系统表和所有内置数据类型、函数、操作符）、$user（与用户同名的默认模式）、public（公共模式，所有用户默认具有USAGE权限）；sys_temp 不存在。",
+  "kb": "kb-u-018-027",
+  "pages": [
+   30
+  ],
+  "difficulty": 2,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GaussDB 中列存表仅支持的分区方式是（）。",
+  "options": [
+   "A. 范围分区",
+   "B. 哈希分区",
+   "C. 列表分区",
+   "D. 间隔分区"
+  ],
+  "answer": "A",
+  "explanation": "第31、34页：行存表支持范围分区、间隔分区、哈希分区、列表分区；列存表仅支持范围分区。默认创建的表为行存储。",
+  "kb": "kb-u-018-028",
+  "pages": [
+   31
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GaussDB 分区表中，删除分区会导致（）失效。",
+  "options": [
+   "A. 本地索引",
+   "B. 全局索引",
+   "C. 主键约束",
+   "D. 分区裁剪"
+  ],
+  "answer": "B",
+  "explanation": "第33页：添加/删除分区不影响本地索引使用、添加分区不影响全局索引，但是删除分区会导致全局索引失效；因此创建索引时需要结合业务判断是否会有删除分区操作来决定创建的索引种类。",
+  "kb": "kb-u-018-030",
+  "pages": [
+   33
+  ],
+  "difficulty": 2,
+  "bloom": "understand"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GaussDB 的分区类型中，以分区键的某个固定间隔值为范围、数据新增时无匹配分区则自动创建分区的是（）。",
+  "options": [
+   "A. Range（范围）分区",
+   "B. Interval（间隔）分区",
+   "C. List（列表）分区",
+   "D. Hash（哈希）分区"
+  ],
+  "answer": "B",
+  "explanation": "第34页：Interval（间隔）是一种特殊的范围分区表，以分区键的某个固定间隔值为范围，当数据新增时无匹配的分区时，根据间隔值自动创建分区，关键字 Interval；间隔分区的分区键只能是单列且列类型仅限 TIMESTAMP & DATE。",
+  "kb": "kb-u-018-031",
+  "pages": [
+   34
+  ],
+  "difficulty": 2,
+  "bloom": "understand"
+ },
+ {
+  "qid": null,
+  "qtype": "multi",
+  "stem": "按照 GaussDB 索引使用限制，下列会导致索引失效的情形有（）。",
+  "options": [
+   "A. 使用 not like、not in",
+   "B. Like 模糊匹配查询中 % 放首位",
+   "C. 谓词类型不一致发生隐式转换",
+   "D. 对列进行了运算 func(col)",
+   "E. 使用等值查询 =、in"
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "explanation": "第36页：索引失效情形包括 not like、not in，使用Like模糊匹配查询且%放首位，谓词类型不一致发生隐式转换，对列进行了运算func(col)；等值查询 =、in、is null 与范围查询均为有效谓词，E 错误。",
+  "kb": "kb-u-018-033",
+  "pages": [
+   36
+  ],
+  "difficulty": 2,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "按照 GaussDB 索引使用限制，通过索引查询数据的行数一般不超过全表的（）时较为合适，否则采用全表扫描方式更合适。",
+  "options": [
+   "A. 5%",
+   "B. 10%",
+   "C. 20%",
+   "D. 50%"
+  ],
+  "answer": "C",
+  "explanation": "第36页：通过索引查询数据，行数一般不会超过全表的20%，否则，采用全表扫描方式更合适些；核心SQL优先考虑覆盖索引，可以减少一次回表操作。",
+  "kb": "kb-u-018-033",
+  "pages": [
+   36
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GaussDB 中若需要精确存储和计算货币金额，应改用（）类型。",
+  "options": [
+   "A. REAL",
+   "B. FLOAT8",
+   "C. DOUBLE PRECISION",
+   "D. numeric"
+  ],
+  "answer": "D",
+  "explanation": "第39页：二进制浮点数据类型为不精确的数值类型，内部存储为近似值；如果需要精确存储和计算（例如货币金额），请改用精确的数据类型（例如 numeric）。",
+  "kb": "kb-u-018-035",
+  "pages": [
+   39
+  ],
+  "difficulty": 1,
+  "bloom": "understand"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GaussDB 中 VARCHAR(n) 在 n 最大为（）时即 10MB。",
+  "options": [
+   "A. 1048576",
+   "B. 10485760",
+   "C. 1000000",
+   "D. 65535"
+  ],
+  "answer": "B",
+  "explanation": "第42页：VARCHAR(n) 为变长字符串，PG兼容模式下n是字符长度，其他兼容模式下n是字节长度；n最大为10485760（即10MB），不带n时最大存储字节长度为1GB-85-4减去其余列长度。",
+  "kb": "kb-u-018-038",
+  "pages": [
+   42
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GaussDB 中 BLOB 类型支持的外部存取接口为（）。",
+  "options": [
+   "A. 任意系统函数",
+   "B. 仅 DBE_LOB 相关接口（GET_LENGTH/READ/WRITE/WRITE_APPEND/COPY/ERASE）",
+   "C. 仅 ODBC 接口",
+   "D. 不支持任何接口"
+  ],
+  "answer": "B",
+  "explanation": "第44页：目前BLOB支持的外部存取接口仅为DBE_LOB.GET_LENGTH、DBE_LOB.READ、DBE_LOB.WRITE、DBE_LOB.WRITE_APPEND、DBE_LOB.COPY、DBE_LOB.ERASE；最大为1GB-1，还需考虑列描述头与元组大小限制。",
+  "kb": "kb-u-018-040",
+  "pages": [
+   44
+  ],
+  "difficulty": 2,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GaussDB 的 UUID 数据类型中，一个 UUID 标识符由（）位二进制组成，表示为 32 个十六进制数字。",
+  "options": [
+   "A. 64",
+   "B. 96",
+   "C. 128",
+   "D. 256"
+  ],
+  "answer": "C",
+  "explanation": "第47页：UUID 用来存储 RFC 4122、ISO/IEC 9834-8:2005 及相关标准定义的通用唯一标识符，是一个由算法产生的128位标识符，由连字符分成 8位+三组4位+12位，共32个数字代表128位。",
+  "kb": "kb-u-018-043",
+  "pages": [
+   47
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "judge",
+  "stem": "GaussDB 的 JSONB 类型以解析后的二进制格式存储，支持索引，但不支持作为分区键和外键。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": "正确",
+  "explanation": "第48页：JSONB数据以解析的二进制格式存储，解析时删除语义无关的细节和重复的键并对键值排序，使用时无需再次解析；JSONB也支持索引；注意事项为不支持作为分区键、不支持外键、支持创建btree索引与创建主键。",
+  "kb": "kb-u-018-044",
+  "pages": [
+   48
+  ],
+  "difficulty": 2,
+  "bloom": "understand"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "按照 GaussDB 对象命名规范，数据库对象的名称长度必须（）。",
+  "options": [
+   "A. 小于 32 个字节",
+   "B. 小于 63 个字节",
+   "C. 小于 128 个字节",
+   "D. 无长度限制"
+  ],
+  "answer": "B",
+  "explanation": "第49页：数据库对象的名称长度必须小于63个字节；禁止创建以pg_、gs_、adm_、my_、db_为前缀的对象名称；禁止使用关键字命名；禁止使用双引号括起来的字符串定义对象名称。",
+  "kb": "kb-u-018-045",
+  "pages": [
+   49
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "按照 GaussDB 数据库设计规范，分布式版本创建 Database 时 DBCOMPATIBILITY 参数应配置为（）。",
+  "options": [
+   "A. A",
+   "B. B",
+   "C. ORA",
+   "D. PG"
+  ],
+  "answer": "C",
+  "explanation": "第50页：创建Database必须设置字符集编码（ENCODING=UTF8）与兼容性（DBCOMPATIBILITY）；需配置为兼容Oracle语法，集中式版本配置为A，分布式版本配置为ORA。",
+  "kb": "kb-u-018-046",
+  "pages": [
+   50
+  ],
+  "difficulty": 2,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "按照 GaussDB 数据库设计规范，一个数据库实例内应用自定义的 DATABASE 数量强制不能超过（）个。",
+  "options": [
+   "A. 3",
+   "B. 5",
+   "C. 10",
+   "D. 20"
+  ],
+  "answer": "C",
+  "explanation": "第51页：建议一个数据库实例内应用自定义的DATABASE数量不超过3个，强制不能超过10个；禁止使用public schema，必须为业务创建schema。",
+  "kb": "kb-u-018-047",
+  "pages": [
+   51
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "按照 GaussDB 索引/约束设计规范，创建索引时如果有联机事务，必须添加（）参数。",
+  "options": [
+   "A. ONLINE",
+   "B. CONCURRENTLY",
+   "C. NOLOGGING",
+   "D. PARALLEL"
+  ],
+  "answer": "B",
+  "explanation": "第55页：创建索引时，如果有联机事务，必须添加CONCURRENTLY参数；添加CONCURRENTLY参数后不会阻塞其他DML操作，但创建索引操作会被未提交事务阻塞。",
+  "kb": "kb-u-018-051",
+  "pages": [
+   55
+  ],
+  "difficulty": 2,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "multi",
+  "stem": "按照 GaussDB 视图设计规范，下列说法正确的有（）。",
+  "options": [
+   "A. 不建议使用视图",
+   "B. 禁止在视图中进行排序操作",
+   "C. 禁止对视图执行 SELECT 以外的 DML 语句",
+   "D. 不建议在视图中进行嵌套",
+   "E. 鼓励在视图中嵌套多层查询以复用逻辑"
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "explanation": "第56页：不建议使用视图（行内实施策略禁止使用自定义函数、存储过程、触发器、视图、SEQUENCE、外键、事件）；不建议在视图中进行嵌套；强制禁止在视图中进行排序操作；强制禁止对视图执行SELECT以外的DML语句。E 与原文相反。",
+  "kb": "kb-u-018-052",
+  "pages": [
+   56
+  ],
+  "difficulty": 2,
+  "bloom": "understand"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GBase 8a MPP Cluster 是（）的大规模分布式并行数据库集群系统。",
+  "options": [
+   "A. 华为",
+   "B. 腾讯",
+   "C. 南大通用",
+   "D. 阿里云"
+  ],
+  "answer": "C",
+  "explanation": "第60页：南大通用大规模分布式并行数据库集群系统，简称GBase 8a MPP Cluster，是在GBase 8a列存储数据库基础上开发的一款Shared Nothing架构的分布式并行数据库集群。",
+  "kb": "kb-u-018-055",
+  "pages": [
+   60
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "Oracle RAC 属于共享数据库，其计算与存储的分布形态是（）。",
+  "options": [
+   "A. 计算集中、存储集中",
+   "B. 计算分布、存储集中",
+   "C. 计算集中、存储分布",
+   "D. 计算分布、存储分布"
+  ],
+  "answer": "B",
+  "explanation": "第61页：单机数据库为计算集中、存储集中；共享数据库（Oracle RAC）多台DB Serv经网络共享同一磁盘，为计算分布、存储集中；MPP+Shared Nothing（GBase、HBase）为计算分布、存储分布。",
+  "kb": "kb-u-018-056",
+  "pages": [
+   61
+  ],
+  "difficulty": 2,
+  "bloom": "understand"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GBase 8a 中负责 SQL 解析、SQL 优化、分布式执行计划生成与执行调度的组件是（）。",
+  "options": [
+   "A. 统一接口层",
+   "B. GCluster",
+   "C. GCWare",
+   "D. GNode"
+  ],
+  "answer": "B",
+  "explanation": "第63页：GCluster负责SQL的解析、SQL优化、分布式执行计划生成、执行调度；GCWare用于各节点GCluster实例间共享信息及多副本数据操作的一致性控制；GNode是集群数据的存储和计算单元。",
+  "kb": "kb-u-018-058",
+  "pages": [
+   63
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GBase 8a MPP Cluster 中 Gcluster 组件对外提供服务的默认端口是（）。",
+  "options": [
+   "A. 5050",
+   "B. 5258",
+   "C. 5918",
+   "D. 8080"
+  ],
+  "answer": "B",
+  "explanation": "第65页表3-3：Gcluster 默认端口 5258（TCP，GCluster集群节点对外提供服务）；Gnode 默认端口 5050（TCP，Data集群节点对外提供服务）；Gcware 默认端口 5918（TCP/UDP，gcware节点间通讯端口）。",
+  "kb": "kb-u-018-060",
+  "pages": [
+   65
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GBase 中连续（）行的数据成为一个 DC（DataCell）数据包，是 IO 的基本单位。",
+  "options": [
+   "A. 4096",
+   "B. 8192",
+   "C. 65536",
+   "D. 65526"
+  ],
+  "answer": "C",
+  "explanation": "第67页：连续65536行的数据成为一个DC数据包，是IO的基本单位；最后1个DC特殊，称为尾块，不满65536行数据时不压缩也不生成智能索引；DC文件按2G大小分裂，1个DC只能存储在一个列文件中。",
+  "kb": "kb-u-018-062",
+  "pages": [
+   67
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GBase 智能索引的索引粒度为（），且建立与维护完全自动。",
+  "options": [
+   "A. 每行数据",
+   "B. 每个数据包",
+   "C. 每个表",
+   "D. 每个分区"
+  ],
+  "answer": "B",
+  "explanation": "第70页对比表：GBase智能索引的索引粒度为每个数据包，传统B-tree索引与Bitmap索引为每行数据；GBase智能索引占用空间为数据的百分之一、完全透明、建立维护完全自动、包含可直接使用的数据统计信息。",
+  "kb": "kb-u-018-065",
+  "pages": [
+   70
+  ],
+  "difficulty": 2,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GBase 管理节点高可用机制中，当调度集群大规模节点故障达到或超过调度集群节点总数的（）时，集群为保护元数据安全将停止工作。",
+  "options": [
+   "A. 1/3",
+   "B. 1/2",
+   "C. 2/3",
+   "D. 全部"
+  ],
+  "answer": "B",
+  "explanation": "第72页：限定故障规模，保护数据安全——当调度集群大规模节点故障，达到或超过调度集群节点总数的1/2时，集群为保护元数据安全将停止工作。",
+  "kb": "kb-u-018-067",
+  "pages": [
+   72
+  ],
+  "difficulty": 2,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "judge",
+  "stem": "GBase 多分片扩展策略中，扩展过程中可以读取数据，但不可写。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": "正确",
+  "explanation": "第75页：多分片扩展策略为建议按照原有服务器数量的倍数扩展集群、将现有集群上面的切片按照策略直接拷贝到扩展节点上面、扩展过程中可读取数据但不可写。",
+  "kb": "kb-u-018-070",
+  "pages": [
+   75
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GBase 8a SQL 遵循的国际标准是（）。",
+  "options": [
+   "A. SQL92（ANSX3.135-1992、ISO/IEC 9075:1992）",
+   "B. SQL86",
+   "C. PL/SQL 标准",
+   "D. T-SQL 标准"
+  ],
+  "answer": "A",
+  "explanation": "第76页：遵循SQL92标准，即ANSX3.135-1992、ISO/IEC 9075:1992；支持SQL99和SQL2003中定义的大部分数据类型；SQL关键字不区分大小写，限定词用\".\"分隔，默认自动提交，默认以分号结束可用DELIMITER修改。",
+  "kb": "kb-u-018-071",
+  "pages": [
+   76
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GBase 用户变量的生命周期是（）。",
+  "options": [
+   "A. 全局级，所有会话可见",
+   "B. 会话级，对其它会话不可见，用户退出时自动释放",
+   "C. 事务级，事务结束释放",
+   "D. 永久保存到数据库中"
+  ],
+  "answer": "B",
+  "explanation": "第80页：用户变量的生命周期是会话级的，对其它会话不可见；当用户退出时，此用户的所有用户变量会自动释放；书写规则为@var_name，通过SET定义赋值、SELECT查看。",
+  "kb": "kb-u-018-075",
+  "pages": [
+   80
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GBase 复制表需要使用（）关键字来创建，其特点是各节点表的名字和数据完全一致。",
+  "options": [
+   "A. REPLICATED",
+   "B. DISTRIBUTED BY",
+   "C. PARTITION BY",
+   "D. GLOBAL"
+  ],
+  "answer": "A",
+  "explanation": "第90页：复制表将会存在于各个节点上，即表的名字和数据完全一致；需要使用REPLICATED关键字创建复制表；复制表不用拉表即可实现本地运算、效率高；小表（维度表）与频繁参与JOIN的表可创建成复制表。",
+  "kb": "kb-u-018-083",
+  "pages": [
+   90
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "GBase Hash 分布中，分布列上的值经过 hash 运算后取（）的模来判断该数据放在哪个节点哪个分片上。",
+  "options": [
+   "A. 1024",
+   "B. 4096",
+   "C. 65526",
+   "D. 65536"
+  ],
+  "answer": "C",
+  "explanation": "第91页：Hash分布——制定表中的某列或某几列为hash分布列，分布列上的值经过hash运算后，取65526的模来判断该数据放在哪个节点哪个分片上；默认创建的表是随机分布表，推荐大表建成hash分布表。",
+  "kb": "kb-u-018-084",
+  "pages": [
+   91
+  ],
+  "difficulty": 2,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "multi",
+  "stem": "SQL 优化从数据库资源视角看，需要减少的资源消耗包括（）。",
+  "options": [
+   "A. CPU（少做无效计算，避免大范围排序/分组/表达式计算）",
+   "B. IO（少读页、少随机读，索引定位、覆盖索引、减少回表）",
+   "C. 网络（少传输数据，只查需要的列和行，控制结果集）",
+   "D. 锁等待（缩短锁持有时间，小事务、走索引、减少扫描范围）",
+   "E. 磁盘容量（删除历史备份文件）"
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "explanation": "第94页：数据库性能优化的资源视角为CPU、IO、网络、锁等待四类，SQL优化的本质是让同样的业务结果以更少资源完成；开发侧可控优化对象为SQL写法、索引设计、事务边界、返回结果集，E 不属其中。",
+  "kb": "kb-u-018-086",
+  "pages": [
+   94
+  ],
+  "difficulty": 2,
+  "bloom": "understand"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "在数据库中，主键索引的叶子节点存储的是（），而二级索引叶子节点存储的是主键的值。",
+  "options": [
+   "A. 主键值",
+   "B. 整行数据",
+   "C. 索引指针",
+   "D. 表名"
+  ],
+  "answer": "B",
+  "explanation": "第96页：在数据库中主键索引的叶子节点存的是整行数据，而二级索引叶子节点内容是主键的值；因此二级索引查询非索引列时需回到主键索引树查整行，即回表。",
+  "kb": "kb-u-018-088",
+  "pages": [
+   96
+  ],
+  "difficulty": 1,
+  "bloom": "remember"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "使用覆盖索引的主要性能收益是（）。",
+  "options": [
+   "A. 减少索引维护成本",
+   "B. 避免回表，二级索引即可找到所有目标列",
+   "C. 提高写入速度",
+   "D. 减少磁盘容量占用"
+  ],
+  "answer": "B",
+  "explanation": "第98页：基于非主键索引的查询需要多扫描一棵索引树，使用覆盖索引是一个常用的性能优化手段；如建立 index_age_name(age, name) 后，SELECT name FROM user WHERE age=35 在二级索引上即可找到所有目标列，不需要回表。",
+  "kb": "kb-u-018-090",
+  "pages": [
+   98
+  ],
+  "difficulty": 1,
+  "bloom": "understand"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "已有联合索引 idx(a,b,c)，下列查询条件中无法有效使用该索引的是（）。",
+  "options": [
+   "A. WHERE a=?",
+   "B. WHERE a=? AND b=?",
+   "C. WHERE b=?",
+   "D. WHERE a=? AND b=? AND c=?"
+  ],
+  "answer": "C",
+  "explanation": "第100页：联合索引不是多个单列索引简单相加，字段顺序决定可用范围；WHERE b=? 不可跳过 a，无法有效使用该索引；WHERE a=? 可用a，WHERE a=? AND b=? 可用a,b。",
+  "kb": "kb-u-018-092",
+  "pages": [
+   100
+  ],
+  "difficulty": 2,
+  "bloom": "apply"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "下列写法中会因\"LIKE 左模糊\"导致索引用不上的是（）。",
+  "options": [
+   "A. name LIKE 'abc%'",
+   "B. name LIKE '%abc'",
+   "C. name = 'abc'",
+   "D. name IN ('abc')"
+  ],
+  "answer": "B",
+  "explanation": "第101页：LIKE左模糊（如 name LIKE '%abc'）会使索引用不上，应避免使用左模糊，可使用前缀匹配 name LIKE 'abc%'；函数包裹索引列、隐式类型转换、联合索引跳列、OR条件失控、返回/排序过大同样是常见原因。",
+  "kb": "kb-u-018-093",
+  "pages": [
+   101
+  ],
+  "difficulty": 1,
+  "bloom": "apply"
+ },
+ {
+  "qid": null,
+  "qtype": "judge",
+  "stem": "当字符串类型的索引列与不带引号的数值常量比较时，相当于对索引列做了隐式类型转换，会导致无法按字符串索引精确定位。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": "正确",
+  "explanation": "第106页：在比较时会将account_no列值转换为数字后再进行比较，相当于对索引列做了隐式类型转换，导致无法按字符串索引进行精确定位，执行计划type为ALL；优化方案为按字段类型传入字符串值。",
+  "kb": "kb-u-018-098",
+  "pages": [
+   106
+  ],
+  "difficulty": 2,
+  "bloom": "analyze"
+ },
+ {
+  "qid": null,
+  "qtype": "single",
+  "stem": "深分页语句 LIMIT 50000, 10 的主要性能问题是（）。",
+  "options": [
+   "A. 结果集过大导致网络传输慢",
+   "B. 需要先扫描并丢弃前 50000 行前置数据才能返回后 10 行",
+   "C. 无法使用 ORDER BY",
+   "D. 会触发表锁"
+  ],
+  "answer": "B",
+  "explanation": "第111页：LIMIT 50000,10 表示数据库需要先找到并跳过前50000行，再返回后面的10行；深分页的问题是为了找到这10行，需要先扫描并丢弃大量前置数据；优化方案为基于上一页返回结果继续翻页。",
+  "kb": "kb-u-018-103",
+  "pages": [
+   111
+  ],
+  "difficulty": 2,
+  "bloom": "understand"
+ }
+]
