@@ -1,0 +1,1185 @@
+[
+ {
+  "page": 1,
+  "img": "p001.jpg",
+  "bytes": 26722,
+  "md5": "d722bc680826cee950cf299c9a5e101c",
+  "dup_of": null
+ },
+ {
+  "page": 2,
+  "img": "p002.jpg",
+  "bytes": 56513,
+  "md5": "b0398f097a32905d00e7e27defa24d49",
+  "dup_of": null
+ },
+ {
+  "page": 3,
+  "img": "p003.jpg",
+  "bytes": 32087,
+  "md5": "30b6371c167504a7aa51f88cb4857ceb",
+  "dup_of": null
+ },
+ {
+  "page": 4,
+  "img": "p004.jpg",
+  "bytes": 25123,
+  "md5": "b85dfbb902d0fc7897afa05e6faac966",
+  "dup_of": null
+ },
+ {
+  "page": 5,
+  "img": "p005.jpg",
+  "bytes": 30832,
+  "md5": "f4bd91b06b358c25e590de82c073b71c",
+  "dup_of": null
+ },
+ {
+  "page": 6,
+  "img": "p006.jpg",
+  "bytes": 54401,
+  "md5": "85fc0deb457a284c191d2cdaeab419a8",
+  "dup_of": null
+ },
+ {
+  "page": 7,
+  "img": "p007.jpg",
+  "bytes": 52267,
+  "md5": "51dd54e26bc5ab785dc452d4c25b0862",
+  "dup_of": null
+ },
+ {
+  "page": 8,
+  "img": "p008.jpg",
+  "bytes": 44576,
+  "md5": "bde4fc25167397244d3396c05a728f9c",
+  "dup_of": null
+ },
+ {
+  "page": 9,
+  "img": "p009.jpg",
+  "bytes": 38010,
+  "md5": "4994bf3853bbdf1e40fb5fee311dc994",
+  "dup_of": null
+ },
+ {
+  "page": 10,
+  "img": "p010.jpg",
+  "bytes": 29768,
+  "md5": "52c38b7752a20875e243066f7925bef3",
+  "dup_of": null
+ },
+ {
+  "page": 11,
+  "img": "p011.jpg",
+  "bytes": 57779,
+  "md5": "a664a438fe6d1709d8ee26e0b56490c8",
+  "dup_of": null
+ },
+ {
+  "page": 12,
+  "img": "p012.jpg",
+  "bytes": 61268,
+  "md5": "6440f1ac07e83cb4167803f4e2b28642",
+  "dup_of": null
+ },
+ {
+  "page": 13,
+  "img": "p013.jpg",
+  "bytes": 51182,
+  "md5": "a6b16d33acb27da24fd5d2ba0f0333cd",
+  "dup_of": null
+ },
+ {
+  "page": 14,
+  "img": "p014.jpg",
+  "bytes": 59755,
+  "md5": "e953d50462c64cda4f99049e74b03b1c",
+  "dup_of": null
+ },
+ {
+  "page": 15,
+  "img": "p015.jpg",
+  "bytes": 51452,
+  "md5": "43a35828e87893600e2f79871f7ffe71",
+  "dup_of": null
+ },
+ {
+  "page": 16,
+  "img": "p016.jpg",
+  "bytes": 45642,
+  "md5": "dc035228da7d4454d177b1027133e25e",
+  "dup_of": null
+ },
+ {
+  "page": 17,
+  "img": "p017.jpg",
+  "bytes": 37726,
+  "md5": "1e4eee9243047e5c09180a1db5389464",
+  "dup_of": null
+ },
+ {
+  "page": 18,
+  "img": "p018.jpg",
+  "bytes": 28999,
+  "md5": "4a35cf7a30ebf92b8f9620b11ca4f41e",
+  "dup_of": null
+ },
+ {
+  "page": 19,
+  "img": "p019.jpg",
+  "bytes": 47034,
+  "md5": "59e39a1bdd5ffd876b8a8d9c1b14af55",
+  "dup_of": null
+ },
+ {
+  "page": 20,
+  "img": "p020.jpg",
+  "bytes": 27778,
+  "md5": "33c9dcefc430d99a02f13d44cfe1e7a4",
+  "dup_of": null
+ },
+ {
+  "page": 21,
+  "img": "p021.jpg",
+  "bytes": 36147,
+  "md5": "8ce10e5f776a990370efb5b6c203d43a",
+  "dup_of": null
+ },
+ {
+  "page": 22,
+  "img": "p022.jpg",
+  "bytes": 73044,
+  "md5": "4e6ddd8a4de6e1717353d9be2e5f4c66",
+  "dup_of": null
+ },
+ {
+  "page": 23,
+  "img": "p023.jpg",
+  "bytes": 82464,
+  "md5": "80c40e08744f19e3b32c3b89c625bc96",
+  "dup_of": null
+ },
+ {
+  "page": 24,
+  "img": "p024.jpg",
+  "bytes": 66627,
+  "md5": "6ed916406e20020e218f4aa6ba36b2d7",
+  "dup_of": null
+ },
+ {
+  "page": 25,
+  "img": "p025.jpg",
+  "bytes": 57262,
+  "md5": "520d73185f32a397608c14fb4bd7981d",
+  "dup_of": null
+ },
+ {
+  "page": 26,
+  "img": "p026.jpg",
+  "bytes": 43903,
+  "md5": "fdfdd7cfb894999cdfeec37587f340a5",
+  "dup_of": null
+ },
+ {
+  "page": 27,
+  "img": "p027.jpg",
+  "bytes": 56206,
+  "md5": "28ad7b332552a024bbb1015b0d62476e",
+  "dup_of": null
+ },
+ {
+  "page": 28,
+  "img": "p028.jpg",
+  "bytes": 90642,
+  "md5": "8585555838ca401f08edb125e9191279",
+  "dup_of": null
+ },
+ {
+  "page": 29,
+  "img": "p029.jpg",
+  "bytes": 25585,
+  "md5": "c38bb46eb11a6792565ffc7c99bd368b",
+  "dup_of": null
+ },
+ {
+  "page": 30,
+  "img": "p030.jpg",
+  "bytes": 27687,
+  "md5": "c490a38a6f54f7404f4de670ffd8ffce",
+  "dup_of": null
+ },
+ {
+  "page": 31,
+  "img": "p031.jpg",
+  "bytes": 45033,
+  "md5": "9ee97103b8808d14f5ad509db2ff8e3e",
+  "dup_of": null
+ },
+ {
+  "page": 32,
+  "img": "p032.jpg",
+  "bytes": 42346,
+  "md5": "e4ed1a634db26c885f2a7b456ba59b38",
+  "dup_of": null
+ },
+ {
+  "page": 33,
+  "img": "p033.jpg",
+  "bytes": 75372,
+  "md5": "a4e81bbef72704298de68916d5bb9177",
+  "dup_of": null
+ },
+ {
+  "page": 34,
+  "img": "p034.jpg",
+  "bytes": 50474,
+  "md5": "95d1ddc1ffb825da740ba531cbfca5b2",
+  "dup_of": null
+ },
+ {
+  "page": 35,
+  "img": "p035.jpg",
+  "bytes": 48305,
+  "md5": "a60c7710d42ab90dec8b62d62b6636ed",
+  "dup_of": null
+ },
+ {
+  "page": 36,
+  "img": "p036.jpg",
+  "bytes": 39425,
+  "md5": "8e21b1c2762ec4bf200241c112378b15",
+  "dup_of": null
+ },
+ {
+  "page": 37,
+  "img": "p037.jpg",
+  "bytes": 94379,
+  "md5": "5aa22197046d1e9548849e96f891e13c",
+  "dup_of": null
+ },
+ {
+  "page": 38,
+  "img": "p038.jpg",
+  "bytes": 26251,
+  "md5": "6bd603e778092cdf8a6980b5c51277fa",
+  "dup_of": null
+ },
+ {
+  "page": 39,
+  "img": "p039.jpg",
+  "bytes": 34843,
+  "md5": "58e86451adace8d20a14dbd8b655a7a1",
+  "dup_of": null
+ },
+ {
+  "page": 40,
+  "img": "p040.jpg",
+  "bytes": 39527,
+  "md5": "1811bdb05c338c862eea10574cf7c93b",
+  "dup_of": null
+ },
+ {
+  "page": 41,
+  "img": "p041.jpg",
+  "bytes": 45750,
+  "md5": "515516ddf0af2f88bfc80ddbb08d44ce",
+  "dup_of": null
+ },
+ {
+  "page": 42,
+  "img": "p042.jpg",
+  "bytes": 55464,
+  "md5": "598c32f9e6cc83f9164c3b885bc77bb2",
+  "dup_of": null
+ },
+ {
+  "page": 43,
+  "img": "p043.jpg",
+  "bytes": 67585,
+  "md5": "844c2d001c0ba8411b67f0557a82e7d8",
+  "dup_of": null
+ },
+ {
+  "page": 44,
+  "img": "p044.jpg",
+  "bytes": 46408,
+  "md5": "d9768704ca447909bc2618ae5b7fd444",
+  "dup_of": null
+ },
+ {
+  "page": 45,
+  "img": "p045.jpg",
+  "bytes": 49348,
+  "md5": "a1d256b9712503dfa8aaa34e2d3092db",
+  "dup_of": null
+ },
+ {
+  "page": 46,
+  "img": "p046.jpg",
+  "bytes": 66098,
+  "md5": "4583ceb279c22aab5dc60de09b05726d",
+  "dup_of": null
+ },
+ {
+  "page": 47,
+  "img": "p047.jpg",
+  "bytes": 52110,
+  "md5": "354ffb9bc969f0c36c1abceafbd785b7",
+  "dup_of": null
+ },
+ {
+  "page": 48,
+  "img": "p048.jpg",
+  "bytes": 54052,
+  "md5": "b8da89cb945040f24fa2d1ba8dadddd4",
+  "dup_of": null
+ },
+ {
+  "page": 49,
+  "img": "p049.jpg",
+  "bytes": 54464,
+  "md5": "5aa5177428d5f85758cac05e21f82300",
+  "dup_of": null
+ },
+ {
+  "page": 50,
+  "img": "p050.jpg",
+  "bytes": 54581,
+  "md5": "3329db3c94b54b16c1cdc60fe475106a",
+  "dup_of": null
+ },
+ {
+  "page": 51,
+  "img": "p051.jpg",
+  "bytes": 45266,
+  "md5": "684977080b1fef64ef240510be4f6c51",
+  "dup_of": null
+ },
+ {
+  "page": 52,
+  "img": "p052.jpg",
+  "bytes": 48154,
+  "md5": "a270974194ef9b174795582f993456c7",
+  "dup_of": null
+ },
+ {
+  "page": 53,
+  "img": "p053.jpg",
+  "bytes": 99674,
+  "md5": "2fc241224cc894b3df5d318a7d16d3dd",
+  "dup_of": null
+ },
+ {
+  "page": 54,
+  "img": "p054.jpg",
+  "bytes": 34317,
+  "md5": "5ab68d81bcdd2662574bc43989d40aab",
+  "dup_of": null
+ },
+ {
+  "page": 55,
+  "img": "p055.jpg",
+  "bytes": 48139,
+  "md5": "02e49267dfd7fe5a8ef9a3bd416d6bf4",
+  "dup_of": null
+ },
+ {
+  "page": 56,
+  "img": "p056.jpg",
+  "bytes": 46601,
+  "md5": "c4f9abd891480675918624955de375f8",
+  "dup_of": null
+ },
+ {
+  "page": 57,
+  "img": "p057.jpg",
+  "bytes": 65379,
+  "md5": "03a39bcc402c91a40cd5a424fa481dbe",
+  "dup_of": null
+ },
+ {
+  "page": 58,
+  "img": "p058.jpg",
+  "bytes": 76748,
+  "md5": "05a4dc347f8f88b9e5fc38475d221360",
+  "dup_of": null
+ },
+ {
+  "page": 59,
+  "img": "p059.jpg",
+  "bytes": 55356,
+  "md5": "fd40ef4d19c9ce6da24d6e79576afa58",
+  "dup_of": null
+ },
+ {
+  "page": 60,
+  "img": "p060.jpg",
+  "bytes": 44865,
+  "md5": "8f3b97cc66173f2534c9a415649de77d",
+  "dup_of": null
+ },
+ {
+  "page": 61,
+  "img": "p061.jpg",
+  "bytes": 40369,
+  "md5": "20eebd787415f1468f9579a0570d53e6",
+  "dup_of": null
+ },
+ {
+  "page": 62,
+  "img": "p062.jpg",
+  "bytes": 41153,
+  "md5": "4b467185334c1ba27c1d32d8cf2f2ae5",
+  "dup_of": null
+ },
+ {
+  "page": 63,
+  "img": "p063.jpg",
+  "bytes": 40287,
+  "md5": "8abce3229138db5842ee91470d5da028",
+  "dup_of": null
+ },
+ {
+  "page": 64,
+  "img": "p064.jpg",
+  "bytes": 63533,
+  "md5": "c910040b6842a60647968b29cb5e20fc",
+  "dup_of": null
+ },
+ {
+  "page": 65,
+  "img": "p065.jpg",
+  "bytes": 48457,
+  "md5": "43cccc00fe217d94c08479383da6518e",
+  "dup_of": null
+ },
+ {
+  "page": 66,
+  "img": "p066.jpg",
+  "bytes": 51087,
+  "md5": "65cc8c21b61bc824143245fab8338368",
+  "dup_of": null
+ },
+ {
+  "page": 67,
+  "img": "p067.jpg",
+  "bytes": 108856,
+  "md5": "faf380697d6427e0af3b6e4714818d12",
+  "dup_of": null
+ },
+ {
+  "page": 68,
+  "img": "p068.jpg",
+  "bytes": 54004,
+  "md5": "22b0b7c462ea69ac8df73ed3132b9390",
+  "dup_of": null
+ },
+ {
+  "page": 69,
+  "img": "p069.jpg",
+  "bytes": 51423,
+  "md5": "708958fb1882035bfd017418088a3060",
+  "dup_of": null
+ },
+ {
+  "page": 70,
+  "img": "p070.jpg",
+  "bytes": 83619,
+  "md5": "885889f18938cfb5aba495ef14b55c4d",
+  "dup_of": null
+ },
+ {
+  "page": 71,
+  "img": "p071.jpg",
+  "bytes": 47203,
+  "md5": "1bfc3f91baf944a1762fa04ba4d90952",
+  "dup_of": null
+ },
+ {
+  "page": 72,
+  "img": "p072.jpg",
+  "bytes": 56242,
+  "md5": "6065848963fcfcfc297db5c62820306d",
+  "dup_of": null
+ },
+ {
+  "page": 73,
+  "img": "p073.jpg",
+  "bytes": 69780,
+  "md5": "0593f8594e01ef743e8e35ff65cf32b2",
+  "dup_of": null
+ },
+ {
+  "page": 74,
+  "img": "p074.jpg",
+  "bytes": 49020,
+  "md5": "69fd5f91111c7aa0302008262cb09b59",
+  "dup_of": null
+ },
+ {
+  "page": 75,
+  "img": "p075.jpg",
+  "bytes": 50576,
+  "md5": "3316dfba47db9b6d002dda7a6cd50713",
+  "dup_of": null
+ },
+ {
+  "page": 76,
+  "img": "p076.jpg",
+  "bytes": 63667,
+  "md5": "fcf84ee70a104493721669830e32c240",
+  "dup_of": null
+ },
+ {
+  "page": 77,
+  "img": "p077.jpg",
+  "bytes": 40572,
+  "md5": "0f9faac58e4bd2930fee76be59151142",
+  "dup_of": null
+ },
+ {
+  "page": 78,
+  "img": "p078.jpg",
+  "bytes": 59439,
+  "md5": "ed91b177e93a9f8ceaa40de4fddd28cb",
+  "dup_of": null
+ },
+ {
+  "page": 79,
+  "img": "p079.jpg",
+  "bytes": 47226,
+  "md5": "7a07602b2e695862b1caf7ad920711d8",
+  "dup_of": null
+ },
+ {
+  "page": 80,
+  "img": "p080.jpg",
+  "bytes": 50893,
+  "md5": "02710cda28eb7fbd9ddeb3fef6ccf7e7",
+  "dup_of": null
+ },
+ {
+  "page": 81,
+  "img": "p081.jpg",
+  "bytes": 53597,
+  "md5": "4995ac536c73b27fb21bb3ee40d5f600",
+  "dup_of": null
+ },
+ {
+  "page": 82,
+  "img": "p082.jpg",
+  "bytes": 51113,
+  "md5": "3706c4f3f63edde0640735dd84e5dd83",
+  "dup_of": null
+ },
+ {
+  "page": 83,
+  "img": "p083.jpg",
+  "bytes": 70800,
+  "md5": "ade1c730bb66b172f91000dc40a3e80c",
+  "dup_of": null
+ },
+ {
+  "page": 84,
+  "img": "p084.jpg",
+  "bytes": 52793,
+  "md5": "ce6e6fcf413a7841f5ea83d85c0476b9",
+  "dup_of": null
+ },
+ {
+  "page": 85,
+  "img": "p085.jpg",
+  "bytes": 51856,
+  "md5": "6d149908651b966f634961149f962439",
+  "dup_of": null
+ },
+ {
+  "page": 86,
+  "img": "p086.jpg",
+  "bytes": 76439,
+  "md5": "d62aa834f506f617c69767a7dd44a0a8",
+  "dup_of": null
+ },
+ {
+  "page": 87,
+  "img": "p087.jpg",
+  "bytes": 65088,
+  "md5": "31237cb16dddda2d298af455be2a3f68",
+  "dup_of": null
+ },
+ {
+  "page": 88,
+  "img": "p088.jpg",
+  "bytes": 49263,
+  "md5": "6c3abe66de72b0495b9db5c8d0103acc",
+  "dup_of": null
+ },
+ {
+  "page": 89,
+  "img": "p089.jpg",
+  "bytes": 75706,
+  "md5": "239f29c68ef58269a3861061b1314b90",
+  "dup_of": null
+ },
+ {
+  "page": 90,
+  "img": "p090.jpg",
+  "bytes": 67533,
+  "md5": "b08f40abf7431145cffd28359ec84a8d",
+  "dup_of": null
+ },
+ {
+  "page": 91,
+  "img": "p091.jpg",
+  "bytes": 92492,
+  "md5": "838b09fc84bb9bac01e23a49edd8f620",
+  "dup_of": null
+ },
+ {
+  "page": 92,
+  "img": "p092.jpg",
+  "bytes": 35773,
+  "md5": "2ca7a41b75706f14bc72795acd0a00ae",
+  "dup_of": null
+ },
+ {
+  "page": 93,
+  "img": "p093.jpg",
+  "bytes": 50807,
+  "md5": "ec307010eb97febdd737c54410928f1c",
+  "dup_of": null
+ },
+ {
+  "page": 94,
+  "img": "p094.jpg",
+  "bytes": 49028,
+  "md5": "6a7a7782f103e34540e2924eb4bbf5c6",
+  "dup_of": null
+ },
+ {
+  "page": 95,
+  "img": "p095.jpg",
+  "bytes": 83537,
+  "md5": "ae3305895bf7c3206b13da394469b962",
+  "dup_of": null
+ },
+ {
+  "page": 96,
+  "img": "p096.jpg",
+  "bytes": 64526,
+  "md5": "faf611eaebe697ff170ebc56b5b5468f",
+  "dup_of": null
+ },
+ {
+  "page": 97,
+  "img": "p097.jpg",
+  "bytes": 62519,
+  "md5": "1ca1da7020bab0fc43d075824eed6176",
+  "dup_of": null
+ },
+ {
+  "page": 98,
+  "img": "p098.jpg",
+  "bytes": 39207,
+  "md5": "82916989e74e155d3ab403715ebe1bfe",
+  "dup_of": null
+ },
+ {
+  "page": 99,
+  "img": "p099.jpg",
+  "bytes": 61427,
+  "md5": "f4d68ebf95b08fea2b0722a35283c8fb",
+  "dup_of": null
+ },
+ {
+  "page": 100,
+  "img": "p100.jpg",
+  "bytes": 44514,
+  "md5": "91c4a5c6e141bdd40490f8f9eaa67474",
+  "dup_of": null
+ },
+ {
+  "page": 101,
+  "img": "p101.jpg",
+  "bytes": 57192,
+  "md5": "0f9ffcd7406e6def72c69d0c6f36e0f1",
+  "dup_of": null
+ },
+ {
+  "page": 102,
+  "img": "p102.jpg",
+  "bytes": 63386,
+  "md5": "58f2e1656b0ff1506e97b9d7ee523280",
+  "dup_of": null
+ },
+ {
+  "page": 103,
+  "img": "p103.jpg",
+  "bytes": 53508,
+  "md5": "a6a58d9b655b6524520df545d6a2e018",
+  "dup_of": null
+ },
+ {
+  "page": 104,
+  "img": "p104.jpg",
+  "bytes": 105249,
+  "md5": "4c2d935b79f400d15b2347782bcef590",
+  "dup_of": null
+ },
+ {
+  "page": 105,
+  "img": "p105.jpg",
+  "bytes": 46190,
+  "md5": "bd11e940b21d20aa56818c0c371123f5",
+  "dup_of": null
+ },
+ {
+  "page": 106,
+  "img": "p106.jpg",
+  "bytes": 40428,
+  "md5": "85370c62a5d2964d11796d0a2fc020c7",
+  "dup_of": null
+ },
+ {
+  "page": 107,
+  "img": "p107.jpg",
+  "bytes": 54187,
+  "md5": "e86f2a3b2f38f580b31d0f99ce872818",
+  "dup_of": null
+ },
+ {
+  "page": 108,
+  "img": "p108.jpg",
+  "bytes": 48146,
+  "md5": "1e8e341466a180067093583a46029358",
+  "dup_of": null
+ },
+ {
+  "page": 109,
+  "img": "p109.jpg",
+  "bytes": 96333,
+  "md5": "1445fab9726dc9131f3051d73fb292b1",
+  "dup_of": null
+ },
+ {
+  "page": 110,
+  "img": "p110.jpg",
+  "bytes": 43097,
+  "md5": "47c54afdfea23b111d41543f3a77100e",
+  "dup_of": null
+ },
+ {
+  "page": 111,
+  "img": "p111.jpg",
+  "bytes": 47318,
+  "md5": "4bb05b96398161c884e884013f04b6a4",
+  "dup_of": null
+ },
+ {
+  "page": 112,
+  "img": "p112.jpg",
+  "bytes": 96543,
+  "md5": "e82ed1ef2d4faf55062e3a02fcc556db",
+  "dup_of": null
+ },
+ {
+  "page": 113,
+  "img": "p113.jpg",
+  "bytes": 62446,
+  "md5": "3658b7e50228abc235df8d51a3bb4431",
+  "dup_of": null
+ },
+ {
+  "page": 114,
+  "img": "p114.jpg",
+  "bytes": 53042,
+  "md5": "beab969a26372bcb7967c7a19cfcfd5c",
+  "dup_of": null
+ },
+ {
+  "page": 115,
+  "img": "p115.jpg",
+  "bytes": 68198,
+  "md5": "ade89c10ac3568ff4ff8e401babb8c32",
+  "dup_of": null
+ },
+ {
+  "page": 116,
+  "img": "p116.jpg",
+  "bytes": 99629,
+  "md5": "7e1a62fff93b3e3d69d27fb2ef74a036",
+  "dup_of": null
+ },
+ {
+  "page": 117,
+  "img": "p117.jpg",
+  "bytes": 39234,
+  "md5": "7730c6c6c04291976d25e0c3e94c9f9c",
+  "dup_of": null
+ },
+ {
+  "page": 118,
+  "img": "p118.jpg",
+  "bytes": 53225,
+  "md5": "a3e0d0b35447686d8735e9cd14e8c1e8",
+  "dup_of": null
+ },
+ {
+  "page": 119,
+  "img": "p119.jpg",
+  "bytes": 73851,
+  "md5": "43bc6bc14dc6f1c43c1dfdc4f4bac3de",
+  "dup_of": null
+ },
+ {
+  "page": 120,
+  "img": "p120.jpg",
+  "bytes": 47960,
+  "md5": "a1abcb779897b36055241fb5881f4e00",
+  "dup_of": null
+ },
+ {
+  "page": 121,
+  "img": "p121.jpg",
+  "bytes": 51083,
+  "md5": "fb39c97430d24aeefdbfc3cf27e2e316",
+  "dup_of": null
+ },
+ {
+  "page": 122,
+  "img": "p122.jpg",
+  "bytes": 55877,
+  "md5": "ae0f5ec3d8ae658798efac699b38eeac",
+  "dup_of": null
+ },
+ {
+  "page": 123,
+  "img": "p123.jpg",
+  "bytes": 59466,
+  "md5": "5de1ebf6f7c46a75727a2aeebad4266e",
+  "dup_of": null
+ },
+ {
+  "page": 124,
+  "img": "p124.jpg",
+  "bytes": 96188,
+  "md5": "f1d70bd1679ba5de5e52b58bd80cd582",
+  "dup_of": null
+ },
+ {
+  "page": 125,
+  "img": "p125.jpg",
+  "bytes": 28591,
+  "md5": "150c9193118b4372f09439b200cbb60b",
+  "dup_of": null
+ },
+ {
+  "page": 126,
+  "img": "p126.jpg",
+  "bytes": 60280,
+  "md5": "11e4312154a695d0cf406f347dcee72f",
+  "dup_of": null
+ },
+ {
+  "page": 127,
+  "img": "p127.jpg",
+  "bytes": 58626,
+  "md5": "282c587250ea99bf5e09d6d3ec81b056",
+  "dup_of": null
+ },
+ {
+  "page": 128,
+  "img": "p128.jpg",
+  "bytes": 36529,
+  "md5": "eef96cbe8f13a33a190825fce6f1ef9f",
+  "dup_of": null
+ },
+ {
+  "page": 129,
+  "img": "p129.jpg",
+  "bytes": 66861,
+  "md5": "e3243987463e80458cb683bb65a12bf6",
+  "dup_of": null
+ },
+ {
+  "page": 130,
+  "img": "p130.jpg",
+  "bytes": 71788,
+  "md5": "ebd639f335c8b3913c20352098ce16e2",
+  "dup_of": null
+ },
+ {
+  "page": 131,
+  "img": "p131.jpg",
+  "bytes": 62155,
+  "md5": "9ac486d9dbd5cc51eeec7df34ee9bc3d",
+  "dup_of": null
+ },
+ {
+  "page": 132,
+  "img": "p132.jpg",
+  "bytes": 75084,
+  "md5": "d8f878295398fe9daf8abb5ef2631c13",
+  "dup_of": null
+ },
+ {
+  "page": 133,
+  "img": "p133.jpg",
+  "bytes": 53588,
+  "md5": "0364158a5bbde9bd411541858141301e",
+  "dup_of": null
+ },
+ {
+  "page": 134,
+  "img": "p134.jpg",
+  "bytes": 84322,
+  "md5": "cfc5f4670c1b910a81d2fe1a8fe15d68",
+  "dup_of": null
+ },
+ {
+  "page": 135,
+  "img": "p135.jpg",
+  "bytes": 35193,
+  "md5": "4059b1da63928a87c1f318a639cf3324",
+  "dup_of": null
+ },
+ {
+  "page": 136,
+  "img": "p136.jpg",
+  "bytes": 37757,
+  "md5": "5bce9eaa8bb7f6392c8b16c43bc3c4bd",
+  "dup_of": null
+ },
+ {
+  "page": 137,
+  "img": "p137.jpg",
+  "bytes": 46782,
+  "md5": "a78e5ec2ed02991c6eb9bd63284c35eb",
+  "dup_of": null
+ },
+ {
+  "page": 138,
+  "img": "p138.jpg",
+  "bytes": 45173,
+  "md5": "73ba97a6733666d898edd4dc7f3fb95a",
+  "dup_of": null
+ },
+ {
+  "page": 139,
+  "img": "p139.jpg",
+  "bytes": 58590,
+  "md5": "7f3cd25327815da1dd623299fcba1a22",
+  "dup_of": null
+ },
+ {
+  "page": 140,
+  "img": "p140.jpg",
+  "bytes": 59458,
+  "md5": "b908c9dcf7232afe79e54fdfe3b96962",
+  "dup_of": null
+ },
+ {
+  "page": 141,
+  "img": "p141.jpg",
+  "bytes": 42850,
+  "md5": "ba28b56edaf2fdcbe98ea7dabc93fbf3",
+  "dup_of": null
+ },
+ {
+  "page": 142,
+  "img": "p142.jpg",
+  "bytes": 52303,
+  "md5": "fddf767f024e65c06b72c3dccf9fbc38",
+  "dup_of": null
+ },
+ {
+  "page": 143,
+  "img": "p143.jpg",
+  "bytes": 48490,
+  "md5": "2f2fc8d392a8ab454ce7a16c4de3ee07",
+  "dup_of": null
+ },
+ {
+  "page": 144,
+  "img": "p144.jpg",
+  "bytes": 48382,
+  "md5": "da2c96791192e3bbb374417d0cd91dbb",
+  "dup_of": null
+ },
+ {
+  "page": 145,
+  "img": "p145.jpg",
+  "bytes": 83640,
+  "md5": "a1feb046b5e47c3a46b02ee856de21f8",
+  "dup_of": null
+ },
+ {
+  "page": 146,
+  "img": "p146.jpg",
+  "bytes": 48023,
+  "md5": "294a83d31d1a9dcbf5d6f5acf4d99bef",
+  "dup_of": null
+ },
+ {
+  "page": 147,
+  "img": "p147.jpg",
+  "bytes": 49648,
+  "md5": "1257328ca004dc4839d4be86a6d5bb01",
+  "dup_of": null
+ },
+ {
+  "page": 148,
+  "img": "p148.jpg",
+  "bytes": 75488,
+  "md5": "8e2f4bba9bb270f66c23e9bfc5c23664",
+  "dup_of": null
+ },
+ {
+  "page": 149,
+  "img": "p149.jpg",
+  "bytes": 51765,
+  "md5": "963f2d35ad78a1fd61ecc1ac3d87852c",
+  "dup_of": null
+ },
+ {
+  "page": 150,
+  "img": "p150.jpg",
+  "bytes": 95559,
+  "md5": "3b4f2e41feaaeadcf8086202f025b4a4",
+  "dup_of": null
+ },
+ {
+  "page": 151,
+  "img": "p151.jpg",
+  "bytes": 41231,
+  "md5": "01c173dd2902a8fdc52248f90dc5dbdc",
+  "dup_of": null
+ },
+ {
+  "page": 152,
+  "img": "p152.jpg",
+  "bytes": 56355,
+  "md5": "6aefaa68c73d2467274a24e094da98fc",
+  "dup_of": null
+ },
+ {
+  "page": 153,
+  "img": "p153.jpg",
+  "bytes": 56465,
+  "md5": "acb738ef6f32445597063b60af5313f6",
+  "dup_of": null
+ },
+ {
+  "page": 154,
+  "img": "p154.jpg",
+  "bytes": 38239,
+  "md5": "c02b93f911dff85e338d821c21d3ed3f",
+  "dup_of": null
+ },
+ {
+  "page": 155,
+  "img": "p155.jpg",
+  "bytes": 54264,
+  "md5": "19eaa7807d2f01bc2c6598165cd4d48b",
+  "dup_of": null
+ },
+ {
+  "page": 156,
+  "img": "p156.jpg",
+  "bytes": 47709,
+  "md5": "6a8519b71e8df4b787edff713d780094",
+  "dup_of": null
+ },
+ {
+  "page": 157,
+  "img": "p157.jpg",
+  "bytes": 56994,
+  "md5": "7e0c052fbdbe96e880a22b3961654993",
+  "dup_of": null
+ },
+ {
+  "page": 158,
+  "img": "p158.jpg",
+  "bytes": 41090,
+  "md5": "d76171b995088a2e0ad221a0e6f2afaf",
+  "dup_of": null
+ },
+ {
+  "page": 159,
+  "img": "p159.jpg",
+  "bytes": 101229,
+  "md5": "92dbba03cfb136b045c7d46283289db9",
+  "dup_of": null
+ },
+ {
+  "page": 160,
+  "img": "p160.jpg",
+  "bytes": 35533,
+  "md5": "d6c55a9208182d3e23f869c04da8f5ad",
+  "dup_of": null
+ },
+ {
+  "page": 161,
+  "img": "p161.jpg",
+  "bytes": 37230,
+  "md5": "a6521b4f5d1c83d68a557e0937f5b56e",
+  "dup_of": null
+ },
+ {
+  "page": 162,
+  "img": "p162.jpg",
+  "bytes": 49485,
+  "md5": "fc7a018994bfdb329e90cba4516c434b",
+  "dup_of": null
+ },
+ {
+  "page": 163,
+  "img": "p163.jpg",
+  "bytes": 56530,
+  "md5": "56a50a100f310ad9833b7447245aa347",
+  "dup_of": null
+ },
+ {
+  "page": 164,
+  "img": "p164.jpg",
+  "bytes": 45140,
+  "md5": "32d87de993d9c53895ac8cd770927691",
+  "dup_of": null
+ },
+ {
+  "page": 165,
+  "img": "p165.jpg",
+  "bytes": 58514,
+  "md5": "ac3f0040c064b4de30ac2465218251d3",
+  "dup_of": null
+ },
+ {
+  "page": 166,
+  "img": "p166.jpg",
+  "bytes": 55129,
+  "md5": "381970b82339c5d74c4f5c1987146f31",
+  "dup_of": null
+ },
+ {
+  "page": 167,
+  "img": "p167.jpg",
+  "bytes": 55004,
+  "md5": "db91f3419cce2d397f884b8d8301efdf",
+  "dup_of": null
+ },
+ {
+  "page": 168,
+  "img": "p168.jpg",
+  "bytes": 86859,
+  "md5": "a5602e4728df62d9db0220d758c813e2",
+  "dup_of": null
+ },
+ {
+  "page": 169,
+  "img": "p169.jpg",
+  "bytes": 18344,
+  "md5": "1b1578333ae0f2816fb171934ca994b4",
+  "dup_of": null
+ }
+]
