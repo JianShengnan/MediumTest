@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>u-041 人工抽检</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#222}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e0e3e8;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}
+.pill{background:#eef2f7;border-radius:12px;padding:3px 12px;font-size:12px;color:#555}
+.namebox{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:13px}
+.namebox input{border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;width:120px}
+.btn{border:0;border-radius:7px;padding:7px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.btn-export{background:#1a5fb4;color:#fff} .btn-copy{background:#eef2f7;color:#333}
+.layout{display:flex;gap:0;align-items:flex-start}
+.viewer{flex:0 0 55%;max-width:55%;padding:14px 18px;overflow:visible}
+.pgwrap{margin-bottom:18px} .pgwrap img{width:100%;border:1px solid #d6dade;border-radius:8px;display:block;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pglabel{font-weight:700;color:#1a5fb4;margin-bottom:4px;font-size:14px}
+.items{flex:1;padding:14px 18px;min-width:0}
+.item,.sub-item{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.sub-item{background:#fafcfd;margin:10px 0 4px;border-left:3px solid #cdd8e6}
+.it-head{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.iid{font-family:monospace;font-weight:700;color:#1a5fb4;font-size:13px}
+.tag{background:#eef2f7;color:#555;border-radius:10px;padding:1px 9px;font-size:12px}
+.it-src{color:#999;font-size:12px;margin-left:auto}
+.plink{color:#1a5fb4;cursor:pointer;text-decoration:underline}
+.kb-def{font-size:13px;margin:4px 0} .kb-pts{font-size:13px;padding-left:18px;margin:4px 0;line-height:1.6}
+.stem{font-size:14px;margin:4px 0} .opt{font-size:13px;padding:3px 8px;margin:2px 0;border-radius:5px}
+.opt-c{background:#e8f7ee;color:#1a7f4b;font-weight:600}
+.ansl{font-size:12px;color:#555;margin-top:4px;line-height:1.5}
+.verdict{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.vb{border:1.5px solid #c8cdd6;background:#fff;border-radius:7px;padding:5px 14px;cursor:pointer;font-size:13px;font-weight:600;color:#666}
+.vb.sel-pass{background:#1a7f4b;color:#fff;border-color:#1a7f4b}
+.vb.sel-fail{background:#b3261e;color:#fff;border-color:#b3261e}
+.vb.sel-uncertain{background:#b8860b;color:#fff;border-color:#b8860b}
+.comment{flex:1;min-width:160px;border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;font-size:12px}
+.progress{position:sticky;top:52px;z-index:19;background:#eef2f7;padding:6px 18px;font-size:13px}
+.item-done .it-head{} .ok-count{color:#1a7f4b;font-weight:700}
+.acard{border-left:3px solid #b8860b}
+footer{padding:10px 18px;color:#888;font-size:12px}
+#exportArea{width:100%;height:110px;font-family:monospace;font-size:11px;margin-top:8px}
+</style></head><body>
+<header><h1>u-041 人工抽检</h1>
+<span class="pill">样本：知识点 5/14 · 题目 15 · 拦截审计 8 页</span>
+<span class="pill">规范 spotcheck-v1.0</span>
+<div class="namebox">复核人 <input id="reviewer" placeholder="姓名（导出前必填）">
+<button class="btn btn-export" onclick="exportJson()">导出结果 JSON</button>
+<button class="btn btn-copy" onclick="copyJson()">复制到剪贴板</button></div></header>
+<div class="progress" id="progress">抽检进度：<span class="ok-count" id="pcount">0 / 13</span>（知识点+拦截页已判定；题目随所属知识点一并判定，亦可单独改判）</div>
+<div class="layout">
+<div class="viewer"><div class="pgwrap" id="pg-3"><div class="pglabel">P3</div><img loading="lazy" src="../pages_img/u-041/p003.jpg" alt="P3"></div>
+<div class="pgwrap" id="pg-4"><div class="pglabel">P4</div><img loading="lazy" src="../pages_img/u-041/p004.jpg" alt="P4"></div>
+<div class="pgwrap" id="pg-7"><div class="pglabel">P7</div><img loading="lazy" src="../pages_img/u-041/p007.jpg" alt="P7"></div>
+<div class="pgwrap" id="pg-13"><div class="pglabel">P13</div><img loading="lazy" src="../pages_img/u-041/p013.jpg" alt="P13"></div>
+<div class="pgwrap" id="pg-19"><div class="pglabel">P19</div><img loading="lazy" src="../pages_img/u-041/p019.jpg" alt="P19"></div>
+<div class="pgwrap" id="pg-35"><div class="pglabel">P35</div><img loading="lazy" src="../pages_img/u-041/p035.jpg" alt="P35"></div>
+<div class="pgwrap" id="pg-56"><div class="pglabel">P56</div><img loading="lazy" src="../pages_img/u-041/p056.jpg" alt="P56"></div>
+<div class="pgwrap" id="pg-58"><div class="pglabel">P58</div><img loading="lazy" src="../pages_img/u-041/p058.jpg" alt="P58"></div>
+<div class="pgwrap" id="pg-66"><div class="pglabel">P66</div><img loading="lazy" src="../pages_img/u-041/p066.jpg" alt="P66"></div>
+<div class="pgwrap" id="pg-67"><div class="pglabel">P67</div><img loading="lazy" src="../pages_img/u-041/p067.jpg" alt="P67"></div>
+<div class="pgwrap" id="pg-68"><div class="pglabel">P68</div><img loading="lazy" src="../pages_img/u-041/p068.jpg" alt="P68"></div>
+<div class="pgwrap" id="pg-92"><div class="pglabel">P92</div><img loading="lazy" src="../pages_img/u-041/p092.jpg" alt="P92"></div>
+<div class="pgwrap" id="pg-109"><div class="pglabel">P109</div><img loading="lazy" src="../pages_img/u-041/p109.jpg" alt="P109"></div></div>
+<div class="items">
+<div class="kcard item" data-id="kb-u-041-001">
+<div class="it-head"><span class="iid">kb-u-041-001</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(3)" href="javascript:void(0)">P3↗</a></span></div>
+<div class="kb-def">分析师工作台定位于输出数据价值、赋能业务发展，面向不同数据消费者提供数据灵活查询、报表制作、数据加工处理、数据分析挖掘、数据建模等一系列分析工具。</div>
+<ul class="kb-pts"><li>目标：输出数据价值、赋能业务发展。</li><li>服务对象（数据消费者）：日常业务人员、数据或业务分析师、数据科学家。</li><li>能力范围：灵活查询、报表制作、数据加工处理、数据分析挖掘、数据建模。</li><li>环境三要素：租户与用户、数据、工具——通过分配所需独立资源环境来赋能业务。</li></ul>
+<div class="qcard sub-item" data-id="q-u-041-001">
+<div class="it-head"><span class="iid">q-u-041-001</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-041-001 · P3</span></div>
+<div class="stem">课件对分析师工作台的目标定位是？</div><div class="opt">A. 替代核心业务系统</div><div class="opt opt-c">B. 输出数据价值、赋能业务发展 ✅</div><div class="opt">C. 承接全行生产运维</div><div class="opt">D. 统一数据存储与备份</div>
+<div class="ansl">答案：<b>B</b>　解析：第3页：分析师工作台定位于输出数据价值、赋能业务发展，面向不同数据消费者提供一系列数据分析工具。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-041-002">
+<div class="it-head"><span class="iid">q-u-041-002</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-041-001 · P3</span></div>
+<div class="stem">分析师工作台面向的数据消费者（服务对象）包括哪些？</div><div class="opt opt-c">A. 日常业务人员 ✅</div><div class="opt opt-c">B. 数据或业务分析师 ✅</div><div class="opt opt-c">C. 数据科学家 ✅</div><div class="opt">D. 外部监管检查人员</div>
+<div class="ansl">答案：<b>A、B、C</b>　解析：第3页：面向不同的数据消费者（日常业务人员、数据或业务分析师、数据科学家）。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-041-003">
+<div class="it-head"><span class="iid">q-u-041-003</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-041-001 · P3</span></div>
+<div class="stem">课件把分析师工作台提供的「环境」概括为哪三要素？</div><div class="opt">A. 机房、网络、电力</div><div class="opt opt-c">B. 租户与用户、数据、工具 ✅</div><div class="opt">C. 开发、测试、生产</div><div class="opt">D. 采集、加工、共享</div>
+<div class="ansl">答案：<b>B</b>　解析：第3页：环境为租户与用户、数据、工具，通过分配所需要的独立资源环境来赋能业务发展。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-041-002">
+<div class="it-head"><span class="iid">kb-u-041-002</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(4)" href="javascript:void(0)">P4↗</a></span></div>
+<div class="kb-def">分析师工作台按使用者能力差异划分三类服务对象，并为每类提供不同深度的工具组合。</div>
+<ul class="kb-pts"><li>报表的查看人员：原始报表数据的使用者，通过 BI 工具在已有数据表上以&quot;拖拉拽&quot;方式实现灵活查询与报表、报告快速制作。</li><li>业务或数据分析师：原始报表无法满足需求，在原始数据、基础数据之上做进一步分析，通过编写 SQL 语句进行查询统计，并用 BI 工具可视化展示。</li><li>数据科学家：灵活使用工作台内各类工具，编写 SQL、Python、R 等常用语言进行数据处理、分析、建模预测，产出较高层次的数据产品。</li><li>功能清单：数据灵活查询、报表制作、数据分析挖掘、机器学习、数据建模等。</li></ul>
+<div class="qcard sub-item" data-id="q-u-041-004">
+<div class="it-head"><span class="iid">q-u-041-004</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-041-002 · P4</span></div>
+<div class="stem">按课件的三类服务对象划分，仅通过 BI 工具在已有数据表上以「拖拉拽」方式实现灵活查询与报表制作的是哪一类？</div><div class="opt opt-c">A. 报表的查看人员 ✅</div><div class="opt">B. 业务或数据分析师</div><div class="opt">C. 数据科学家</div><div class="opt">D. 系统运维人员</div>
+<div class="ansl">答案：<b>A</b>　解析：第4页：报表的查看人员是原始报表数据的使用者，通过 BI 工具在已有的数据表上通过组件化操作，以「拖拉拽」的方式实现灵活查询与报表、报告快速制作。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-041-005">
+<div class="it-head"><span class="iid">q-u-041-005</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-041-002 · P4</span></div>
+<div class="stem">哪一类服务对象需要编写 SQL、Python、R 等语言进行数据处理、分析与建模预测，产出较高层次的数据产品？</div><div class="opt">A. 报表的查看人员</div><div class="opt">B. 业务或数据分析师</div><div class="opt opt-c">C. 数据科学家 ✅</div><div class="opt">D. 数据申请审批人</div>
+<div class="ansl">答案：<b>C</b>　解析：第4页：数据科学家能灵活使用分析师工作台内各类数据分析工具，编写 SQL、Python、R 等常用语言进行数据处理、数据分析、建模预测，产出较高层次的数据产品。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-041-003">
+<div class="it-head"><span class="iid">kb-u-041-003</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(7)" href="javascript:void(0)">P7↗</a></span></div>
+<div class="kb-def">分析师工作台门户按工具使用场景分类编排，划分为数据管理、数据处理中心、报表中心、模型服务中心、数据共享中心五个中心。</div>
+<ul class="kb-pts"><li>数据管理：我的数据、文件管理、下载管理、数据服务管理、SQL 任务管理；可查看租户内数据表与数据申请记录、本地文件上传下载、SQL 任务与报表产品服务管理。</li><li>数据处理中心：数据探索、数据开发、数据编排、数据运维；提供在线 SQL 查看与编写、作业编排与定时调度并支持运维。</li><li>报表中心：灵活分析、数据云表；提供可视化报表制作工具与便捷的 Excel 页面工具。</li><li>模型服务中心：数据建模、模型工厂、智能问答；提供数据建模与开发环境、模型共享能力及大模型 SQL 问答能力。</li><li>数据共享中心：产品中心、文档中心；提供各数据分析成果的管理与发布、共享文档管理。</li></ul>
+<div class="qcard sub-item" data-id="q-u-041-006">
+<div class="it-head"><span class="iid">q-u-041-006</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-041-003 · P7</span></div>
+<div class="stem">分析师工作台门户按工具使用场景划分的五个中心包括哪些？</div><div class="opt opt-c">A. 数据管理、数据处理中心 ✅</div><div class="opt opt-c">B. 报表中心 ✅</div><div class="opt opt-c">C. 模型服务中心 ✅</div><div class="opt opt-c">D. 数据共享中心 ✅</div>
+<div class="ansl">答案：<b>A、B、C、D</b>　解析：第7页：按工具使用场景分类编排，分为数据管理、数据处理中心、报表中心、模型服务中心和数据共享中心。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-041-007">
+<div class="it-head"><span class="iid">q-u-041-007</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-041-003 · P7</span></div>
+<div class="stem">「数据探索、数据开发、数据编排、数据运维」这组工具属于门户的哪个中心？</div><div class="opt">A. 数据管理</div><div class="opt opt-c">B. 数据处理中心 ✅</div><div class="opt">C. 报表中心</div><div class="opt">D. 模型服务中心</div>
+<div class="ansl">答案：<b>B</b>　解析：第7页表格：数据处理中心包含数据探索、数据开发、数据编排、数据运维，提供在线 SQL 查看与编写、作业编排与定时调度及运维支持。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-041-008">
+<div class="it-head"><span class="iid">q-u-041-008</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-041-003 · P7</span></div>
+<div class="stem">「灵活分析、数据云表」属于哪个中心？</div><div class="opt opt-c">A. 报表中心 ✅</div><div class="opt">B. 数据处理中心</div><div class="opt">C. 数据共享中心</div><div class="opt">D. 数据管理</div>
+<div class="ansl">答案：<b>A</b>　解析：第7页表格：报表中心包含灵活分析、数据云表，提供简单的可视化报表制作工具与便捷的 Excel 页面工具。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-041-009">
+<div class="it-head"><span class="iid">q-u-041-009</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-041-003 · P7</span></div>
+<div class="stem">下列哪些属于「数据管理」中心下的工具？</div><div class="opt opt-c">A. 我的数据 ✅</div><div class="opt opt-c">B. 文件管理、下载管理 ✅</div><div class="opt opt-c">C. SQL 任务管理 ✅</div><div class="opt">D. 模型工厂</div>
+<div class="ansl">答案：<b>A、B、C</b>　解析：第7页：数据管理含我的数据、文件管理、下载管理、数据服务管理、SQL 任务管理；模型工厂属于模型服务中心。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-041-004">
+<div class="it-head"><span class="iid">kb-u-041-004</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(13)" href="javascript:void(0)">P13↗</a></span></div>
+<div class="kb-def">数据申请是在数据地图/数据列表中选定数据表后提交的申请流程，需先选择租户，再按系统提示填写申请类型、时间范围与表名规则。</div>
+<ul class="kb-pts"><li>入口：点击&quot;申请&quot;按钮，先在弹窗中选择租户，确认后进入申请表单。</li><li>申请类型：可选择&quot;按表申请&quot;。</li><li>时间范围：对每个数据表都要按提示选择，月报表选择当月 1 号。</li><li>表名规则：选择&quot;是&quot;则按系统规则建表、可在下拉框选择表名；选择&quot;否&quot;则需输入自定义表名并做验证。</li><li>命名限制：自定义表名不可用关键字命名，例如 select。</li></ul>
+<div class="qcard sub-item" data-id="q-u-041-010">
+<div class="it-head"><span class="iid">q-u-041-010</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-041-004 · P13</span></div>
+<div class="stem">在数据申请时，【是否自定义表名】选择「否」，需要满足什么要求？</div><div class="opt">A. 表名可任意填写，无限制</div><div class="opt opt-c">B. 在输入框输入自定义表名并进行验证，且不可用关键字命名（如 select） ✅</div><div class="opt">C. 必须使用中文表名</div><div class="opt">D. 必须由管理员代填</div>
+<div class="ansl">答案：<b>B</b>　解析：第13页：选择否时可在输入框输入自定义的表名进行验证，自定义表名不可用关键字命名，比如 select。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-041-011">
+<div class="it-head"><span class="iid">q-u-041-011</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-041-004 · P13</span></div>
+<div class="stem">数据申请时，若申请的是月报表，时间范围应选择？</div><div class="opt">A. 当年 1 月 1 日</div><div class="opt opt-c">B. 当月 1 号 ✅</div><div class="opt">C. 上月最后一天</div><div class="opt">D. 系统默认值即可</div>
+<div class="ansl">答案：<b>B</b>　解析：第13页：对每个数据表都需要根据提示【选择时间范围】，月报表选择当月 1 号。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-041-012">
+<div class="it-head"><span class="iid">q-u-041-012</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-041-004 · P13</span></div>
+<div class="stem">数据申请的第一步通常是？</div><div class="opt">A. 直接填写申请信息</div><div class="opt opt-c">B. 在弹窗中选择租户 ✅</div><div class="opt">C. 先下载数据</div><div class="opt">D. 先创建数据集</div>
+<div class="ansl">答案：<b>B</b>　解析：第13页：点击「申请」按钮申请数据，先选择租户（如数字资产管理部公司金融团队等），确认后再进入申请表单。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-041-006">
+<div class="it-head"><span class="iid">kb-u-041-006</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(35)" href="javascript:void(0)">P35↗</a></span></div>
+<div class="kb-def">Hive 开发规范从可读性、查询长度、嵌套深度、注释文档四方面约束 SQL 脚本质量。</div>
+<ul class="kb-pts"><li>代码整洁与可读性：使用有意义的变量和表名，避免缩写或模糊名称；每个查询或命令前加注释；保持缩进和排列整齐。</li><li>避免长查询：将复杂查询拆分为多个简单子查询或临时表；单条 SQL 长度不宜超过一屏。</li><li>限制子查询嵌套：SQL 子查询嵌套不宜超过 3 层，以减少查询复杂性。</li><li>注释和文档：脚本中添加必要注释描述功能与重要逻辑；维护文档记录数据库结构、表关系和重要脚本。</li></ul>
+<div class="qcard sub-item" data-id="q-u-041-016">
+<div class="it-head"><span class="iid">q-u-041-016</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-041-006 · P35</span></div>
+<div class="stem">按 Hive 开发规范，SQL 子查询嵌套不宜超过多少层？</div><div class="opt">A. 2 层</div><div class="opt opt-c">B. 3 层 ✅</div><div class="opt">C. 5 层</div><div class="opt">D. 不限层数</div>
+<div class="ansl">答案：<b>B</b>　解析：第35页：限制子查询嵌套——SQL 子查询嵌套不宜超过 3 层，以减少查询的复杂性。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-041-017">
+<div class="it-head"><span class="iid">q-u-041-017</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-041-006 · P35</span></div>
+<div class="stem">Hive 开发规范中「避免长查询」的具体要求是？</div><div class="opt">A. 单条 SQL 不超过 1000 行</div><div class="opt opt-c">B. 单条 SQL 长度不宜超过一屏，复杂查询拆分成多个简单子查询或临时表 ✅</div><div class="opt">C. 单表数据量不超过 100 万行</div><div class="opt">D. 查询时间不超过 1 分钟</div>
+<div class="ansl">答案：<b>B</b>　解析：第35页：避免长查询——尽量将复杂的查询拆分成多个简单的子查询或临时表，避免单个查询过长；单条 SQL 长度不宜超过一屏，以提高可读性。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-041-018">
+<div class="it-head"><span class="iid">q-u-041-018</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-041-006 · P35</span></div>
+<div class="stem">Hive 开发规范包含哪几方面要求？</div><div class="opt opt-c">A. 代码整洁与可读性 ✅</div><div class="opt opt-c">B. 避免长查询 ✅</div><div class="opt opt-c">C. 限制子查询嵌套 ✅</div><div class="opt opt-c">D. 注释和文档 ✅</div>
+<div class="ansl">答案：<b>A、B、C、D</b>　解析：第35页四条规范：代码整洁与可读性、避免长查询、限制子查询嵌套、注释和文档。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<h3 style="margin:16px 0 8px;color:#9a6b00">页拦截审计（确认 L1 是否漏抽）</h3>
+<div class="acard item" data-id="page-19">
+<div class="it-head"><span class="iid">page-19</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(19)" href="javascript:void(0)">P19↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-56">
+<div class="it-head"><span class="iid">page-56</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(56)" href="javascript:void(0)">P56↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-58">
+<div class="it-head"><span class="iid">page-58</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(58)" href="javascript:void(0)">P58↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-66">
+<div class="it-head"><span class="iid">page-66</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(66)" href="javascript:void(0)">P66↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-67">
+<div class="it-head"><span class="iid">page-67</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(67)" href="javascript:void(0)">P67↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-68">
+<div class="it-head"><span class="iid">page-68</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(68)" href="javascript:void(0)">P68↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-92">
+<div class="it-head"><span class="iid">page-92</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(92)" href="javascript:void(0)">P92↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-109">
+<div class="it-head"><span class="iid">page-109</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(109)" href="javascript:void(0)">P109↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<textarea id="exportArea" placeholder="点击「导出结果 JSON」后，此处生成结果；下载文件或复制内容提交到 spotcheck/results/"></textarea>
+</div></div>
+<footer>判定口径：知识点 = 定义/要点与原页一致、无编造（对照左图）；题目 = 答案唯一可判、解析与证据一致；审计页 = 拦截正确。导出文件名建议：spotcheck-u-041-<复核人>-r1.json</footer>
+<script>
+const verdicts = {};
+function setV(btn, v) {
+  const card = btn.closest('[data-id]');
+  const id = card.dataset.id;
+  card.querySelectorAll('.vb').forEach(b => b.className = 'vb ' + (b === btn ? 'sel-' + v : ''));
+  verdicts[id] = {verdict: v, comment: card.querySelector('.comment').value};
+  updateProgress();
+}
+document.addEventListener('input', ev => {
+  if (ev.target.classList.contains('comment')) {
+    const card = ev.target.closest('[data-id]');
+    if (verdicts[card.dataset.id]) verdicts[card.dataset.id].comment = ev.target.value;
+  }
+});
+function updateProgress() {
+  const done = Object.keys(verdicts).length;
+  document.getElementById('pcount').textContent = done + ' / ' + (13);
+}
+function gotoPg(p) {
+  document.getElementById('pg-' + p).scrollIntoView({behavior: 'smooth'});
+  const el = document.getElementById('pg-' + p).querySelector('img');
+  el.style.outline = '3px solid #1a5fb4'; setTimeout(() => el.style.outline = '', 1600);
+}
+function collect() {
+  const reviewer = document.getElementById('reviewer').value.trim();
+  if (!reviewer) { alert('请先填写复核人姓名'); return null; }
+  for (const [id, v] of Object.entries(verdicts)) {
+    if (v.verdict !== 'pass' && !v.comment.trim()) { alert('条目 ' + id + ' 为不通过/存疑，必须填写原因'); return null; }
+  }
+  return {
+    unit_id: 'u-041', spec_version: 'spotcheck-v1.0', reviewer: reviewer,
+    round: 1, mode: 'spotcheck', exported_at: new Date().toISOString(),
+    summary: {items_total: 13,
+              items_judged: Object.keys(verdicts).length,
+              pass: Object.values(verdicts).filter(v => v.verdict === 'pass').length,
+              fail: Object.values(verdicts).filter(v => v.verdict === 'fail').length,
+              uncertain: Object.values(verdicts).filter(v => v.verdict === 'uncertain').length},
+    verdicts: verdicts
+  };
+}
+function exportJson() {
+  const data = collect(); if (!data) return;
+  const txt = JSON.stringify(data, null, 1);
+  document.getElementById('exportArea').value = txt;
+  const blob = new Blob([txt], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'spotcheck-u-041-' + document.getElementById('reviewer').value.trim() + '-r1.json';
+  a.click();
+}
+function copyJson() {
+  const data = collect(); if (!data) return;
+  document.getElementById('exportArea').value = JSON.stringify(data, null, 1);
+  navigator.clipboard.writeText(JSON.stringify(data)).then(() => alert('已复制，可粘贴提交到 spotcheck/results/'));
+}
+</script></body></html>
