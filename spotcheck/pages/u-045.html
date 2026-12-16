@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>u-045 人工抽检</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#222}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e0e3e8;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}
+.pill{background:#eef2f7;border-radius:12px;padding:3px 12px;font-size:12px;color:#555}
+.namebox{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:13px}
+.namebox input{border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;width:120px}
+.btn{border:0;border-radius:7px;padding:7px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.btn-export{background:#1a5fb4;color:#fff} .btn-copy{background:#eef2f7;color:#333}
+.layout{display:flex;gap:0;align-items:flex-start}
+.viewer{flex:0 0 55%;max-width:55%;padding:14px 18px;overflow:visible}
+.pgwrap{margin-bottom:18px} .pgwrap img{width:100%;border:1px solid #d6dade;border-radius:8px;display:block;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pglabel{font-weight:700;color:#1a5fb4;margin-bottom:4px;font-size:14px}
+.items{flex:1;padding:14px 18px;min-width:0}
+.item,.sub-item{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.sub-item{background:#fafcfd;margin:10px 0 4px;border-left:3px solid #cdd8e6}
+.it-head{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.iid{font-family:monospace;font-weight:700;color:#1a5fb4;font-size:13px}
+.tag{background:#eef2f7;color:#555;border-radius:10px;padding:1px 9px;font-size:12px}
+.it-src{color:#999;font-size:12px;margin-left:auto}
+.plink{color:#1a5fb4;cursor:pointer;text-decoration:underline}
+.kb-def{font-size:13px;margin:4px 0} .kb-pts{font-size:13px;padding-left:18px;margin:4px 0;line-height:1.6}
+.stem{font-size:14px;margin:4px 0} .opt{font-size:13px;padding:3px 8px;margin:2px 0;border-radius:5px}
+.opt-c{background:#e8f7ee;color:#1a7f4b;font-weight:600}
+.ansl{font-size:12px;color:#555;margin-top:4px;line-height:1.5}
+.verdict{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.vb{border:1.5px solid #c8cdd6;background:#fff;border-radius:7px;padding:5px 14px;cursor:pointer;font-size:13px;font-weight:600;color:#666}
+.vb.sel-pass{background:#1a7f4b;color:#fff;border-color:#1a7f4b}
+.vb.sel-fail{background:#b3261e;color:#fff;border-color:#b3261e}
+.vb.sel-uncertain{background:#b8860b;color:#fff;border-color:#b8860b}
+.comment{flex:1;min-width:160px;border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;font-size:12px}
+.progress{position:sticky;top:52px;z-index:19;background:#eef2f7;padding:6px 18px;font-size:13px}
+.item-done .it-head{} .ok-count{color:#1a7f4b;font-weight:700}
+.acard{border-left:3px solid #b8860b}
+footer{padding:10px 18px;color:#888;font-size:12px}
+#exportArea{width:100%;height:110px;font-family:monospace;font-size:11px;margin-top:8px}
+</style></head><body>
+<header><h1>u-045 人工抽检</h1>
+<span class="pill">样本：知识点 5/23 · 题目 10 · 拦截审计 4 页</span>
+<span class="pill">规范 spotcheck-v1.0</span>
+<div class="namebox">复核人 <input id="reviewer" placeholder="姓名（导出前必填）">
+<button class="btn btn-export" onclick="exportJson()">导出结果 JSON</button>
+<button class="btn btn-copy" onclick="copyJson()">复制到剪贴板</button></div></header>
+<div class="progress" id="progress">抽检进度：<span class="ok-count" id="pcount">0 / 9</span>（知识点+拦截页已判定；题目随所属知识点一并判定，亦可单独改判）</div>
+<div class="layout">
+<div class="viewer"><div class="pgwrap" id="pg-10"><div class="pglabel">P10</div><img loading="lazy" src="../pages_img/u-045/p010.jpg" alt="P10"></div>
+<div class="pgwrap" id="pg-20"><div class="pglabel">P20</div><img loading="lazy" src="../pages_img/u-045/p020.jpg" alt="P20"></div>
+<div class="pgwrap" id="pg-23"><div class="pglabel">P23</div><img loading="lazy" src="../pages_img/u-045/p023.jpg" alt="P23"></div>
+<div class="pgwrap" id="pg-29"><div class="pglabel">P29</div><img loading="lazy" src="../pages_img/u-045/p029.jpg" alt="P29"></div>
+<div class="pgwrap" id="pg-41"><div class="pglabel">P41</div><img loading="lazy" src="../pages_img/u-045/p041.jpg" alt="P41"></div>
+<div class="pgwrap" id="pg-47"><div class="pglabel">P47</div><img loading="lazy" src="../pages_img/u-045/p047.jpg" alt="P47"></div>
+<div class="pgwrap" id="pg-48"><div class="pglabel">P48</div><img loading="lazy" src="../pages_img/u-045/p048.jpg" alt="P48"></div>
+<div class="pgwrap" id="pg-54"><div class="pglabel">P54</div><img loading="lazy" src="../pages_img/u-045/p054.jpg" alt="P54"></div>
+<div class="pgwrap" id="pg-55"><div class="pglabel">P55</div><img loading="lazy" src="../pages_img/u-045/p055.jpg" alt="P55"></div>
+<div class="pgwrap" id="pg-58"><div class="pglabel">P58</div><img loading="lazy" src="../pages_img/u-045/p058.jpg" alt="P58"></div></div>
+<div class="items">
+<div class="kcard item" data-id="kb-u-045-004">
+<div class="it-head"><span class="iid">kb-u-045-004</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(10)" href="javascript:void(0)">P10↗</a></span></div>
+<div class="kb-def">基础设施规划总体思路为&quot;规划 5 年、看 3 年、1 年迭代&quot;：5 年业务预测滚动更新对齐布局，年度预测对齐预算和供应链风险管理，按季度预测对齐采购和备货。</div>
+<ul class="kb-pts"><li>提前 5~10 年：储备土地、电力等资源（土地、电力/能耗配额获取、建筑外壳）。</li><li>提前 1.5~2 年：业务部门提供需求，基础设施部门转化为机柜数和 IT 功率数；机电交付先于业务需求 0.5 年。</li><li>提前 1~3 月：按模块交付。</li><li>提前 0.5 年：业务储备机房资源。</li><li>交付策略：资源获取周期长，统一规划前置建设；机电按需敏捷流水线交付。</li></ul>
+<div class="qcard sub-item" data-id="q-u-045-008">
+<div class="it-head"><span class="iid">q-u-045-008</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-045-004 · P10</span></div>
+<div class="stem">课件提出的基础设施规划总体思路是什么？</div><div class="opt">A. 规划 3 年、看 1 年、半年迭代</div><div class="opt opt-c">B. 规划 5 年、看 3 年、1 年迭代 ✅</div><div class="opt">C. 规划 10 年、看 5 年、3 年迭代</div><div class="opt">D. 按年度预算逐年规划</div>
+<div class="ansl">答案：<b>B</b>　解析：第10页标题下明确：基础设施规划总体思路为「规划5年、看3年、1年迭代」。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-045-009">
+<div class="it-head"><span class="iid">q-u-045-009</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-045-004 · P10</span></div>
+<div class="stem">按课件的时间轴，储备土地、电力等资源需要提前多久？</div><div class="opt">A. 提前 0.5 年</div><div class="opt">B. 提前 1~3 个月</div><div class="opt opt-c">C. 提前 5~10 年 ✅</div><div class="opt">D. 提前 1.5~2 年</div>
+<div class="ansl">答案：<b>C</b>　解析：第10页时间轴：提前 5~10 年储备土地、电力等资源；提前 1.5~2 年为业务需求转化为机柜数与 IT 功率数；提前 1~3 月按模块交付；提前 0.5 年业务储备机房资源。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-045-007">
+<div class="it-head"><span class="iid">kb-u-045-007</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(20)" href="javascript:void(0)">P20↗</a></span></div>
+<div class="kb-def">云原生是一种利用云计算技术构建和运行应用程序的方法，强调在云环境中设计、开发和部署应用，以充分利用云计算的弹性、可扩展性和自动化特性。</div>
+<ul class="kb-pts"><li>核心四要素：微服务架构、容器化部署、动态编排、持续交付。</li><li>目标：提升业务敏捷性、降低运维成本。</li><li>我行方向：&quot;十五五&quot;期间构建基于容器化应用的云原生架构体系，加快应用系统容器化部署，实现应用与算力的弹性伸缩，提升资源弹性供给。</li></ul>
+<div class="qcard sub-item" data-id="q-u-045-014">
+<div class="it-head"><span class="iid">q-u-045-014</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-045-007 · P20</span></div>
+<div class="stem">课件对云原生核心构成的表述包括哪些？</div><div class="opt opt-c">A. 微服务架构 ✅</div><div class="opt opt-c">B. 容器化部署 ✅</div><div class="opt opt-c">C. 动态编排 ✅</div><div class="opt opt-c">D. 持续交付 ✅</div>
+<div class="ansl">答案：<b>A、B、C、D</b>　解析：第20页：云原生核心包括微服务架构、容器化部署、动态编排和持续交付，旨在提升业务敏捷性、降低运维成本。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-045-015">
+<div class="it-head"><span class="iid">q-u-045-015</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-045-007 · P20</span></div>
+<div class="stem">云原生强调在云环境中设计、开发和部署应用，以充分利用云计算的弹性、可扩展性和自动化特性。</div>
+<div class="ansl">答案：<b>正确</b>　解析：第20页给出了这一定义原文，并指出其目的是充分利用云的弹性、可扩展性和自动化特性。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-045-009">
+<div class="it-head"><span class="iid">kb-u-045-009</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(23)" href="javascript:void(0)">P23↗</a></span></div>
+<div class="kb-def">IaaS（基础设施即服务）通过对底层硬件的虚拟化技术，形成池化的计算、存储、网络资源，经 IaaS 管理平台统一提供给用户使用。</div>
+<ul class="kb-pts"><li>三个资源维度：计算资源、存储资源、网络资源，池化后统一供给。</li><li>云平台 = 全域资源池 + 高阶服务（高阶 DB、容器平台、智能算力等）+ 完整云运营。</li><li>云运营能力：多租户、自助申请、权限管理、弹性伸缩、计量计费、监控管理。</li><li>关键结论：虚拟化只是云计算平台的底层基础组件之一，不等于云平台。</li><li>现状：总行云暂未启用多租户、计量计费功能，但通过监控工具对资源使用情况进行监控，不断提升资源利用率。</li></ul>
+<div class="qcard sub-item" data-id="q-u-045-018">
+<div class="it-head"><span class="iid">q-u-045-018</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-045-009 · P23</span></div>
+<div class="stem">课件对 IaaS（基础设施即服务）的定义是？</div><div class="opt opt-c">A. 通过虚拟化技术形成池化的计算、存储、网络资源，经 IaaS 管理平台统一提供给用户使用 ✅</div><div class="opt">B. 直接向用户交付可运行的应用软件</div><div class="opt">C. 提供应用开发与运行环境及中间件</div><div class="opt">D. 仅提供物理服务器租用</div>
+<div class="ansl">答案：<b>A</b>　解析：第23页：IaaS 技术是通过对底层硬件的虚拟化技术，形成池化的硬件资源（计算资源、存储资源、网络资源），通过 IaaS 管理平台的管理统一提供给用户使用。B、C 分别偏 SaaS 与 PaaS。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-045-019">
+<div class="it-head"><span class="iid">q-u-045-019</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-045-009 · P23</span></div>
+<div class="stem">课件认为做了硬件虚拟化就等于建成了云平台。</div>
+<div class="ansl">答案：<b>错误</b>　解析：第23页：云平台与普通虚拟化平台的区别在于云平台包含全域资源池、高阶 DB/容器平台/智能算力等新服务以及完整云运营（多租户、自助申请、权限管理、弹性伸缩、计量计费、监控管理），虚拟化只是云计算平台的底层基础组件之一。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-045-017">
+<div class="it-head"><span class="iid">kb-u-045-017</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(47)" href="javascript:void(0)">P47↗</a></span></div>
+<div class="kb-def">分行云业务区域划分为云内网区、云 DMZ 区、非云化区（内网及 DMZ）三大部分。</div>
+<ul class="kb-pts"><li>云内网区：含管理区、网络服务区、业务区（内网 IaaS、内网 PaaS）。</li><li>云 DMZ 区：承载对外发布类业务（分行互联网 DMZ）。</li><li>非云化区（内网及 DMZ）：保留传统网络，承载外设、集中式存储、备份、安全设备等未云化资源。</li><li>两地部署：内蒙古自建（生产）、合肥灾备；合肥云内网区架构与生产一致，DMZ 区为生产双接入。</li></ul>
+<div class="qcard sub-item" data-id="q-u-045-034">
+<div class="it-head"><span class="iid">q-u-045-034</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-045-017 · P47</span></div>
+<div class="stem">分行云业务区域包括哪几大部分？</div><div class="opt opt-c">A. 云内网区 ✅</div><div class="opt opt-c">B. 云 DMZ 区 ✅</div><div class="opt opt-c">C. 非云化区（内网及 DMZ） ✅</div><div class="opt">D. 境外接入区</div>
+<div class="ansl">答案：<b>A、B、C</b>　解析：第47页：分行云业务区域包括云内网区、云 DMZ 区、非云化区（内网及 DMZ）等三大组成部分。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-045-035">
+<div class="it-head"><span class="iid">q-u-045-035</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-045-017 · P47</span></div>
+<div class="stem">分行云的非云化区主要承载什么？</div><div class="opt">A. 内网 IaaS 与内网 PaaS 资源</div><div class="opt opt-c">B. 传统网络下的外设、集中式存储、备份、安全设备等未云化资源 ✅</div><div class="opt">C. 互联网 DMZ 的对外发布业务</div><div class="opt">D. 全行统一的管理区</div>
+<div class="ansl">答案：<b>B</b>　解析：第47页：非云化区含传统网络-内网（外设、集中式存储、备份、安全设备等）与传统网络-互联网 DMZ（外设、安全设备）；内网 IaaS/PaaS 属云内网区。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-045-020">
+<div class="it-head"><span class="iid">kb-u-045-020</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(54)" href="javascript:void(0)">P54↗</a> <a class="plink" onclick="gotoPg(55)" href="javascript:void(0)">P55↗</a></span></div>
+<div class="kb-def">集团云是根据云平台建设规划，基于我行自有机房自主建设、自主运维，主要服务于各综合经营公司的云基础设施。</div>
+<ul class="kb-pts"><li>服务对象：14 家综合经营公司，各公司作为独立租户存在。</li><li>租户方式：订阅服务，使用总行统一建设的计算、存储、网络及其它服务资源，拥有相对隔离的资源和独立的管理权限。</li><li>业务区域仅两大类：云内网\DMZ 区、非云化区（内网及 DMZ）。</li><li>与分行云的区域差异：分行云为三类（云内网区、云 DMZ 区、非云化区），集团云把云内网与 DMZ 合并为一类，共两类。</li></ul>
+<div class="qcard sub-item" data-id="q-u-045-040">
+<div class="it-head"><span class="iid">q-u-045-040</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-045-020 · P54</span></div>
+<div class="stem">集团云主要服务于哪类机构，目前服务多少家？</div><div class="opt">A. 境内分行，37 家</div><div class="opt opt-c">B. 各综合经营公司，14 家 ✅</div><div class="opt">C. 境外分支机构，20 家</div><div class="opt">D. 总行各部门，不限数量</div>
+<div class="ansl">答案：<b>B</b>　解析：第54页：集团云主要服务于各综合经营公司的云基础设施，目前服务于 14 家综合经营公司，各公司作为独立租户存在。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-045-041">
+<div class="it-head"><span class="iid">q-u-045-041</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-045-020 · P55</span></div>
+<div class="stem">集团云业务区域规划包括哪两大部分？</div><div class="opt">A. 云内网区、云 DMZ 区</div><div class="opt opt-c">B. 云内网\DMZ 区、非云化区（内网及 DMZ） ✅</div><div class="opt">C. 云内网区、非云化区、境外区</div><div class="opt">D. 生产区、灾备区、测试区</div>
+<div class="ansl">答案：<b>B</b>　解析：第55页：集团云业务区域包括云内网\DMZ 区、非云化区（内网及 DMZ）等两大部分，与分行云的三类划分不同。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<h3 style="margin:16px 0 8px;color:#9a6b00">页拦截审计（确认 L1 是否漏抽）</h3>
+<div class="acard item" data-id="page-29">
+<div class="it-head"><span class="iid">page-29</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(29)" href="javascript:void(0)">P29↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-41">
+<div class="it-head"><span class="iid">page-41</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(41)" href="javascript:void(0)">P41↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-48">
+<div class="it-head"><span class="iid">page-48</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(48)" href="javascript:void(0)">P48↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-58">
+<div class="it-head"><span class="iid">page-58</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(58)" href="javascript:void(0)">P58↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<textarea id="exportArea" placeholder="点击「导出结果 JSON」后，此处生成结果；下载文件或复制内容提交到 spotcheck/results/"></textarea>
+</div></div>
+<footer>判定口径：知识点 = 定义/要点与原页一致、无编造（对照左图）；题目 = 答案唯一可判、解析与证据一致；审计页 = 拦截正确。导出文件名建议：spotcheck-u-045-<复核人>-r1.json</footer>
+<script>
+const verdicts = {};
+function setV(btn, v) {
+  const card = btn.closest('[data-id]');
+  const id = card.dataset.id;
+  card.querySelectorAll('.vb').forEach(b => b.className = 'vb ' + (b === btn ? 'sel-' + v : ''));
+  verdicts[id] = {verdict: v, comment: card.querySelector('.comment').value};
+  updateProgress();
+}
+document.addEventListener('input', ev => {
+  if (ev.target.classList.contains('comment')) {
+    const card = ev.target.closest('[data-id]');
+    if (verdicts[card.dataset.id]) verdicts[card.dataset.id].comment = ev.target.value;
+  }
+});
+function updateProgress() {
+  const done = Object.keys(verdicts).length;
+  document.getElementById('pcount').textContent = done + ' / ' + (9);
+}
+function gotoPg(p) {
+  document.getElementById('pg-' + p).scrollIntoView({behavior: 'smooth'});
+  const el = document.getElementById('pg-' + p).querySelector('img');
+  el.style.outline = '3px solid #1a5fb4'; setTimeout(() => el.style.outline = '', 1600);
+}
+function collect() {
+  const reviewer = document.getElementById('reviewer').value.trim();
+  if (!reviewer) { alert('请先填写复核人姓名'); return null; }
+  for (const [id, v] of Object.entries(verdicts)) {
+    if (v.verdict !== 'pass' && !v.comment.trim()) { alert('条目 ' + id + ' 为不通过/存疑，必须填写原因'); return null; }
+  }
+  return {
+    unit_id: 'u-045', spec_version: 'spotcheck-v1.0', reviewer: reviewer,
+    round: 1, mode: 'spotcheck', exported_at: new Date().toISOString(),
+    summary: {items_total: 9,
+              items_judged: Object.keys(verdicts).length,
+              pass: Object.values(verdicts).filter(v => v.verdict === 'pass').length,
+              fail: Object.values(verdicts).filter(v => v.verdict === 'fail').length,
+              uncertain: Object.values(verdicts).filter(v => v.verdict === 'uncertain').length},
+    verdicts: verdicts
+  };
+}
+function exportJson() {
+  const data = collect(); if (!data) return;
+  const txt = JSON.stringify(data, null, 1);
+  document.getElementById('exportArea').value = txt;
+  const blob = new Blob([txt], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'spotcheck-u-045-' + document.getElementById('reviewer').value.trim() + '-r1.json';
+  a.click();
+}
+function copyJson() {
+  const data = collect(); if (!data) return;
+  document.getElementById('exportArea').value = JSON.stringify(data, null, 1);
+  navigator.clipboard.writeText(JSON.stringify(data)).then(() => alert('已复制，可粘贴提交到 spotcheck/results/'));
+}
+</script></body></html>
