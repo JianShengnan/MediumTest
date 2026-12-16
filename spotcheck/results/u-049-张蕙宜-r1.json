@@ -1,0 +1,109 @@
+{
+ "unit_id": "u-049",
+ "spec_version": "spotcheck-v1.0",
+ "reviewer": "张蕙宜",
+ "round": 1,
+ "mode": "spotcheck",
+ "exported_at": "2026-12-16T06:09:57.888Z",
+ "summary": {
+  "items_total": 23,
+  "items_judged": 23,
+  "pass": 23,
+  "fail": 0,
+  "uncertain": 0
+ },
+ "verdicts": {
+  "kb-u-049-001": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "kb-u-049-002": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "kb-u-049-003": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "kb-u-049-004": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "kb-u-049-005": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-049-001": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-049-002": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-049-003": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-049-004": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-049-005": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-049-006": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-049-007": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-049-008": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-049-009": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-049-010": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-049-011": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-049-012": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-049-013": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-049-014": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "page-22": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "page-29": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "page-37": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "page-44": {
+   "verdict": "pass",
+   "comment": ""
+  }
+ }
+}
