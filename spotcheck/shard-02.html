@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>shard-02 抽检列表 · 7 单元汇总</title>
+<style>
+:root { --ink:#1f2430; --sub:#6b7280; --line:#e5e7eb; --red:#9e1f2e; --bg:#faf7f2; --card:#ffffff; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--bg); }
+.wrap { max-width:1080px; margin:0 auto; padding:32px 20px 64px; }
+header h1 { margin:0 0 6px; font-size:26px; letter-spacing:1px; }
+header .sub { color:var(--sub); font-size:13px; margin-bottom:4px; }
+.rule { height:3px; background:var(--red); width:96px; margin:14px 0 22px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:28px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+.card .n { font-size:24px; font-weight:700; color:var(--red); }
+.card .t { font-size:12px; color:var(--sub); margin-top:2px; }
+.unit { background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:26px; overflow:hidden; }
+.unit > h2 { margin:0; padding:16px 20px; font-size:17px; background:linear-gradient(90deg,#fdf3f3,#fff); border-bottom:1px solid var(--line); }
+.unit > h2 .uid { color:var(--red); margin-right:10px; }
+.unit > h2 .meta { font-size:12px; color:var(--sub); font-weight:400; margin-left:12px; }
+.stats { display:flex; flex-wrap:wrap; gap:0; border-bottom:1px solid var(--line); }
+.stats div { flex:1 1 110px; padding:10px 16px; font-size:12px; color:var(--sub); border-right:1px solid var(--line); }
+.stats b { display:block; font-size:16px; color:var(--ink); margin-bottom:2px; }
+.stats b.red { color:var(--red); }
+section { padding:14px 20px 6px; }
+section h3 { margin:4px 0 10px; font-size:14px; color:var(--red); }
+ul { list-style:none; margin:0 0 12px; padding:0; }
+li { padding:7px 0 7px 18px; border-bottom:1px dashed var(--line); font-size:13px; position:relative; }
+li:before { content:""; position:absolute; left:2px; top:14px; width:6px; height:6px; border-radius:50%; background:var(--red); }
+li .id { font-family:Menlo,monospace; font-size:12px; color:var(--sub); margin-right:8px; }
+li .pg { color:var(--sub); font-size:12px; margin-left:6px; }
+.tag { display:inline-block; font-size:11px; padding:1px 8px; border-radius:99px; margin-left:8px; }
+.tag.single { background:#e8f0fe; color:#1a56db; }
+.tag.multi { background:#fef3e2; color:#b45309; }
+.tag.judge { background:#e7f6ec; color:#15803d; }
+.foot { color:var(--sub); font-size:12px; line-height:1.7; }
+details summary { cursor:pointer; font-size:13px; color:var(--sub); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>shard-02 · 抽检列表汇总</h1>
+<div class="sub">中银研修课件知识点抽取与客观题生成 · 图像型 PDF（VLM 逐页判定）· 7 个单元全部完成并推送</div>
+<div class="sub">抽样规则：确定性抽样（seed=unit_id），交叉复核双方使用同一份样本 · 抽检明细页在各单元分支 spotcheck/pages/&lt;uid&gt;.html</div>
+<div class="rule"></div>
+</header>
+<div class="cards">
+<div class="card"><div class="n">7</div><div class="t">完成单元</div></div>
+<div class="card"><div class="n">545</div><div class="t">PDF 总页数</div></div>
+<div class="card"><div class="n">460</div><div class="t">keep 页（准入）</div></div>
+<div class="card"><div class="n">234</div><div class="t">知识点</div></div>
+<div class="card"><div class="n">214</div><div class="t">客观题</div></div>
+</div>
+
+<div class="unit">
+<h2><span class="uid">u-015</span>22-新增-技术平台应用（中级）
+<span class="meta">初级 · 分支 shard-02/u-015 @ 923af67</span></h2>
+<div class="stats">
+<div><b>98</b>PDF 页数</div>
+<div><b class="red">75</b>keep 页（76.5%）</div>
+<div><b>23</b>reject 页</div>
+<div><b>34</b>知识点</div>
+<div><b>31</b>题目 18/12/1</div>
+<div><b>7/34</b>抽检知识点</div>
+<div><b>6</b>抽检题目</div>
+<div><b>3/23</b>拦截审计页</div>
+</div>
+<section>
+<h3>知识点抽检样本（7 条）</h3>
+<ul><li><span class="id">kb-u-015-013</span>幂等在行内应用必要性与幂等组件<span class="pg">（24、26）</span></li><li><span class="id">kb-u-015-014</span>幂等组件主要功能<span class="pg">（27）</span></li><li><span class="id">kb-u-015-017</span>幂等使用总体要求与约束<span class="pg">（33、34）</span></li><li><span class="id">kb-u-015-019</span>分布式架构微服务性能调优策略及原则<span class="pg">（38）</span></li><li><span class="id">kb-u-015-026</span>瀚海平台定位与技术栈<span class="pg">（64、28）</span></li><li><span class="id">kb-u-015-030</span>DevOps与信创低代码能力<span class="pg">（74、84）</span></li><li><span class="id">kb-u-015-033</span>鸿蒙系统与应用适配策略<span class="pg">（87、88）</span></li></ul>
+<h3>题目抽检样本（6 题）</h3>
+<ul><li><span class="id">q-u-015-012</span><span class="tag single">单选</span>鸿鹄幂等组件实现服务请求幂等的机制是（）。<span class="pg">答案：A · P26</span></li><li><span class="id">q-u-015-017</span><span class="tag multi">多选</span>分布式架构微服务性能调优原则包括（）。<span class="pg">答案：A、B、C · P38</span></li><li><span class="id">q-u-015-024</span><span class="tag multi">多选</span>瀚海平台的技术栈包括（）。<span class="pg">答案：A、B、C、D、E、F · P64</span></li><li><span class="id">q-u-015-027</span><span class="tag single">单选</span>瀚海平台针对H5/Web、Android、iOS应用分别提供的构建插件是（）。<span class="pg">答案：A · P74</span></li><li><span class="id">q-u-015-030</span><span class="tag single">单选</span>鸿蒙系统（HarmonyOS）采用的架构是（）。<span class="pg">答案：A · P87</span></li><li><span class="id">q-u-015-031</span><span class="tag multi">多选</span>鸿蒙应用适配策略包括（）。<span class="pg">答案：A、B、C · P88</span></li></ul>
+<h3>页拦截审计样本（3/23 个 reject 页）</h3>
+<ul><li>审计页：<span class="pg">P32、P62、P67（抽样覆盖 reject 页面，核对拦截理由与页图一致性）</span></li></ul>
+<details><summary>来源 PDF</summary><div class="foot">pdfs/初级/22-新增-技术平台应用（中级）.pdf</div></details>
+</section>
+</div>
+<div class="unit">
+<h2><span class="uid">u-023</span>27-安全需求分析及安全方案设计
+<span class="meta">初级 · 分支 shard-02/u-023 @ b7a940d</span></h2>
+<div class="stats">
+<div><b>25</b>PDF 页数</div>
+<div><b class="red">20</b>keep 页（80.0%）</div>
+<div><b>5</b>reject 页</div>
+<div><b>24</b>知识点</div>
+<div><b>23</b>题目 10/7/6</div>
+<div><b>5/24</b>抽检知识点</div>
+<div><b>6</b>抽检题目</div>
+<div><b>3/5</b>拦截审计页</div>
+</div>
+<section>
+<h3>知识点抽检样本（5 条）</h3>
+<ul><li><span class="id">kb-u-023-003</span>安全缺陷修复成本随阶段递增<span class="pg">（4）</span></li><li><span class="id">kb-u-023-007</span>DevSecOps三阶段安全活动<span class="pg">（6）</span></li><li><span class="id">kb-u-023-014</span>安全需求分析工具<span class="pg">（12）</span></li><li><span class="id">kb-u-023-015</span>安全架构指导原则（一）<span class="pg">（13）</span></li><li><span class="id">kb-u-023-022</span>案例经验：非功能安全约束识别<span class="pg">（20）</span></li></ul>
+<h3>题目抽检样本（6 题）</h3>
+<ul><li><span class="id">q-u-023-003</span><span class="tag single">单选</span>安全缺陷在发布上线后才被发现并修复，其相对修复成本约为编码阶段的（）。<span class="pg">答案：A · P4</span></li><li><span class="id">q-u-023-004</span><span class="tag judge">判断</span>安全左移的核心依据之一是缺陷修复成本随发现阶段后移而上升。<span class="pg">答案：正确 · P4</span></li><li><span class="id">q-u-023-006</span><span class="tag single">单选</span>DevSecOps中&quot;威胁建模、静态检测、开源扫描、渗透测试&quot;属于哪一阶段的安全活动？<span class="pg">答案：A · P6</span></li><li><span class="id">q-u-023-012</span><span class="tag single">单选</span>规定&quot;密钥及数字证书由密码服务组件统一档案管理，系统仅存标识值&quot;的原则是（）。<span class="pg">答案：A · P13</span></li><li><span class="id">q-u-023-013</span><span class="tag multi">多选</span>属于&quot;数据安全&quot;子类的安全架构指导原则有（）。<span class="pg">答案：A、B、C · P13</span></li><li><span class="id">q-u-023-020</span><span class="tag judge">判断</span>只要功能需求实现完整，非功能安全约束可以在方案设计阶段省略。<span class="pg">答案：错误 · P20</span></li></ul>
+<h3>页拦截审计样本（3/5 个 reject 页）</h3>
+<ul><li>审计页：<span class="pg">P1、P2、P8（抽样覆盖 reject 页面，核对拦截理由与页图一致性）</span></li></ul>
+<details><summary>来源 PDF</summary><div class="foot">pdfs/初级/27-安全需求分析及安全方案设计.pdf</div></details>
+</section>
+</div>
+<div class="unit">
+<h2><span class="uid">u-036</span>32-新增-基础设施运维管理-第3部分-机房配电制冷基础设施设备
+<span class="meta">初级 · 分支 shard-02/u-036 @ 0b46f51</span></h2>
+<div class="stats">
+<div><b>43</b>PDF 页数</div>
+<div><b class="red">35</b>keep 页（81.4%）</div>
+<div><b>8</b>reject 页</div>
+<div><b>31</b>知识点</div>
+<div><b>29</b>题目 15/9/5</div>
+<div><b>7/31</b>抽检知识点</div>
+<div><b>6</b>抽检题目</div>
+<div><b>3/8</b>拦截审计页</div>
+</div>
+<section>
+<h3>知识点抽检样本（7 条）</h3>
+<ul><li><span class="id">kb-u-036-003</span>机房供电系统组成<span class="pg">（7）</span></li><li><span class="id">kb-u-036-004</span>UPS主机散热与负载关注要点<span class="pg">（8）</span></li><li><span class="id">kb-u-036-005</span>UPS主机承担负载能力与功率因数<span class="pg">（9）</span></li><li><span class="id">kb-u-036-007</span>蓄电池监控与核对性放电测试<span class="pg">（11）</span></li><li><span class="id">kb-u-036-009</span>机房内线系统运维要点<span class="pg">（13）</span></li><li><span class="id">kb-u-036-022</span>供配电系统节能：AC到DC的变革<span class="pg">（31）</span></li><li><span class="id">kb-u-036-026</span>制冷系统节能核心方向与技术路线<span class="pg">（36）</span></li></ul>
+<h3>题目抽检样本（6 题）</h3>
+<ul><li><span class="id">q-u-036-001</span><span class="tag multi">多选</span>机房供电系统包括（）。<span class="pg">答案：A、B、C、D · P7</span></li><li><span class="id">q-u-036-004</span><span class="tag single">单选</span>一般情况下，UPS负载率在多少以内被认为是安全的？<span class="pg">答案：A · P9</span></li><li><span class="id">q-u-036-005</span><span class="tag judge">判断</span>定期核对性放电测试可发现仅靠电压电流参数监控无法发现的电池容量问题。<span class="pg">答案：正确 · P11</span></li><li><span class="id">q-u-036-008</span><span class="tag single">单选</span>机房内双电源设备接入PDU的正确做法是（）。<span class="pg">答案：A · P13</span></li><li><span class="id">q-u-036-020</span><span class="tag single">单选</span>传统2N供电架构的电流转换链路是（）。<span class="pg">答案：A · P31</span></li><li><span class="id">q-u-036-021</span><span class="tag single">单选</span>供配电系统节能的核心变革方向是（）。<span class="pg">答案：A · P31</span></li></ul>
+<h3>页拦截审计样本（3/8 个 reject 页）</h3>
+<ul><li>审计页：<span class="pg">P3、P14、P28（抽样覆盖 reject 页面，核对拦截理由与页图一致性）</span></li></ul>
+<details><summary>来源 PDF</summary><div class="foot">pdfs/初级/32-新增-基础设施运维管理-第3部分-机房配电制冷基础设施设备.pdf</div></details>
+</section>
+</div>
+<div class="unit">
+<h2><span class="uid">u-043</span>5-人工智能202611
+<span class="meta">初级 · 分支 shard-02/u-043 @ ed8774f</span></h2>
+<div class="stats">
+<div><b>66</b>PDF 页数</div>
+<div><b class="red">46</b>keep 页（69.7%）</div>
+<div><b>20</b>reject 页</div>
+<div><b>36</b>知识点</div>
+<div><b>30</b>题目 15/12/3</div>
+<div><b>8/36</b>抽检知识点</div>
+<div><b>7</b>抽检题目</div>
+<div><b>3/20</b>拦截审计页</div>
+</div>
+<section>
+<h3>知识点抽检样本（8 条）</h3>
+<ul><li><span class="id">kb-u-043-001</span>人工智能成为国家战略<span class="pg">（3）</span></li><li><span class="id">kb-u-043-003</span>人工智能技术发展三次浪潮<span class="pg">（5）</span></li><li><span class="id">kb-u-043-005</span>人工智能/机器学习/神经网络/深度学习层次关系<span class="pg">（7）</span></li><li><span class="id">kb-u-043-009</span>智能体成为新范式<span class="pg">（11）</span></li><li><span class="id">kb-u-043-017</span>两款机制保障<span class="pg">（20）</span></li><li><span class="id">kb-u-043-023</span>AI应用风险管控<span class="pg">（26）</span></li><li><span class="id">kb-u-043-032</span>参考文档位置与Lost in the Middle<span class="pg">（54）</span></li><li><span class="id">kb-u-043-034</span>重排序<span class="pg">（56）</span></li></ul>
+<h3>题目抽检样本（7 题）</h3>
+<ul><li><span class="id">q-u-043-002</span><span class="tag single">单选</span>人工智能、机器学习、神经网络、深度学习的包含关系正确的是（）。<span class="pg">答案：A · P7</span></li><li><span class="id">q-u-043-006</span><span class="tag single">单选</span>智能体（Agent）相对于传统对话AI的核心特征是（）。<span class="pg">答案：A · P11</span></li><li><span class="id">q-u-043-009</span><span class="tag single">单选</span>&quot;326&quot;人工智能体系中的&quot;2&quot;指的是（）。<span class="pg">答案：A · P20</span></li><li><span class="id">q-u-043-016</span><span class="tag multi">多选</span>AI应用风险管控包括（）。<span class="pg">答案：A、B、C、D · P26</span></li><li><span class="id">q-u-043-017</span><span class="tag judge">判断</span>可将含敏感信息的业务数据未经脱敏直接输入公网大模型以提升效率。<span class="pg">答案：错误 · P26</span></li><li><span class="id">q-u-043-025</span><span class="tag judge">判断</span>根据Lost in the Middle研究，模型对文本中间位置的信息利用率最高。<span class="pg">答案：错误 · P54</span></li><li><span class="id">q-u-043-027</span><span class="tag single">单选</span>重排序技术主要解决的问题是（）。<span class="pg">答案：A · P56</span></li></ul>
+<h3>页拦截审计样本（3/20 个 reject 页）</h3>
+<ul><li>审计页：<span class="pg">P32、P41、P44（抽样覆盖 reject 页面，核对拦截理由与页图一致性）</span></li></ul>
+<details><summary>来源 PDF</summary><div class="foot">pdfs/初级/5-人工智能202611.pdf</div></details>
+</section>
+</div>
+<div class="unit">
+<h2><span class="uid">u-053</span>35-业务需求分析设计
+<span class="meta">中级 · 分支 shard-02/u-053 @ b7636e5</span></h2>
+<div class="stats">
+<div><b>55</b>PDF 页数</div>
+<div><b class="red">42</b>keep 页（76.4%）</div>
+<div><b>13</b>reject 页</div>
+<div><b>24</b>知识点</div>
+<div><b>21</b>题目 11/8/2</div>
+<div><b>5/24</b>抽检知识点</div>
+<div><b>3</b>抽检题目</div>
+<div><b>3/13</b>拦截审计页</div>
+</div>
+<section>
+<h3>知识点抽检样本（5 条）</h3>
+<ul><li><span class="id">kb-u-053-004</span>需求分析设计方法对比<span class="pg">（8）</span></li><li><span class="id">kb-u-053-012</span>需求分析设计的作用<span class="pg">（16）</span></li><li><span class="id">kb-u-053-015</span>需求分析设计整体思路三步法<span class="pg">（24）</span></li><li><span class="id">kb-u-053-023</span>十五五业务架构课题概要与目标<span class="pg">（50）</span></li><li><span class="id">kb-u-053-024</span>十五五期间工作措施任务<span class="pg">（51、52、53、54）</span></li></ul>
+<h3>题目抽检样本（3 题）</h3>
+<ul><li><span class="id">q-u-053-012</span><span class="tag single">单选</span>需求分析设计整体思路三步法的正确顺序是（）。<span class="pg">答案：A · P24</span></li><li><span class="id">q-u-053-020</span><span class="tag single">单选</span>十五五数字金融子规划业务架构课题的总体目标是（）。<span class="pg">答案：A · P50</span></li><li><span class="id">q-u-053-021</span><span class="tag multi">多选</span>十五五期间工作措施任务的4大方面包括（）。<span class="pg">答案：A、B、C、D · P51</span></li></ul>
+<h3>页拦截审计样本（3/13 个 reject 页）</h3>
+<ul><li>审计页：<span class="pg">P20、P47、P49（抽样覆盖 reject 页面，核对拦截理由与页图一致性）</span></li></ul>
+<details><summary>来源 PDF</summary><div class="foot">pdfs/中级/35-业务需求分析设计.pdf</div></details>
+</section>
+</div>
+<div class="unit">
+<h2><span class="uid">u-055</span>5-新增-金融信息安全与合规管理实践-无录制需求
+<span class="meta">中级 · 分支 shard-02/u-055 @ d0e340a</span></h2>
+<div class="stats">
+<div><b>183</b>PDF 页数</div>
+<div><b class="red">174</b>keep 页（95.1%）</div>
+<div><b>9</b>reject 页</div>
+<div><b>46</b>知识点</div>
+<div><b>50</b>题目 25/23/2</div>
+<div><b>10/46</b>抽检知识点</div>
+<div><b>11</b>抽检题目</div>
+<div><b>3/9</b>拦截审计页</div>
+</div>
+<section>
+<h3>知识点抽检样本（10 条）</h3>
+<ul><li><span class="id">kb-u-055-001</span>信息安全定义与CIA三性<span class="pg">（4、5）</span></li><li><span class="id">kb-u-055-005</span>NIST六类控制协同作用<span class="pg">（12、13）</span></li><li><span class="id">kb-u-055-007</span>风险分析与处置方式<span class="pg">（17、18、19）</span></li><li><span class="id">kb-u-055-010</span>身份认证三要素与口令策略<span class="pg">（26、27、28）</span></li><li><span class="id">kb-u-055-021</span>主要法律法规框架<span class="pg">（52、53、54、55）</span></li><li><span class="id">kb-u-055-022</span>主要监管制度<span class="pg">（57、58、59、60）</span></li><li><span class="id">kb-u-055-023</span>网络安全等级保护与密码应用评估<span class="pg">（61、62）</span></li><li><span class="id">kb-u-055-035</span>S-NHIDS精准网络攻击与失陷主机检测<span class="pg">（125、126、127、128、129、130、131、132、133）</span></li><li><span class="id">kb-u-055-037</span>网络准入控制NAC<span class="pg">（136、137、138、139）</span></li><li><span class="id">kb-u-055-039</span>终端数据安全与无线网络安全<span class="pg">（148、149、150、151）</span></li></ul>
+<h3>题目抽检样本（11 题）</h3>
+<ul><li><span class="id">q-u-055-001</span><span class="tag single">单选</span>信息安全基本定义中，确保信息只被授权用户访问的属性是（）。<span class="pg">答案：A · P4</span></li><li><span class="id">q-u-055-002</span><span class="tag multi">多选</span>信息安全的CIA三性包括（）。<span class="pg">答案：A、B、C · P4</span></li><li><span class="id">q-u-055-008</span><span class="tag multi">多选</span>风险处置方式包括（）。<span class="pg">答案：A、B、C、D · P19</span></li><li><span class="id">q-u-055-011</span><span class="tag multi">多选</span>身份认证三要素包括（）。<span class="pg">答案：A、B、C · P26</span></li><li><span class="id">q-u-055-022</span><span class="tag single">单选</span>我国网络安全领域的基础性法律是（）。<span class="pg">答案：A · P52</span></li><li><span class="id">q-u-055-023</span><span class="tag single">单选</span>网络安全等级保护的核心流程不包括（）。<span class="pg">答案：D · P61</span></li><li><span class="id">q-u-055-024</span><span class="tag judge">判断</span>第三级以上系统需通过商用密码应用安全性评估。<span class="pg">答案：正确 · P62</span></li><li><span class="id">q-u-055-037</span><span class="tag single">单选</span>S-NHIDS的分析管理平台采用何种架构？<span class="pg">答案：A · P126</span></li><li><span class="id">q-u-055-038</span><span class="tag multi">多选</span>S-NHIDS多维检测包括（）。<span class="pg">答案：A、B、C、D · P128</span></li><li><span class="id">q-u-055-040</span><span class="tag multi">多选</span>802.1X架构包括（）。<span class="pg">答案：A、B、C · P138</span></li><li><span class="id">q-u-055-042</span><span class="tag multi">多选</span>终端数据安全功能包括（）。<span class="pg">答案：A、B、C、D · P148</span></li></ul>
+<h3>页拦截审计样本（3/9 个 reject 页）</h3>
+<ul><li>审计页：<span class="pg">P3、P24、P50（抽样覆盖 reject 页面，核对拦截理由与页图一致性）</span></li></ul>
+<details><summary>来源 PDF</summary><div class="foot">pdfs/中级/5-新增-金融信息安全与合规管理实践-无录制需求.pdf</div></details>
+</section>
+</div>
+<div class="unit">
+<h2><span class="uid">u-057</span>7-项目管理
+<span class="meta">中级 · 分支 shard-02/u-057 @ a8ba033</span></h2>
+<div class="stats">
+<div><b>75</b>PDF 页数</div>
+<div><b class="red">68</b>keep 页（90.7%）</div>
+<div><b>7</b>reject 页</div>
+<div><b>39</b>知识点</div>
+<div><b>30</b>题目 14/14/2</div>
+<div><b>8/39</b>抽检知识点</div>
+<div><b>6</b>抽检题目</div>
+<div><b>3/7</b>拦截审计页</div>
+</div>
+<section>
+<h3>知识点抽检样本（8 条）</h3>
+<ul><li><span class="id">kb-u-057-006</span>计划阶段：需求意向与产能评估<span class="pg">（8）</span></li><li><span class="id">kb-u-057-012</span>项目管理整体流程<span class="pg">（10）</span></li><li><span class="id">kb-u-057-017</span>管理流程-结束阶段及关注点<span class="pg">（15）</span></li><li><span class="id">kb-u-057-018</span>风险与问题管理<span class="pg">（16）</span></li><li><span class="id">kb-u-057-020</span>应用项目财务审批与工作量评估<span class="pg">（18）</span></li><li><span class="id">kb-u-057-029</span>处理意见操作<span class="pg">（38、39）</span></li><li><span class="id">kb-u-057-030</span>立项审批申请填写<span class="pg">（40、41、42）</span></li><li><span class="id">kb-u-057-036</span>技术评估后立项收尾流程<span class="pg">（63、64、65、66、67、68、69）</span></li></ul>
+<h3>题目抽检样本（6 题）</h3>
+<ul><li><span class="id">q-u-057-006</span><span class="tag single">单选</span>需求意向通常在什么时间收集次年应用需求？<span class="pg">答案：D · P8</span></li><li><span class="id">q-u-057-014</span><span class="tag multi">多选</span>风险管控类型包括（）。<span class="pg">答案：A、B、C、D · P16</span></li><li><span class="id">q-u-057-016</span><span class="tag single">单选</span>外购支出财务审批的分界金额是（）。<span class="pg">答案：C · P18</span></li><li><span class="id">q-u-057-017</span><span class="tag multi">多选</span>需求质量五性标准包括（）。<span class="pg">答案：A、B、C、D、E · P18</span></li><li><span class="id">q-u-057-023</span><span class="tag multi">多选</span>立项审批申请需要填写的内容包括（）。<span class="pg">答案：A、B、C、D · P40</span></li><li><span class="id">q-u-057-030</span><span class="tag judge">判断</span>外购支出500万以下授权科技部审批，500万以上由财务部组织审批。<span class="pg">答案：正确 · P18</span></li></ul>
+<h3>页拦截审计样本（3/7 个 reject 页）</h3>
+<ul><li>审计页：<span class="pg">P1、P70、P75（抽样覆盖 reject 页面，核对拦截理由与页图一致性）</span></li></ul>
+<details><summary>来源 PDF</summary><div class="foot">pdfs/中级/7-项目管理.pdf</div></details>
+</section>
+</div>
+<div class="foot">
+<p><b>shard-02 任务清单</b>：u-015（技术平台应用·初级）✅ · u-023（安全合规基础·初级）✅ · u-036（机房基础设施·初级）✅ · u-043（人工智能应用·初级）✅ · u-053（业务架构需求分析·中级）✅ · u-055（金融信息安全与合规管理·中级）✅ · u-057（应用项目管理·中级）✅ · g-02（练习题真题库核验，50 题）✅</p>
+<p>流程：页图网格 → VLM 逐页判定与抽取（L0–L3 准入门槛）→ build_outputs.py 落盘 → validate.py 校验全绿 → sample_spotcheck.py 确定性抽样 → build_spotcheck_html.py 抽检页 → 分支提交推送。</p>
+<p>抽检明细页位置：各单元分支 <code>spotcheck/pages/&lt;uid&gt;.html</code>（含抽中页大图）；本页为 shard-02 汇总视图。</p>
+</div>
+</div>
+</body>
+</html>
