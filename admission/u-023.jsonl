@@ -1,0 +1,25 @@
+{"unit_id": "u-023", "page": 1, "page_class": "cover", "disposition": "reject", "reason": "封面页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "封面页"}
+{"unit_id": "u-023", "page": 2, "page_class": "toc", "disposition": "reject", "reason": "目录页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页"}
+{"unit_id": "u-023", "page": 3, "page_class": "concept_definition", "disposition": "keep", "reason": "整体建设思路：5W1H方法论与安全三性", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 4, "page_class": "fact_metric", "disposition": "keep", "reason": "WHY预防远胜于补救：缺陷修复成本1X/4X-40X/640X与质量门禁", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 5, "page_class": "principle_policy", "disposition": "keep", "reason": "WHY同业情况调研：安全左移共识与核心行动", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 6, "page_class": "mechanism_process", "disposition": "keep", "reason": "WHEN DevSecOps四大特点与DEV/SEC/OPS三阶段安全活动", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 7, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "WHO能力要求：七类安全相关技术标准与能力", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 8, "page_class": "toc", "disposition": "reject", "reason": "目录页（第二章）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（第二章）"}
+{"unit_id": "u-023", "page": 9, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "WHERE技术标准支持：紧急需求/重用组件/自定义编码适用规范", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 10, "page_class": "principle_policy", "disposition": "keep", "reason": "WHAT需求分析/方案设计阶段要求与产出物", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 11, "page_class": "principle_policy", "disposition": "keep", "reason": "HOW非功能安全约束：415条9大场景与约束落地流程", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 12, "page_class": "mixed", "disposition": "keep", "reason": "HOW安全需求分析工具：自动形成安全需求的理论说明（界面操作不取）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 13, "page_class": "principle_policy", "disposition": "keep", "reason": "HOW安全架构指导原则表（一）：身份/密码/访问/数据类SG原则", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 14, "page_class": "principle_policy", "disposition": "keep", "reason": "HOW安全架构指导原则表（二）：日志/网络/边界/终端/人机识别SG原则", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 15, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "安全方案设计：安全体系八类安全能力", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 16, "page_class": "toc", "disposition": "reject", "reason": "目录页（第三章）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（第三章）"}
+{"unit_id": "u-023", "page": 17, "page_class": "fact_metric", "disposition": "keep", "reason": "2025监管问题：数据明文传输/弱口令/高危漏洞三类典型问题", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 18, "page_class": "comparison", "disposition": "keep", "reason": "五类安全威胁挑战及对应关注点", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 19, "page_class": "mixed", "disposition": "keep", "reason": "案例1数据安全需求遗漏的经验启示", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 20, "page_class": "mixed", "disposition": "keep", "reason": "案例2未按要求识别非功能安全约束的经验启示", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 21, "page_class": "mixed", "disposition": "keep", "reason": "案例3文件上传型绕过的经验启示", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 22, "page_class": "mixed", "disposition": "keep", "reason": "案例4会话终止问题的经验启示", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 23, "page_class": "mixed", "disposition": "keep", "reason": "案例5用户名枚举问题的经验启示", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 24, "page_class": "fact_metric", "disposition": "keep", "reason": "问题总结：近5年监管通报问题分布TOP10", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-023", "page": 25, "page_class": "other", "disposition": "reject", "reason": "致谢结束页（分享完毕感谢聆听）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "致谢结束页（分享完毕感谢聆听）"}
