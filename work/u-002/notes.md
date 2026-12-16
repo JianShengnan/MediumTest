@@ -34,4 +34,4 @@
 
 知识点 13 条（objective 13，background 0）。
 
-题目 29 道（single 15 / multi 11 / judge 3）。
+题目 24 道（single 12 / multi 9 / judge 3，单知识点≤2题）。

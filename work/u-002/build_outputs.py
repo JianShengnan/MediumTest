@@ -426,16 +426,33 @@ def write_knowledge():
         f.write('\n'.join(out).rstrip() + '\n')
 
 
+def select_qs():
+    """每个知识点最多 2 题；按出现顺序保留，并重排连续题号。"""
+    import collections
+    seen = collections.Counter()
+    kept = []
+    for q in QS:
+        kb = q['source_kb_id']
+        if seen[kb] >= 2:
+            continue
+        seen[kb] += 1
+        kept.append(dict(q))
+    for i, q in enumerate(kept, 1):
+        q['id'] = f'q-{UNIT}-{i:03d}'
+    return kept
+
+
 def write_questions():
     with open(f'questions/{LEVEL}/{UNIT}.jsonl', 'w', encoding='utf-8') as f:
-        for q in QS:
+        for q in select_qs():
             f.write(json.dumps(q, ensure_ascii=False) + '\n')
 
 
 def write_notes():
     import collections
     cnt = collections.Counter(p[2] for p in PAGES)
-    tcnt = collections.Counter(q['type'] for q in QS)
+    qs = select_qs()
+    tcnt = collections.Counter(q['type'] for q in qs)
     lines = [f'# {UNIT} {LEVEL}/{os.path.basename(PDF)}（{max(p for p, *_ in PAGES)} 页）判定笔记', '',
              '来源：work/u-002/pages/pNNN.jpg 逐页视觉复核（2×2 网格 + 关键页单页复核）。', '',
              '| 页 | page_class | 处置 | 说明 |', '| --- | --- | --- | --- |']
@@ -446,7 +463,7 @@ def write_notes():
         lines.append(f'| {page} | {pcls} | {disp} | {note} |')
     lines += ['', f"页判定汇总：keep {cnt.get('keep',0)} / background {cnt.get('background',0)} / reject {cnt.get('reject',0)} / review {cnt.get('review',0)}。", '',
               f'知识点 {len(KBS)} 条（objective {sum(1 for k in KBS if k["examability"]=="objective")}，background {sum(1 for k in KBS if k["examability"]=="background")}）。', '',
-              f"题目 {len(QS)} 道（single {tcnt.get('single',0)} / multi {tcnt.get('multi',0)} / judge {tcnt.get('judge',0)}）。", '']
+              f"题目 {len(qs)} 道（single {tcnt.get('single',0)} / multi {tcnt.get('multi',0)} / judge {tcnt.get('judge',0)}，单知识点≤2题）。", '']
     with open(f'work/{UNIT}/notes.md', 'w', encoding='utf-8') as f:
         f.write('\n'.join(lines))
 
