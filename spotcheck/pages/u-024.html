@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>u-024 人工抽检</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#222}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e0e3e8;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}
+.pill{background:#eef2f7;border-radius:12px;padding:3px 12px;font-size:12px;color:#555}
+.namebox{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:13px}
+.namebox input{border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;width:120px}
+.btn{border:0;border-radius:7px;padding:7px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.btn-export{background:#1a5fb4;color:#fff} .btn-copy{background:#eef2f7;color:#333}
+.layout{display:flex;gap:0;align-items:flex-start}
+.viewer{flex:0 0 55%;max-width:55%;padding:14px 18px;overflow:visible}
+.pgwrap{margin-bottom:18px} .pgwrap img{width:100%;border:1px solid #d6dade;border-radius:8px;display:block;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pglabel{font-weight:700;color:#1a5fb4;margin-bottom:4px;font-size:14px}
+.items{flex:1;padding:14px 18px;min-width:0}
+.item,.sub-item{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.sub-item{background:#fafcfd;margin:10px 0 4px;border-left:3px solid #cdd8e6}
+.it-head{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.iid{font-family:monospace;font-weight:700;color:#1a5fb4;font-size:13px}
+.tag{background:#eef2f7;color:#555;border-radius:10px;padding:1px 9px;font-size:12px}
+.it-src{color:#999;font-size:12px;margin-left:auto}
+.plink{color:#1a5fb4;cursor:pointer;text-decoration:underline}
+.kb-def{font-size:13px;margin:4px 0} .kb-pts{font-size:13px;padding-left:18px;margin:4px 0;line-height:1.6}
+.stem{font-size:14px;margin:4px 0} .opt{font-size:13px;padding:3px 8px;margin:2px 0;border-radius:5px}
+.opt-c{background:#e8f7ee;color:#1a7f4b;font-weight:600}
+.ansl{font-size:12px;color:#555;margin-top:4px;line-height:1.5}
+.verdict{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.vb{border:1.5px solid #c8cdd6;background:#fff;border-radius:7px;padding:5px 14px;cursor:pointer;font-size:13px;font-weight:600;color:#666}
+.vb.sel-pass{background:#1a7f4b;color:#fff;border-color:#1a7f4b}
+.vb.sel-fail{background:#b3261e;color:#fff;border-color:#b3261e}
+.vb.sel-uncertain{background:#b8860b;color:#fff;border-color:#b8860b}
+.comment{flex:1;min-width:160px;border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;font-size:12px}
+.progress{position:sticky;top:52px;z-index:19;background:#eef2f7;padding:6px 18px;font-size:13px}
+.item-done .it-head{} .ok-count{color:#1a7f4b;font-weight:700}
+.acard{border-left:3px solid #b8860b}
+footer{padding:10px 18px;color:#888;font-size:12px}
+#exportArea{width:100%;height:110px;font-family:monospace;font-size:11px;margin-top:8px}
+</style></head><body>
+<header><h1>u-024 人工抽检</h1>
+<span class="pill">样本：知识点 5/25 · 题目 9 · 拦截审计 3 页</span>
+<span class="pill">规范 spotcheck-v1.0</span>
+<div class="namebox">复核人 <input id="reviewer" placeholder="姓名（导出前必填）">
+<button class="btn btn-export" onclick="exportJson()">导出结果 JSON</button>
+<button class="btn btn-copy" onclick="copyJson()">复制到剪贴板</button></div></header>
+<div class="progress" id="progress">抽检进度：<span class="ok-count" id="pcount">0 / 8</span>（知识点+拦截页已判定；题目随所属知识点一并判定，亦可单独改判）</div>
+<div class="layout">
+<div class="viewer"><div class="pgwrap" id="pg-6"><div class="pglabel">P6</div><img loading="lazy" src="../pages_img/u-024/p006.jpg" alt="P6"></div>
+<div class="pgwrap" id="pg-11"><div class="pglabel">P11</div><img loading="lazy" src="../pages_img/u-024/p011.jpg" alt="P11"></div>
+<div class="pgwrap" id="pg-12"><div class="pglabel">P12</div><img loading="lazy" src="../pages_img/u-024/p012.jpg" alt="P12"></div>
+<div class="pgwrap" id="pg-17"><div class="pglabel">P17</div><img loading="lazy" src="../pages_img/u-024/p017.jpg" alt="P17"></div>
+<div class="pgwrap" id="pg-19"><div class="pglabel">P19</div><img loading="lazy" src="../pages_img/u-024/p019.jpg" alt="P19"></div>
+<div class="pgwrap" id="pg-25"><div class="pglabel">P25</div><img loading="lazy" src="../pages_img/u-024/p025.jpg" alt="P25"></div>
+<div class="pgwrap" id="pg-27"><div class="pglabel">P27</div><img loading="lazy" src="../pages_img/u-024/p027.jpg" alt="P27"></div>
+<div class="pgwrap" id="pg-39"><div class="pglabel">P39</div><img loading="lazy" src="../pages_img/u-024/p039.jpg" alt="P39"></div></div>
+<div class="items">
+<div class="kcard item" data-id="kb-u-024-007">
+<div class="it-head"><span class="iid">kb-u-024-007</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(11)" href="javascript:void(0)">P11↗</a></span></div>
+<div class="kb-def">安全测试准备是安全测试任务顺利实施的前提，回答&quot;测试什么？&quot;和&quot;如何测试？&quot;的问题，旨在将模糊的安全需求转化为具体、可执行的测试用例。</div>
+<ul class="kb-pts"><li>01 确定安全测试范围：在分析待测产品安全性要求的基础上明确范围，确定产品安全测试策略。</li><li>02 编写安全测试案例：进行安全测试点分析，在分析基础上设计、编写产品的《安全测试案例》。</li><li>03 准备安全测试资源：对测试环境的软硬件需求进行分析，准备测试环境（网络环境申请）、测试机、测试数据（登录账户）。</li><li>目标：确保测试的有效性、针对性和全面性。</li></ul>
+<div class="qcard sub-item" data-id="q-u-024-013">
+<div class="it-head"><span class="iid">q-u-024-013</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-024-007 · P11</span></div>
+<div class="stem">安全测试准备阶段需要完成的工作包括哪些？</div><div class="opt opt-c">A. 确定安全测试范围 ✅</div><div class="opt opt-c">B. 编写安全测试案例 ✅</div><div class="opt opt-c">C. 准备安全测试资源 ✅</div><div class="opt">D. 对已修复问题进行复测验证</div>
+<div class="ansl">答案：<b>A、B、C</b>　解析：第11页准备阶段三项为确定范围、编写案例、准备资源；复测验证属于第14页的安全问题修复阶段。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-024-014">
+<div class="it-head"><span class="iid">q-u-024-014</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-024-007 · P11</span></div>
+<div class="stem">安全测试准备旨在把模糊的安全需求转化为具体、可执行的测试用例，回答「测试什么」和「如何测试」的问题。</div>
+<div class="ansl">答案：<b>正确</b>　解析：第11页底部总结原文强调准备的定位与目的是确保测试的有效性、针对性和全面性。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-024-008">
+<div class="it-head"><span class="iid">kb-u-024-008</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(12)" href="javascript:void(0)">P12↗</a></span></div>
+<div class="kb-def">安全测试实施是整个流程的核心执行环节，是人工发现问题、暴露系统风险的关键阶段。</div>
+<ul class="kb-pts"><li>01 执行安全测试案例：采用手工、工具结合手工验证等手段逐个案例测试，记录测试过程（包括但不限于测试过程描述、测试步骤截图等）。</li><li>02 提交安全测试问题：测试中发现问题的，应进行风险评级、清晰描述问题详情，并提交给产品开发团队。</li><li>重点关注：工具扫描难以发现、但危害很高的权限控制、交易逻辑、会话管理类型问题，这类漏洞关系资金安全与客户数据安全，必须重点测试、全面排查。</li></ul>
+<div class="qcard sub-item" data-id="q-u-024-015">
+<div class="it-head"><span class="iid">q-u-024-015</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-024-008 · P12</span></div>
+<div class="stem">课件强调必须「重点测试、全面排查」的是哪一类问题？</div><div class="opt">A. 目录遍历与备份文件暴露</div><div class="opt opt-c">B. 权限控制、交易逻辑、会话管理类问题 ✅</div><div class="opt">C. 服务器补丁未及时更新</div><div class="opt">D. 通信协议版本过低</div>
+<div class="ansl">答案：<b>B</b>　解析：第12页：要重点关注工具扫描难以发现、但危害很高的权限控制、交易逻辑、会话管理类型的问题，这类漏洞关系资金安全、客户数据安全。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-024-016">
+<div class="it-head"><span class="iid">q-u-024-016</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-024-008 · P12</span></div>
+<div class="stem">执行安全测试案例时只需记录漏洞名称，无需记录测试过程描述和测试步骤截图。</div>
+<div class="ansl">答案：<b>错误</b>　解析：第12页要求采用手工、工具结合手工验证等手段逐个案例测试，并记录测试过程（包括但不限于测试过程描述、测试步骤截图等）。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-024-012">
+<div class="it-head"><span class="iid">kb-u-024-012</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(17)" href="javascript:void(0)">P17↗</a></span></div>
+<div class="kb-def">应用安全测试依据《应用安全测试实施指南》体系实施，四大实施指南覆盖当前主流应用形态，根据端侧技术架构、安全风险特性、攻击面差异分别适配 Web、Android、iOS、Windows 客户端四类场景。</div>
+<ul class="kb-pts"><li>体系作用：实施指南明确了安全测试标准、规范了安全测试流程、统一了风险识别结果。</li><li>Web 指南：为 Web 应用系统、客户端应用的服务端系统安全测试提供指导；聚焦各类业务 Web 系统与 Web 管理后台，围绕认证授权、会话管理、输入验证、业务逻辑漏洞等核心风险。</li><li>Android 指南：针对安卓移动端开源性强、易被逆向篡改、打包分发灵活的特点，重点覆盖安卓客户端安全、本地数据安全、运行环境安全、接口通信安全等维度。</li><li>iOS 指南：结合 iOS 系统沙箱机制、应用审核规范、签名校验机制，重点检测 ipa 包安全、敏感数据缓存、接口加密校验、越狱环境风险、页面劫持等特有风险。</li><li>Windows 客户端指南：聚焦 Windows 程序的运行特性，重点规范桌面程序安装包安全、本地配置文件安全、进程防护、内存数据安全等测试内容。</li></ul>
+<div class="qcard sub-item" data-id="q-u-024-023">
+<div class="it-head"><span class="iid">q-u-024-023</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-024-012 · P17</span></div>
+<div class="stem">《应用安全测试实施指南》体系中的四大指南分别适配哪四类应用形态？</div><div class="opt opt-c">A. Web、Android、iOS、Windows 客户端 ✅</div><div class="opt">B. 核心系统、渠道系统、办公系统、测试系统</div><div class="opt">C. 开发阶段、测试阶段、投产阶段、运行阶段</div><div class="opt">D. 一级至四级应用系统</div>
+<div class="ansl">答案：<b>A</b>　解析：第17页：四大实施指南覆盖当前主流应用形态，分别适配 Web、Android、iOS、Windows 客户端四大应用场景。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-024-024">
+<div class="it-head"><span class="iid">q-u-024-024</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-024-012 · P17</span></div>
+<div class="stem">iOS 实施指南重点关注 ipa 包安全、敏感数据缓存、越狱环境风险、页面劫持等特有风险。</div>
+<div class="ansl">答案：<b>正确</b>　解析：第17页 iOS 指南结合沙箱机制、应用审核规范、签名校验机制，重点检测 ipa 包安全、敏感数据缓存、接口加密校验、越狱环境风险、页面劫持等特有风险。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-024-017">
+<div class="it-head"><span class="iid">kb-u-024-017</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(25)" href="javascript:void(0)">P25↗</a></span></div>
+<div class="kb-def">Windows 客户端应用系统安全测试依据我行发布的《应用安全测试实施指南（Windows 客户端）》实施，测试方法共划分为 6 类 22 项内容。</div>
+<ul class="kb-pts"><li>静态分析 4 项；动态分析 5 项；软键盘防护 2 项。</li><li>安全策略设置 7 项；数据传输 3 项；业务逻辑安全 1 项。</li><li>合计：4+5+2+7+3+1=22 项。</li></ul>
+<div class="qcard sub-item" data-id="q-u-024-031">
+<div class="it-head"><span class="iid">q-u-024-031</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-024-017 · P25</span></div>
+<div class="stem">《应用安全测试实施指南（Windows 客户端）》6 个大类中，业务逻辑安全包含几项测试点？</div><div class="opt opt-c">A. 1 项 ✅</div><div class="opt">B. 2 项</div><div class="opt">C. 3 项</div><div class="opt">D. 7 项</div>
+<div class="ansl">答案：<b>A</b>　解析：第25页：静态分析 4 项、动态分析 5 项、软键盘防护 2 项、安全策略设置 7 项、数据传输 3 项、业务逻辑安全 1 项，合计 22 项。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-024-025">
+<div class="it-head"><span class="iid">kb-u-024-025</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(39)" href="javascript:void(0)">P39↗</a></span></div>
+<div class="kb-def">安全测试过程管理建议包括转变测试思路、加强人员培养、关注测试重点三项，核心是厘清应用安全测试与漏洞扫描、渗透测试的区别。</div>
+<ul class="kb-pts"><li>应用安全测试不等于漏洞扫描：以手工测试为主，去挖掘隐藏在正常功能背后的逻辑缺陷、越权访问等深层次安全隐患。</li><li>应用安全测试不同于渗透测试：应用安全测试在上线前实施，把风险拦截在投产之前；渗透测试在系统上线后开展，检验系统实际运行状态下的安全防护能力。</li><li>加强人员培养：应用安全测试高度依赖测试人员的技术能力和测试经验，人员是决定测试效果的核心因素；可参加行内全辖网络安全蓝军靶场技能与技术培训，以及集团软件中心组织开展的&quot;以干代训&quot;应用安全开发实践工作。</li><li>关注测试重点：信息泄露类漏洞，充分排查页面 js、html 中是否存在用户 token、明文系统账号、密码、密钥信息等敏感内容；权限控制类漏洞，关注水平越权、垂直越权、未授权访问；以及交易逻辑、暴力破解类漏洞。</li></ul>
+<div class="qcard sub-item" data-id="q-u-024-041">
+<div class="it-head"><span class="iid">q-u-024-041</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-024-025 · P39</span></div>
+<div class="stem">关于应用安全测试与渗透测试的实施时点，表述正确的是？</div><div class="opt">A. 两者都在系统上线前开展</div><div class="opt opt-c">B. 应用安全测试在上线前实施，渗透测试在系统上线后开展 ✅</div><div class="opt">C. 应用安全测试在上线后实施，渗透测试在上线前开展</div><div class="opt">D. 两者都在系统上线后开展</div>
+<div class="ansl">答案：<b>B</b>　解析：第39页：应用安全测试在上线前实施，把风险拦截在投产之前；渗透测试在系统上线后开展，检验系统实际运行状态下的安全防护能力。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-024-042">
+<div class="it-head"><span class="iid">q-u-024-042</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-024-025 · P39</span></div>
+<div class="stem">按课件，信息泄露类漏洞排查时应重点关注页面 js、html 中是否存在的敏感内容有哪些？</div><div class="opt opt-c">A. 用户 token ✅</div><div class="opt opt-c">B. 明文系统账号 ✅</div><div class="opt opt-c">C. 密码、密钥信息 ✅</div><div class="opt">D. 页面配色方案</div>
+<div class="ansl">答案：<b>A、B、C</b>　解析：第39页关注测试重点：充分排查页面 js、html 中是否存在用户 token、明文系统账号、密码、密钥信息等敏感内容。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<h3 style="margin:16px 0 8px;color:#9a6b00">页拦截审计（确认 L1 是否漏抽）</h3>
+<div class="acard item" data-id="page-6">
+<div class="it-head"><span class="iid">page-6</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(6)" href="javascript:void(0)">P6↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-19">
+<div class="it-head"><span class="iid">page-19</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(19)" href="javascript:void(0)">P19↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-27">
+<div class="it-head"><span class="iid">page-27</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(27)" href="javascript:void(0)">P27↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<textarea id="exportArea" placeholder="点击「导出结果 JSON」后，此处生成结果；下载文件或复制内容提交到 spotcheck/results/"></textarea>
+</div></div>
+<footer>判定口径：知识点 = 定义/要点与原页一致、无编造（对照左图）；题目 = 答案唯一可判、解析与证据一致；审计页 = 拦截正确。导出文件名建议：spotcheck-u-024-<复核人>-r1.json</footer>
+<script>
+const verdicts = {};
+function setV(btn, v) {
+  const card = btn.closest('[data-id]');
+  const id = card.dataset.id;
+  card.querySelectorAll('.vb').forEach(b => b.className = 'vb ' + (b === btn ? 'sel-' + v : ''));
+  verdicts[id] = {verdict: v, comment: card.querySelector('.comment').value};
+  updateProgress();
+}
+document.addEventListener('input', ev => {
+  if (ev.target.classList.contains('comment')) {
+    const card = ev.target.closest('[data-id]');
+    if (verdicts[card.dataset.id]) verdicts[card.dataset.id].comment = ev.target.value;
+  }
+});
+function updateProgress() {
+  const done = Object.keys(verdicts).length;
+  document.getElementById('pcount').textContent = done + ' / ' + (8);
+}
+function gotoPg(p) {
+  document.getElementById('pg-' + p).scrollIntoView({behavior: 'smooth'});
+  const el = document.getElementById('pg-' + p).querySelector('img');
+  el.style.outline = '3px solid #1a5fb4'; setTimeout(() => el.style.outline = '', 1600);
+}
+function collect() {
+  const reviewer = document.getElementById('reviewer').value.trim();
+  if (!reviewer) { alert('请先填写复核人姓名'); return null; }
+  for (const [id, v] of Object.entries(verdicts)) {
+    if (v.verdict !== 'pass' && !v.comment.trim()) { alert('条目 ' + id + ' 为不通过/存疑，必须填写原因'); return null; }
+  }
+  return {
+    unit_id: 'u-024', spec_version: 'spotcheck-v1.0', reviewer: reviewer,
+    round: 1, mode: 'spotcheck', exported_at: new Date().toISOString(),
+    summary: {items_total: 8,
+              items_judged: Object.keys(verdicts).length,
+              pass: Object.values(verdicts).filter(v => v.verdict === 'pass').length,
+              fail: Object.values(verdicts).filter(v => v.verdict === 'fail').length,
+              uncertain: Object.values(verdicts).filter(v => v.verdict === 'uncertain').length},
+    verdicts: verdicts
+  };
+}
+function exportJson() {
+  const data = collect(); if (!data) return;
+  const txt = JSON.stringify(data, null, 1);
+  document.getElementById('exportArea').value = txt;
+  const blob = new Blob([txt], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'spotcheck-u-024-' + document.getElementById('reviewer').value.trim() + '-r1.json';
+  a.click();
+}
+function copyJson() {
+  const data = collect(); if (!data) return;
+  document.getElementById('exportArea').value = JSON.stringify(data, null, 1);
+  navigator.clipboard.writeText(JSON.stringify(data)).then(() => alert('已复制，可粘贴提交到 spotcheck/results/'));
+}
+</script></body></html>
