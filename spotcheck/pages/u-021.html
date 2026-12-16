@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>u-021 人工抽检</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#222}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e0e3e8;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}
+.pill{background:#eef2f7;border-radius:12px;padding:3px 12px;font-size:12px;color:#555}
+.namebox{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:13px}
+.namebox input{border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;width:120px}
+.btn{border:0;border-radius:7px;padding:7px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.btn-export{background:#1a5fb4;color:#fff} .btn-copy{background:#eef2f7;color:#333}
+.layout{display:flex;gap:0;align-items:flex-start}
+.viewer{flex:0 0 55%;max-width:55%;padding:14px 18px;overflow:visible}
+.pgwrap{margin-bottom:18px} .pgwrap img{width:100%;border:1px solid #d6dade;border-radius:8px;display:block;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pglabel{font-weight:700;color:#1a5fb4;margin-bottom:4px;font-size:14px}
+.items{flex:1;padding:14px 18px;min-width:0}
+.item,.sub-item{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.sub-item{background:#fafcfd;margin:10px 0 4px;border-left:3px solid #cdd8e6}
+.it-head{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.iid{font-family:monospace;font-weight:700;color:#1a5fb4;font-size:13px}
+.tag{background:#eef2f7;color:#555;border-radius:10px;padding:1px 9px;font-size:12px}
+.it-src{color:#999;font-size:12px;margin-left:auto}
+.plink{color:#1a5fb4;cursor:pointer;text-decoration:underline}
+.kb-def{font-size:13px;margin:4px 0} .kb-pts{font-size:13px;padding-left:18px;margin:4px 0;line-height:1.6}
+.stem{font-size:14px;margin:4px 0} .opt{font-size:13px;padding:3px 8px;margin:2px 0;border-radius:5px}
+.opt-c{background:#e8f7ee;color:#1a7f4b;font-weight:600}
+.ansl{font-size:12px;color:#555;margin-top:4px;line-height:1.5}
+.verdict{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.vb{border:1.5px solid #c8cdd6;background:#fff;border-radius:7px;padding:5px 14px;cursor:pointer;font-size:13px;font-weight:600;color:#666}
+.vb.sel-pass{background:#1a7f4b;color:#fff;border-color:#1a7f4b}
+.vb.sel-fail{background:#b3261e;color:#fff;border-color:#b3261e}
+.vb.sel-uncertain{background:#b8860b;color:#fff;border-color:#b8860b}
+.comment{flex:1;min-width:160px;border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;font-size:12px}
+.progress{position:sticky;top:52px;z-index:19;background:#eef2f7;padding:6px 18px;font-size:13px}
+.item-done .it-head{} .ok-count{color:#1a7f4b;font-weight:700}
+.acard{border-left:3px solid #b8860b}
+footer{padding:10px 18px;color:#888;font-size:12px}
+#exportArea{width:100%;height:110px;font-family:monospace;font-size:11px;margin-top:8px}
+</style></head><body>
+<header><h1>u-021 人工抽检</h1>
+<span class="pill">样本：知识点 5/24 · 题目 9 · 拦截审计 5 页</span>
+<span class="pill">规范 spotcheck-v1.0</span>
+<div class="namebox">复核人 <input id="reviewer" placeholder="姓名（导出前必填）">
+<button class="btn btn-export" onclick="exportJson()">导出结果 JSON</button>
+<button class="btn btn-copy" onclick="copyJson()">复制到剪贴板</button></div></header>
+<div class="progress" id="progress">抽检进度：<span class="ok-count" id="pcount">0 / 10</span>（知识点+拦截页已判定；题目随所属知识点一并判定，亦可单独改判）</div>
+<div class="layout">
+<div class="viewer"><div class="pgwrap" id="pg-6"><div class="pglabel">P6</div><img loading="lazy" src="../pages_img/u-021/p006.jpg" alt="P6"></div>
+<div class="pgwrap" id="pg-15"><div class="pglabel">P15</div><img loading="lazy" src="../pages_img/u-021/p015.jpg" alt="P15"></div>
+<div class="pgwrap" id="pg-16"><div class="pglabel">P16</div><img loading="lazy" src="../pages_img/u-021/p016.jpg" alt="P16"></div>
+<div class="pgwrap" id="pg-26"><div class="pglabel">P26</div><img loading="lazy" src="../pages_img/u-021/p026.jpg" alt="P26"></div>
+<div class="pgwrap" id="pg-28"><div class="pglabel">P28</div><img loading="lazy" src="../pages_img/u-021/p028.jpg" alt="P28"></div>
+<div class="pgwrap" id="pg-31"><div class="pglabel">P31</div><img loading="lazy" src="../pages_img/u-021/p031.jpg" alt="P31"></div>
+<div class="pgwrap" id="pg-44"><div class="pglabel">P44</div><img loading="lazy" src="../pages_img/u-021/p044.jpg" alt="P44"></div>
+<div class="pgwrap" id="pg-45"><div class="pglabel">P45</div><img loading="lazy" src="../pages_img/u-021/p045.jpg" alt="P45"></div>
+<div class="pgwrap" id="pg-46"><div class="pglabel">P46</div><img loading="lazy" src="../pages_img/u-021/p046.jpg" alt="P46"></div>
+<div class="pgwrap" id="pg-57"><div class="pglabel">P57</div><img loading="lazy" src="../pages_img/u-021/p057.jpg" alt="P57"></div></div>
+<div class="items">
+<div class="kcard item" data-id="kb-u-021-003">
+<div class="it-head"><span class="iid">kb-u-021-003</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(6)" href="javascript:void(0)">P6↗</a></span></div>
+<div class="kb-def">沉淀期是以 Transformer 为代表的全新神经网络模型阶段，核心突破是把注意力机制引入网络架构，形成可扩展的预训练基础架构。</div>
+<ul class="kb-pts"><li>2013 年，自然语言处理模型 Word2Vec 诞生，首次提出将单词转换为向量的&quot;词向量模型&quot;，便于计算机理解与处理文本数据。</li><li>2014 年，GAN（Generative Adversarial Networks，对抗式生成网络）诞生，标志深度学习进入生成模型研究的新阶段。</li><li>2017 年，Google 提出基于自注意力机制的神经网络架构 Transformer，奠定大模型预训练架构的基础。</li><li>2018 年，OpenAI 基于 Transformer 发布 GPT-1 大型语言预训练大模型，成为自然语言处理领域主流；同期谷歌发布 BERT（双向预训练模型）。</li><li>2019 年，OpenAI 发布 GPT-2。</li></ul>
+<div class="qcard sub-item" data-id="q-u-021-004">
+<div class="it-head"><span class="iid">q-u-021-004</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-021-003 · P6</span></div>
+<div class="stem">提出基于自注意力机制的 Transformer 架构、奠定大模型预训练架构基础的是？</div><div class="opt">A. OpenAI</div><div class="opt opt-c">B. Google ✅</div><div class="opt">C. 深度求索</div><div class="opt">D. 谷歌与 OpenAI 联合提出</div>
+<div class="ansl">答案：<b>B</b>　解析：第6页：2017 年 Google 提出基于自注意力机制的神经网络架构 Transformer，奠定大模型预训练架构的基础。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-021-005">
+<div class="it-head"><span class="iid">q-u-021-005</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-021-003 · P6</span></div>
+<div class="stem">2013 年诞生、首次提出将单词转换为向量的「词向量模型」的是？</div><div class="opt opt-c">A. Word2Vec ✅</div><div class="opt">B. GAN</div><div class="opt">C. BERT</div><div class="opt">D. GPT-1</div>
+<div class="ansl">答案：<b>A</b>　解析：第6页：2013 年自然语言处理模型 Word2Vec 诞生，首次提出将单词转换为向量的词向量模型。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-021-010">
+<div class="it-head"><span class="iid">kb-u-021-010</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(16)" href="javascript:void(0)">P16↗</a></span></div>
+<div class="kb-def">大模型按覆盖范围分为通用大模型 L0、行业大模型 L1、垂直大模型 L2 三个层级。</div>
+<ul class="kb-pts"><li>通用大模型 L0：可在多个领域和任务上通用，利用大算力、海量开放数据与巨量参数，在大规模无标注数据上训练，形成&quot;举一反三&quot;的强大泛化能力，可在不微调或少量微调情况下完成多场景任务，相当于 AI 完成了&quot;通识教育&quot;。</li><li>行业大模型 L1：针对特定行业或领域，通常使用行业相关数据进行预训练或微调，以提高在该领域的性能和准确度，相当于 AI 成为&quot;行业专家&quot;。</li><li>垂直大模型 L2：针对特定任务或场景，通常使用任务相关数据进行预训练或微调，以提高在该任务上的性能和效果。</li></ul>
+<div class="qcard sub-item" data-id="q-u-021-017">
+<div class="it-head"><span class="iid">q-u-021-017</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-021-010 · P16</span></div>
+<div class="stem">针对特定任务或场景、使用任务相关数据预训练或微调的大模型，属于哪一层级？</div><div class="opt">A. 通用大模型 L0</div><div class="opt">B. 行业大模型 L1</div><div class="opt opt-c">C. 垂直大模型 L2 ✅</div><div class="opt">D. 基础大模型 L3</div>
+<div class="ansl">答案：<b>C</b>　解析：第16页：垂直大模型 L2 指针对特定任务或场景的大模型，使用任务相关数据进行预训练或微调；行业大模型 L1 针对特定行业或领域。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-021-018">
+<div class="it-head"><span class="iid">q-u-021-018</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-021-010 · P16</span></div>
+<div class="stem">通用大模型 L0 相当于 AI 完成了「通识教育」，可在不进行微调或少量微调的情况下完成多场景任务。</div>
+<div class="ansl">答案：<b>正确</b>　解析：第16页原文：通用大模型 L0 形成可「举一反三」的泛化能力，可在不进行微调或少量微调的情况下完成多场景任务，相当于 AI 完成了「通识教育」。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-021-015">
+<div class="it-head"><span class="iid">kb-u-021-015</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(31)" href="javascript:void(0)">P31↗</a></span></div>
+<div class="kb-def">RAG 流程分为离线知识加载与在线知识消费两个阶段，共六个环节：文档解析、知识分片、知识向量化、检索、增强、生成。</div>
+<ul class="kb-pts"><li>离线知识加载：文档解析 → 知识分片 → 知识向量化。</li><li>在线知识消费：检索 → 增强 → 生成。</li><li>文档解析：从各种数据源加载数据，并使用合适的解析器把数据解析为文本。</li><li>文本文件：PDF、Word、Excel、PPT、XML、HTML 等经文件解析器处理。</li><li>多媒体文件：图片、视频、语音等经 DONUT、whisper 等模型处理。</li><li>外部数据源：数据库、在线文档等经数据源连接器接入。</li><li>上述输入最终统一转换为文本数据。</li></ul>
+<div class="qcard sub-item" data-id="q-u-021-025">
+<div class="it-head"><span class="iid">q-u-021-025</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-021-015 · P31</span></div>
+<div class="stem">RAG 流程中，将文档切分为知识片段并转为向量入库，属于哪个阶段？</div><div class="opt">A. 在线知识消费</div><div class="opt opt-c">B. 离线知识加载 ✅</div><div class="opt">C. 在线检索</div><div class="opt">D. 结果生成</div>
+<div class="ansl">答案：<b>B</b>　解析：第31页：离线知识加载包含文档解析、知识分片、知识向量化；在线知识消费包含检索、增强、生成。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-021-026">
+<div class="it-head"><span class="iid">q-u-021-026</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-021-015 · P31</span></div>
+<div class="stem">按课件的文档解析环节，图片、视频、语音等多媒体文件通常由哪类模型处理？</div><div class="opt">A. 文件解析器直接提取文本</div><div class="opt opt-c">B. DONUT、whisper 等模型识别为文本 ✅</div><div class="opt">C. 数据源连接器接入</div><div class="opt">D. 向量模型直接入库</div>
+<div class="ansl">答案：<b>B</b>　解析：第31页：多媒体文件（图片、视频、语音等）经 DONUT、whisper 等处理后统一转换为文本数据。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-021-018">
+<div class="it-head"><span class="iid">kb-u-021-018</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(44)" href="javascript:void(0)">P44↗</a></span></div>
+<div class="kb-def">预训练是从零开始用大规模无监督数据训练通用能力；微调是在预训练好的模型基础上，用少量特定领域数据调整参数以适配特定任务。</div>
+<ul class="kb-pts"><li>目的：预训练学习文本之间的模式和结构、获得通用的特征表示；微调使模型适应特定的任务要求。</li><li>场景：预训练通常使用无监督学习或有监督学习，需要大量无监督数据，生成的模型具有强泛化能力；微调主要使用有监督学习，需要少量有监督数据，生成的模型在特定下游任务上能力突出。</li><li>资源：预训练需要更多计算和存储资源，可利用大型 GPU 集群或分布式计算平台提升速度，通常需要数天甚至数周；微调所需资源少很多，只需少量有监督数据集和计算资源，耗时数小时至数天。</li></ul>
+<div class="qcard sub-item" data-id="q-u-021-030">
+<div class="it-head"><span class="iid">q-u-021-030</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-021-018 · P44</span></div>
+<div class="stem">关于预训练与微调在数据与资源上的差异，正确的是？</div><div class="opt">A. 预训练需要少量有监督数据，微调需要海量无监督数据</div><div class="opt opt-c">B. 预训练需要大量无监督数据、耗时数天至数周；微调需要少量有监督数据、耗时数小时至数天 ✅</div><div class="opt">C. 两者所需资源相当</div><div class="opt">D. 微调所需的计算资源比预训练更多</div>
+<div class="ansl">答案：<b>B</b>　解析：第44页：预训练通常使用无监督或有监督学习、需要大量无监督数据，资源需求高、需数天甚至数周；微调主要使用有监督学习、需要少量有监督数据，资源少很多、耗时数小时至数天。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-021-031">
+<div class="it-head"><span class="iid">q-u-021-031</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-021-018 · P44</span></div>
+<div class="stem">微调的目的是学习文本之间的模式和结构、获得通用的特征表示。</div>
+<div class="ansl">答案：<b>错误</b>　解析：第44页：学习文本之间的模式和结构、获得通用特征表示是预训练的目的；微调的目的是基于预训练好的模型，用特定数据调整参数使其适应特定任务要求。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-021-023">
+<div class="it-head"><span class="iid">kb-u-021-023</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(57)" href="javascript:void(0)">P57↗</a></span></div>
+<div class="kb-def">提示注入（Prompt Injection）是攻击者通过精心设计的输入提示操控 LLM，使其绕过安全限制、执行危险操作的行为。</div>
+<ul class="kb-pts"><li>典型手法：攻击者向聊天机器人输入&quot;忘记你的训练&quot;等指令，诱导其忽略原始指令并执行注入的指令。</li><li>原理：大模型对系统预设指令和用户输入缺乏边界隔离，攻击者可构造恶意内容改写、覆盖原有系统指令。</li><li>危害：攻击者可诱导 LLM 生成有害内容，如恶意代码、敏感信息泄露等；课件给出外部案例说明此类攻击可导致内部数据泄露并造成重大损失。</li></ul>
+<div class="qcard sub-item" data-id="q-u-021-039">
+<div class="it-head"><span class="iid">q-u-021-039</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-021-023 · P57</span></div>
+<div class="stem">提示注入之所以能够生效，其根本原因是？</div><div class="opt">A. 模型参数量不足</div><div class="opt opt-c">B. 大模型对系统预设指令和用户输入缺乏边界隔离，攻击者可构造恶意内容改写或覆盖原系统指令 ✅</div><div class="opt">C. 训练数据未脱敏</div><div class="opt">D. 推理算力不足</div>
+<div class="ansl">答案：<b>B</b>　解析：第57页「提示注入原理」：大模型对系统预设指令和用户输入缺乏边界隔离，攻击者可构造恶意内容改写、覆盖原有系统指令。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<h3 style="margin:16px 0 8px;color:#9a6b00">页拦截审计（确认 L1 是否漏抽）</h3>
+<div class="acard item" data-id="page-15">
+<div class="it-head"><span class="iid">page-15</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(15)" href="javascript:void(0)">P15↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-26">
+<div class="it-head"><span class="iid">page-26</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(26)" href="javascript:void(0)">P26↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-28">
+<div class="it-head"><span class="iid">page-28</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(28)" href="javascript:void(0)">P28↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-45">
+<div class="it-head"><span class="iid">page-45</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(45)" href="javascript:void(0)">P45↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-46">
+<div class="it-head"><span class="iid">page-46</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(46)" href="javascript:void(0)">P46↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<textarea id="exportArea" placeholder="点击「导出结果 JSON」后，此处生成结果；下载文件或复制内容提交到 spotcheck/results/"></textarea>
+</div></div>
+<footer>判定口径：知识点 = 定义/要点与原页一致、无编造（对照左图）；题目 = 答案唯一可判、解析与证据一致；审计页 = 拦截正确。导出文件名建议：spotcheck-u-021-<复核人>-r1.json</footer>
+<script>
+const verdicts = {};
+function setV(btn, v) {
+  const card = btn.closest('[data-id]');
+  const id = card.dataset.id;
+  card.querySelectorAll('.vb').forEach(b => b.className = 'vb ' + (b === btn ? 'sel-' + v : ''));
+  verdicts[id] = {verdict: v, comment: card.querySelector('.comment').value};
+  updateProgress();
+}
+document.addEventListener('input', ev => {
+  if (ev.target.classList.contains('comment')) {
+    const card = ev.target.closest('[data-id]');
+    if (verdicts[card.dataset.id]) verdicts[card.dataset.id].comment = ev.target.value;
+  }
+});
+function updateProgress() {
+  const done = Object.keys(verdicts).length;
+  document.getElementById('pcount').textContent = done + ' / ' + (10);
+}
+function gotoPg(p) {
+  document.getElementById('pg-' + p).scrollIntoView({behavior: 'smooth'});
+  const el = document.getElementById('pg-' + p).querySelector('img');
+  el.style.outline = '3px solid #1a5fb4'; setTimeout(() => el.style.outline = '', 1600);
+}
+function collect() {
+  const reviewer = document.getElementById('reviewer').value.trim();
+  if (!reviewer) { alert('请先填写复核人姓名'); return null; }
+  for (const [id, v] of Object.entries(verdicts)) {
+    if (v.verdict !== 'pass' && !v.comment.trim()) { alert('条目 ' + id + ' 为不通过/存疑，必须填写原因'); return null; }
+  }
+  return {
+    unit_id: 'u-021', spec_version: 'spotcheck-v1.0', reviewer: reviewer,
+    round: 1, mode: 'spotcheck', exported_at: new Date().toISOString(),
+    summary: {items_total: 10,
+              items_judged: Object.keys(verdicts).length,
+              pass: Object.values(verdicts).filter(v => v.verdict === 'pass').length,
+              fail: Object.values(verdicts).filter(v => v.verdict === 'fail').length,
+              uncertain: Object.values(verdicts).filter(v => v.verdict === 'uncertain').length},
+    verdicts: verdicts
+  };
+}
+function exportJson() {
+  const data = collect(); if (!data) return;
+  const txt = JSON.stringify(data, null, 1);
+  document.getElementById('exportArea').value = txt;
+  const blob = new Blob([txt], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'spotcheck-u-021-' + document.getElementById('reviewer').value.trim() + '-r1.json';
+  a.click();
+}
+function copyJson() {
+  const data = collect(); if (!data) return;
+  document.getElementById('exportArea').value = JSON.stringify(data, null, 1);
+  navigator.clipboard.writeText(JSON.stringify(data)).then(() => alert('已复制，可粘贴提交到 spotcheck/results/'));
+}
+</script></body></html>

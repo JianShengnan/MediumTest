@@ -1,0 +1,93 @@
+{
+ "unit_id": "u-021",
+ "spec_version": "spotcheck-v1.0",
+ "reviewer": "张蕙宜",
+ "round": 1,
+ "mode": "spotcheck",
+ "exported_at": "2026-12-16T06:11:26.217Z",
+ "summary": {
+  "items_total": 19,
+  "items_judged": 19,
+  "pass": 19,
+  "fail": 0,
+  "uncertain": 0
+ },
+ "verdicts": {
+  "kb-u-021-003": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "kb-u-021-010": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "kb-u-021-015": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "kb-u-021-018": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "kb-u-021-023": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-021-004": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-021-005": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-021-017": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-021-018": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-021-025": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-021-026": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-021-030": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-021-031": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "q-u-021-039": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "page-15": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "page-26": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "page-28": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "page-45": {
+   "verdict": "pass",
+   "comment": ""
+  },
+  "page-46": {
+   "verdict": "pass",
+   "comment": ""
+  }
+ }
+}

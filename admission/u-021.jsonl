@@ -1,0 +1,74 @@
+{"unit_id": "u-021", "page": 1, "page_class": "cover", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "封面页：大模型前沿技术研究及应用，中国银行软件中心，2026年6月", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 2, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第一章分节目录页：仅列大模型概念、关键技术、我行应用三部分", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 3, "page_class": "other", "disposition": "background", "evidence": "第3页为数字化浪潮与信息系统演进叙述（Web1/Web2/Web3 图示与名人引语），属背景铺陈", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 4, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第4页明确大模型发展历经萌芽期、沉淀期、爆发期三阶段，并附时间轴", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 5, "page_class": "fact_metric", "disposition": "keep", "evidence": "第5页定义萌芽期为 CNN 阶段，列出 1956/1980/1998 三个关键事件", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 6, "page_class": "fact_metric", "disposition": "keep", "evidence": "第6页定义沉淀期为 Transformer 阶段，列出 2013-2019 年关键模型与贡献", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 7, "page_class": "fact_metric", "disposition": "keep", "evidence": "第7页定义爆发期为 GPT 阶段，含 GPT-3 参数量、RLHF 与 ChatGPT", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 8, "page_class": "fact_metric", "disposition": "keep", "evidence": "第8页列出 GPT-4 多模态、Gemini 五类信息处理、DeepSeek-V3 开源三节点", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 9, "page_class": "other", "disposition": "background", "evidence": "第9页为 2025-2026 发展趋势图示，含具体产品版本与热度信息，随版本变化", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 10, "page_class": "other", "disposition": "background", "evidence": "第10页为人工智能相关政策沿革时间线，属背景性材料", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 11, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第11页以递进表述与嵌套图给出人工智能到预训练大语言模型的包含关系", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 12, "page_class": "concept_definition", "disposition": "keep", "evidence": "第12页给出 Transformer 基础架构、两类结构及训练与推理机理", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 13, "page_class": "concept_definition", "disposition": "keep", "evidence": "第13页明确「大」体现在参数、数据、算力三方面，并列出四项能力特点", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 14, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第14页对比 Encoder-only、Decoder-only、Encoder-Decoder 三类架构与代表模型", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 15, "page_class": "other", "disposition": "background", "evidence": "第15页为国内外主流大模型清单与我行开源+商用引入策略，属选型安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 16, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第16页把大模型分为通用 L0、行业 L1、垂直 L2 并给出定义与数据来源", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 17, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第17页列出大模型应用领域及自然语言处理、计算机视觉的典型任务", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 18, "page_class": "other", "disposition": "background", "evidence": "第18页补充语音识别与推荐系统应用，属案例性罗列", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 19, "page_class": "other", "disposition": "background", "evidence": "第19页为金融业大模型应用图示（风控、信贷、理财顾问、智慧办公），版式化案例", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 20, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第二章分节目录页：仅列关键技术名目", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 21, "page_class": "concept_definition", "disposition": "keep", "evidence": "第21页给出提示词与提示词工程的定义及形态举例", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 22, "page_class": "other", "disposition": "background", "evidence": "第22页说明提示工程必要性，属过渡性讲解", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 23, "page_class": "mechanism_process", "disposition": "keep", "evidence": "第23页给出好提示词=立角色+述问题+定目标+补要求的结构与对照示例", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 24, "page_class": "other", "disposition": "background", "evidence": "第24页为提示词迭代优化示意图，无独立可考结论", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 25, "page_class": "other", "disposition": "background", "evidence": "第25页为提示词优化技巧条目罗列", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 26, "page_class": "other", "disposition": "background", "evidence": "第26页为图像类提示词要素罗列", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 27, "page_class": "concept_definition", "disposition": "keep", "evidence": "第27页给出 RAG 定义、弥补的三类缺陷，并以闭卷/开卷考试类比", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 28, "page_class": "other", "disposition": "background", "evidence": "第28页讲解参数化知识与外部知识差异，与第27页重复度高", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 29, "page_class": "other", "disposition": "background", "evidence": "第29页举例说明生成结果的概率性与幻觉成因", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 30, "page_class": "other", "disposition": "background", "evidence": "第30页为 RAG 流程图概览，细节见第31页", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 31, "page_class": "mechanism_process", "disposition": "keep", "evidence": "第31页给出 RAG 两阶段六环节及文档解析的输入类型与解析器", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 32, "page_class": "other", "disposition": "background", "evidence": "第32页为流程中间环节图示，无新增一般性结论", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 33, "page_class": "other", "disposition": "background", "evidence": "第33页说明向量模型表征优势，属补充说明", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 34, "page_class": "other", "disposition": "background", "evidence": "第34页为检索环节示意图", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 35, "page_class": "other", "disposition": "background", "evidence": "第35页说明模型固有局限与离线知识加载作用", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 36, "page_class": "concept_definition", "disposition": "keep", "evidence": "第36页给出模型评测定义与目的，并对比小模型与大模型评测差异", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 37, "page_class": "other", "disposition": "background", "evidence": "第37页罗列模型评测挑战，属问题清单", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 38, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第38页明确能力评测采用数据集评测、裁判模型评测、众筹式评估三种方式", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 39, "page_class": "other", "disposition": "background", "evidence": "第39页说明性能评测采用黑盒方法，属方法说明", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 40, "page_class": "other", "disposition": "background", "evidence": "第40页为评测流程图", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 41, "page_class": "other", "disposition": "background", "evidence": "第41页说明自动评测方法", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 42, "page_class": "other", "disposition": "background", "evidence": "第42页说明人工评测方法", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 43, "page_class": "other", "disposition": "background", "evidence": "第43页引入微调技术概念，与第44页对比表重复", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 44, "page_class": "comparison", "disposition": "keep", "evidence": "第44页从目的、场景、资源三维度对比预训练与微调", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 45, "page_class": "other", "disposition": "background", "evidence": "第45页为微调使用场景图示", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 46, "page_class": "other", "disposition": "background", "evidence": "第46页为微调目的（模型性能、数据安全）说明", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 47, "page_class": "comparison", "disposition": "keep", "evidence": "第47页以优点、缺点、使用场景对比提示工程、RAG、微调", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 48, "page_class": "other", "disposition": "background", "evidence": "第48页为 Agent 技术演进路线与产品时间线", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 49, "page_class": "concept_definition", "disposition": "keep", "evidence": "第49页给出 AI Agent 定义、与传统 AI 差别及 Minsky 1986 年概念出处", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 50, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第50页给出 AI 等级 L1-L5 的名称、特点与示例，类比自动驾驶分级", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 51, "page_class": "other", "disposition": "background", "evidence": "第51页为 Agent 开发框架说明，属工具性内容", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 52, "page_class": "other", "disposition": "background", "evidence": "第52页为 Agent 开发方式（低代码平台/代码级）罗列", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 53, "page_class": "other", "disposition": "background", "evidence": "第53页为 Agent 核心能力条目，与第54页要素重复", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 54, "page_class": "taxonomy_framework", "disposition": "keep", "evidence": "第54页给出 Agent=LLM+规划+记忆+工具使用架构与四类要素细项", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 55, "page_class": "other", "disposition": "background", "evidence": "第55页为 Agent 主要模块（沙盒环境、执行模块等）说明", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 56, "page_class": "other", "disposition": "background", "evidence": "第56页为场景应用过渡页", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 57, "page_class": "concept_definition", "disposition": "keep", "evidence": "第57页给出提示注入定义、原理与危害", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 58, "page_class": "other", "disposition": "background", "evidence": "第58页为提示注入实践场景截图", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 59, "page_class": "other", "disposition": "background", "evidence": "第59页为提示注入防御策略要点，文字与图示混排且部分被覆盖", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 60, "page_class": "other", "disposition": "background", "evidence": "第60页为敏感信息泄露定义与案例说明", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 61, "page_class": "other", "disposition": "background", "evidence": "第61页为敏感信息泄露场景图示", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 62, "page_class": "principle_policy", "disposition": "keep", "evidence": "第62页给出训练数据匿名化、输出过滤与监控两项防御策略及脱敏示例", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 63, "page_class": "transition", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "第三章分节目录页：仅列我行大模型应用名目", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 64, "page_class": "other", "disposition": "background", "evidence": "第64页为我行大模型平台定位与能力，属内部建设安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 65, "page_class": "other", "disposition": "background", "evidence": "第65页为我行场景探索路线（先内后外、敏捷迭代），属组织安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 66, "page_class": "other", "disposition": "background", "evidence": "第66页为业务场景孵化说明，属工作安排", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 67, "page_class": "other", "disposition": "background", "evidence": "第67页为 2026 年场景聚焦清单，随年度计划变化", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 68, "page_class": "ui_screenshot", "disposition": "reject", "reject_reason": "UI_SCREENSHOT", "evidence": "第68页为智慧办公典型应用界面截图，无一般性理论结论", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 69, "page_class": "step_by_step_operation", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "第69页为会议纪要生成功能操作介绍", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 70, "page_class": "step_by_step_operation", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "第70页为会议纪要翻译功能操作介绍", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 71, "page_class": "step_by_step_operation", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "第71页为授信报告自动化应用背景与操作说明", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 72, "page_class": "step_by_step_operation", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "第72页为客户材料收集环节操作流程", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 73, "page_class": "step_by_step_operation", "disposition": "reject", "reject_reason": "OPERATION_STEPS", "evidence": "第73页为客户整理与交互式新建授信报告操作流程", "prompt_version": "admission-gate-v1.0"}
+{"unit_id": "u-021", "page": 74, "page_class": "cover", "disposition": "reject", "reject_reason": "COVER_TOC", "evidence": "封底致谢页", "prompt_version": "admission-gate-v1.0"}
