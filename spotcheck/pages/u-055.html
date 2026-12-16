@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>u-055 人工抽检</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#222}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e0e3e8;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}
+.pill{background:#eef2f7;border-radius:12px;padding:3px 12px;font-size:12px;color:#555}
+.namebox{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:13px}
+.namebox input{border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;width:120px}
+.btn{border:0;border-radius:7px;padding:7px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.btn-export{background:#1a5fb4;color:#fff} .btn-copy{background:#eef2f7;color:#333}
+.layout{display:flex;gap:0;align-items:flex-start}
+.viewer{flex:0 0 55%;max-width:55%;padding:14px 18px;overflow:visible}
+.pgwrap{margin-bottom:18px} .pgwrap img{width:100%;border:1px solid #d6dade;border-radius:8px;display:block;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pglabel{font-weight:700;color:#1a5fb4;margin-bottom:4px;font-size:14px}
+.items{flex:1;padding:14px 18px;min-width:0}
+.item,.sub-item{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.sub-item{background:#fafcfd;margin:10px 0 4px;border-left:3px solid #cdd8e6}
+.it-head{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.iid{font-family:monospace;font-weight:700;color:#1a5fb4;font-size:13px}
+.tag{background:#eef2f7;color:#555;border-radius:10px;padding:1px 9px;font-size:12px}
+.it-src{color:#999;font-size:12px;margin-left:auto}
+.plink{color:#1a5fb4;cursor:pointer;text-decoration:underline}
+.kb-def{font-size:13px;margin:4px 0} .kb-pts{font-size:13px;padding-left:18px;margin:4px 0;line-height:1.6}
+.stem{font-size:14px;margin:4px 0} .opt{font-size:13px;padding:3px 8px;margin:2px 0;border-radius:5px}
+.opt-c{background:#e8f7ee;color:#1a7f4b;font-weight:600}
+.ansl{font-size:12px;color:#555;margin-top:4px;line-height:1.5}
+.verdict{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.vb{border:1.5px solid #c8cdd6;background:#fff;border-radius:7px;padding:5px 14px;cursor:pointer;font-size:13px;font-weight:600;color:#666}
+.vb.sel-pass{background:#1a7f4b;color:#fff;border-color:#1a7f4b}
+.vb.sel-fail{background:#b3261e;color:#fff;border-color:#b3261e}
+.vb.sel-uncertain{background:#b8860b;color:#fff;border-color:#b8860b}
+.comment{flex:1;min-width:160px;border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;font-size:12px}
+.progress{position:sticky;top:52px;z-index:19;background:#eef2f7;padding:6px 18px;font-size:13px}
+.item-done .it-head{} .ok-count{color:#1a7f4b;font-weight:700}
+.acard{border-left:3px solid #b8860b}
+footer{padding:10px 18px;color:#888;font-size:12px}
+#exportArea{width:100%;height:110px;font-family:monospace;font-size:11px;margin-top:8px}
+</style></head><body>
+<header><h1>u-055 人工抽检</h1>
+<span class="pill">样本：知识点 10/46 · 题目 11 · 拦截审计 3 页</span>
+<span class="pill">规范 spotcheck-v1.0</span>
+<div class="namebox">复核人 <input id="reviewer" placeholder="姓名（导出前必填）">
+<button class="btn btn-export" onclick="exportJson()">导出结果 JSON</button>
+<button class="btn btn-copy" onclick="copyJson()">复制到剪贴板</button></div></header>
+<div class="progress" id="progress">抽检进度：<span class="ok-count" id="pcount">0 / 13</span>（知识点+拦截页已判定；题目随所属知识点一并判定，亦可单独改判）</div>
+<div class="layout">
+<div class="viewer"><div class="pgwrap" id="pg-3"><div class="pglabel">P3</div><img loading="lazy" src="../pages_img/u-055/p003.jpg" alt="P3"></div>
+<div class="pgwrap" id="pg-4"><div class="pglabel">P4</div><img loading="lazy" src="../pages_img/u-055/p004.jpg" alt="P4"></div>
+<div class="pgwrap" id="pg-5"><div class="pglabel">P5</div><img loading="lazy" src="../pages_img/u-055/p005.jpg" alt="P5"></div>
+<div class="pgwrap" id="pg-12"><div class="pglabel">P12</div><img loading="lazy" src="../pages_img/u-055/p012.jpg" alt="P12"></div>
+<div class="pgwrap" id="pg-13"><div class="pglabel">P13</div><img loading="lazy" src="../pages_img/u-055/p013.jpg" alt="P13"></div>
+<div class="pgwrap" id="pg-17"><div class="pglabel">P17</div><img loading="lazy" src="../pages_img/u-055/p017.jpg" alt="P17"></div>
+<div class="pgwrap" id="pg-18"><div class="pglabel">P18</div><img loading="lazy" src="../pages_img/u-055/p018.jpg" alt="P18"></div>
+<div class="pgwrap" id="pg-19"><div class="pglabel">P19</div><img loading="lazy" src="../pages_img/u-055/p019.jpg" alt="P19"></div>
+<div class="pgwrap" id="pg-24"><div class="pglabel">P24</div><img loading="lazy" src="../pages_img/u-055/p024.jpg" alt="P24"></div>
+<div class="pgwrap" id="pg-26"><div class="pglabel">P26</div><img loading="lazy" src="../pages_img/u-055/p026.jpg" alt="P26"></div>
+<div class="pgwrap" id="pg-27"><div class="pglabel">P27</div><img loading="lazy" src="../pages_img/u-055/p027.jpg" alt="P27"></div>
+<div class="pgwrap" id="pg-28"><div class="pglabel">P28</div><img loading="lazy" src="../pages_img/u-055/p028.jpg" alt="P28"></div>
+<div class="pgwrap" id="pg-50"><div class="pglabel">P50</div><img loading="lazy" src="../pages_img/u-055/p050.jpg" alt="P50"></div>
+<div class="pgwrap" id="pg-52"><div class="pglabel">P52</div><img loading="lazy" src="../pages_img/u-055/p052.jpg" alt="P52"></div>
+<div class="pgwrap" id="pg-53"><div class="pglabel">P53</div><img loading="lazy" src="../pages_img/u-055/p053.jpg" alt="P53"></div>
+<div class="pgwrap" id="pg-54"><div class="pglabel">P54</div><img loading="lazy" src="../pages_img/u-055/p054.jpg" alt="P54"></div>
+<div class="pgwrap" id="pg-55"><div class="pglabel">P55</div><img loading="lazy" src="../pages_img/u-055/p055.jpg" alt="P55"></div>
+<div class="pgwrap" id="pg-57"><div class="pglabel">P57</div><img loading="lazy" src="../pages_img/u-055/p057.jpg" alt="P57"></div>
+<div class="pgwrap" id="pg-58"><div class="pglabel">P58</div><img loading="lazy" src="../pages_img/u-055/p058.jpg" alt="P58"></div>
+<div class="pgwrap" id="pg-59"><div class="pglabel">P59</div><img loading="lazy" src="../pages_img/u-055/p059.jpg" alt="P59"></div>
+<div class="pgwrap" id="pg-60"><div class="pglabel">P60</div><img loading="lazy" src="../pages_img/u-055/p060.jpg" alt="P60"></div>
+<div class="pgwrap" id="pg-61"><div class="pglabel">P61</div><img loading="lazy" src="../pages_img/u-055/p061.jpg" alt="P61"></div>
+<div class="pgwrap" id="pg-62"><div class="pglabel">P62</div><img loading="lazy" src="../pages_img/u-055/p062.jpg" alt="P62"></div>
+<div class="pgwrap" id="pg-125"><div class="pglabel">P125</div><img loading="lazy" src="../pages_img/u-055/p125.jpg" alt="P125"></div>
+<div class="pgwrap" id="pg-126"><div class="pglabel">P126</div><img loading="lazy" src="../pages_img/u-055/p126.jpg" alt="P126"></div>
+<div class="pgwrap" id="pg-127"><div class="pglabel">P127</div><img loading="lazy" src="../pages_img/u-055/p127.jpg" alt="P127"></div>
+<div class="pgwrap" id="pg-128"><div class="pglabel">P128</div><img loading="lazy" src="../pages_img/u-055/p128.jpg" alt="P128"></div>
+<div class="pgwrap" id="pg-129"><div class="pglabel">P129</div><img loading="lazy" src="../pages_img/u-055/p129.jpg" alt="P129"></div>
+<div class="pgwrap" id="pg-130"><div class="pglabel">P130</div><img loading="lazy" src="../pages_img/u-055/p130.jpg" alt="P130"></div>
+<div class="pgwrap" id="pg-131"><div class="pglabel">P131</div><img loading="lazy" src="../pages_img/u-055/p131.jpg" alt="P131"></div>
+<div class="pgwrap" id="pg-132"><div class="pglabel">P132</div><img loading="lazy" src="../pages_img/u-055/p132.jpg" alt="P132"></div>
+<div class="pgwrap" id="pg-133"><div class="pglabel">P133</div><img loading="lazy" src="../pages_img/u-055/p133.jpg" alt="P133"></div>
+<div class="pgwrap" id="pg-136"><div class="pglabel">P136</div><img loading="lazy" src="../pages_img/u-055/p136.jpg" alt="P136"></div>
+<div class="pgwrap" id="pg-137"><div class="pglabel">P137</div><img loading="lazy" src="../pages_img/u-055/p137.jpg" alt="P137"></div>
+<div class="pgwrap" id="pg-138"><div class="pglabel">P138</div><img loading="lazy" src="../pages_img/u-055/p138.jpg" alt="P138"></div>
+<div class="pgwrap" id="pg-139"><div class="pglabel">P139</div><img loading="lazy" src="../pages_img/u-055/p139.jpg" alt="P139"></div>
+<div class="pgwrap" id="pg-148"><div class="pglabel">P148</div><img loading="lazy" src="../pages_img/u-055/p148.jpg" alt="P148"></div>
+<div class="pgwrap" id="pg-149"><div class="pglabel">P149</div><img loading="lazy" src="../pages_img/u-055/p149.jpg" alt="P149"></div>
+<div class="pgwrap" id="pg-150"><div class="pglabel">P150</div><img loading="lazy" src="../pages_img/u-055/p150.jpg" alt="P150"></div>
+<div class="pgwrap" id="pg-151"><div class="pglabel">P151</div><img loading="lazy" src="../pages_img/u-055/p151.jpg" alt="P151"></div></div>
+<div class="items">
+<div class="kcard item" data-id="kb-u-055-001">
+<div class="it-head"><span class="iid">kb-u-055-001</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(4)" href="javascript:void(0)">P4↗</a> <a class="plink" onclick="gotoPg(5)" href="javascript:void(0)">P5↗</a></span></div>
+<div class="kb-def">信息安全基本定义：确保只有授权用户在需要时能够访问准确和完整的信息。机密性（confidentiality）：通过最小权限和需要知道原则提供授权范围内的访问，控制措施包括数据分级、访问控制、加密、员工安全意识培训等。完整性（integrit</div>
+<ul class="kb-pts"><li>信息安全基本定义：确保只有授权用户在需要时能够访问准确和完整的信息。机密性（confidentiality）：通过最小权限和需要知道原则提供授权范围内的访问，控制措施包括数据分级、访问控制、加密、员工安全意识培训等。完整性（integrity）：控制措施包括事务控制、数字签名和适当的系统开发方法等，如哈希运算、配置管理、变更管理、访问控制、物理及技术完整性、循环冗余校验CRC功能等。可用性（availability）：控制措施包括集群、负载均衡、RAID、磁盘镜像、备份、同城及异地灾备、电力冗余等。扩展属性包括不可否认性、可审计性、真实性。</li></ul>
+<div class="qcard sub-item" data-id="q-u-055-001">
+<div class="it-head"><span class="iid">q-u-055-001</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-055-001 · P4</span></div>
+<div class="stem">信息安全基本定义中，确保信息只被授权用户访问的属性是（）。</div><div class="opt">机密性</div><div class="opt">完整性</div><div class="opt">可用性</div><div class="opt">可审计性</div>
+<div class="ansl">答案：<b>A</b>　解析：机密性确保只有授权用户在需要时能访问信息。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-055-002">
+<div class="it-head"><span class="iid">q-u-055-002</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-055-001 · P4</span></div>
+<div class="stem">信息安全的CIA三性包括（）。</div><div class="opt">机密性</div><div class="opt">完整性</div><div class="opt">可用性</div><div class="opt">不可否认性</div>
+<div class="ansl">答案：<b>A、B、C</b>　解析：CIA为机密性、完整性、可用性。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-055-005">
+<div class="it-head"><span class="iid">kb-u-055-005</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(12)" href="javascript:void(0)">P12↗</a> <a class="plink" onclick="gotoPg(13)" href="javascript:void(0)">P13↗</a></span></div>
+<div class="kb-def">NIST SP 800-53将信息安全控制框架分为六类并强调协同作用：预防性控制（阻止安全事件发生的控制，如访问控制、物理围墙、加密）、检测性控制（识别并响应安全事件，如日志审计、入侵检测、漏洞扫描）、纠正性控制（在事件发生后恢复系统，如备</div>
+<ul class="kb-pts"><li>NIST SP 800-53将信息安全控制框架分为六类并强调协同作用：预防性控制（阻止安全事件发生的控制，如访问控制、物理围墙、加密）、检测性控制（识别并响应安全事件，如日志审计、入侵检测、漏洞扫描）、纠正性控制（在事件发生后恢复系统，如备份恢复、补丁修复）、补偿性控制（当主控制不可行时的替代控制）、制止性控制（通过威慑减少事件发生，如审计日志、法律条款）、恢复性控制（恢复系统功能与数据，如业务连续性计划BCP、灾难恢复计划DRP）。</li></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-055-007">
+<div class="it-head"><span class="iid">kb-u-055-007</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(17)" href="javascript:void(0)">P17↗</a> <a class="plink" onclick="gotoPg(18)" href="javascript:void(0)">P18↗</a> <a class="plink" onclick="gotoPg(19)" href="javascript:void(0)">P19↗</a></span></div>
+<div class="kb-def">风险分析方法包括定性分析与定量分析。定性分析优点是计算方式简单、易于理解和执行，不需要准确量化资产价值和威胁频率；缺点是主观性强，依赖评估者经验，难以提供精确成本效益分析。定量分析优点是建立在对资产价值量化基础上，结果更客观，可自动生成数据</div>
+<ul class="kb-pts"><li>风险分析方法包括定性分析与定量分析。定性分析优点是计算方式简单、易于理解和执行，不需要准确量化资产价值和威胁频率；缺点是主观性强，依赖评估者经验，难以提供精确成本效益分析。定量分析优点是建立在对资产价值量化基础上，结果更客观，可自动生成数据分析；缺点是输入假设和数据准确性难以保证，计算量大、方法复杂。风险处置方式：降低风险（实施安全措施降低可能性或影响）、规避风险（放弃或改变导致风险的活动）、转移风险（外包或保险）、接受残余风险（对剩余风险进行确认和监控）。</li></ul>
+<div class="qcard sub-item" data-id="q-u-055-008">
+<div class="it-head"><span class="iid">q-u-055-008</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-055-007 · P19</span></div>
+<div class="stem">风险处置方式包括（）。</div><div class="opt">降低风险</div><div class="opt">规避风险</div><div class="opt">转移风险</div><div class="opt">接受残余风险</div>
+<div class="ansl">答案：<b>A、B、C、D</b>　解析：四种方式均为课件列出的风险处置方式。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-055-010">
+<div class="it-head"><span class="iid">kb-u-055-010</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(26)" href="javascript:void(0)">P26↗</a> <a class="plink" onclick="gotoPg(27)" href="javascript:void(0)">P27↗</a> <a class="plink" onclick="gotoPg(28)" href="javascript:void(0)">P28↗</a></span></div>
+<div class="kb-def">身份认证三要素：所知（Something you know，如用户ID、密码等）、所有（Something you have，如令牌、数字证书、手机验证码等）、所是（Something you are，如指纹、虹膜、人脸等生物特征）。认证强</div>
+<ul class="kb-pts"><li>身份认证三要素：所知（Something you know，如用户ID、密码等）、所有（Something you have，如令牌、数字证书、手机验证码等）、所是（Something you are，如指纹、虹膜、人脸等生物特征）。认证强度分级依据所知/所有/所是一种或多种因素，因素越多强度越高。口令ID规则：用户名作为登录名识别用户身份，默认admin/administrator等应禁用或改名；口令复杂度要求长度至少8位，包含大小写字母、数字和特殊符号；设置口令有效期不超过90天；历史口令不重复使用；连续登录失败锁定。多因素认证结合两种以上不同类型认证因素，如动态令牌（TOTP/HOTP）、数字证书、生物识别技术。</li></ul>
+<div class="qcard sub-item" data-id="q-u-055-011">
+<div class="it-head"><span class="iid">q-u-055-011</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-055-010 · P26</span></div>
+<div class="stem">身份认证三要素包括（）。</div><div class="opt">所知</div><div class="opt">所有</div><div class="opt">所是</div><div class="opt">所闻</div>
+<div class="ansl">答案：<b>A、B、C</b>　解析：认证三要素为所知、所有、所是。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-055-021">
+<div class="it-head"><span class="iid">kb-u-055-021</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(52)" href="javascript:void(0)">P52↗</a> <a class="plink" onclick="gotoPg(53)" href="javascript:void(0)">P53↗</a> <a class="plink" onclick="gotoPg(54)" href="javascript:void(0)">P54↗</a> <a class="plink" onclick="gotoPg(55)" href="javascript:void(0)">P55↗</a></span></div>
+<div class="kb-def">网络安全法是我国网络安全领域的基础性法律，共七章七十九条，确立网络安全等级保护制度、关键信息基础设施保护、网络实名制、个人信息保护等基本制度。数据安全法确立数据分类分级保护、重要数据目录管理、数据安全风险评估、数据出境安全管理等制度，共七章</div>
+<ul class="kb-pts"><li>网络安全法是我国网络安全领域的基础性法律，共七章七十九条，确立网络安全等级保护制度、关键信息基础设施保护、网络实名制、个人信息保护等基本制度。数据安全法确立数据分类分级保护、重要数据目录管理、数据安全风险评估、数据出境安全管理等制度，共七章五十五条。个人信息保护法规定个人信息处理规则、个人权利、处理者义务、敏感个人信息保护、跨境传输规则等，共八章七十四条。关键信息基础设施安全保护条例明确关基范围、运营者安全保护义务、安全检测与风险评估、监测预警、应急处置、法律责任等，共六章五十一条。</li></ul>
+<div class="qcard sub-item" data-id="q-u-055-022">
+<div class="it-head"><span class="iid">q-u-055-022</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-055-021 · P52</span></div>
+<div class="stem">我国网络安全领域的基础性法律是（）。</div><div class="opt">网络安全法</div><div class="opt">数据安全法</div><div class="opt">个人信息保护法</div><div class="opt">密码法</div>
+<div class="ansl">答案：<b>A</b>　解析：网络安全法是我国网络安全领域的基础性法律。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-055-022">
+<div class="it-head"><span class="iid">kb-u-055-022</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(57)" href="javascript:void(0)">P57↗</a> <a class="plink" onclick="gotoPg(58)" href="javascript:void(0)">P58↗</a> <a class="plink" onclick="gotoPg(59)" href="javascript:void(0)">P59↗</a> <a class="plink" onclick="gotoPg(60)" href="javascript:void(0)">P60↗</a></span></div>
+<div class="kb-def">商业银行数据安全管理指引围绕数据全生命周期，明确数据分类分级、数据安全风险评估、数据访问控制、数据脱敏、数据出境等要求。商业银行信息科技风险管理指引是银行信息科技风险监管的纲领性文件，涵盖信息科技治理、信息科技风险管理、信息安全、信息系统开</div>
+<ul class="kb-pts"><li>商业银行数据安全管理指引围绕数据全生命周期，明确数据分类分级、数据安全风险评估、数据访问控制、数据脱敏、数据出境等要求。商业银行信息科技风险管理指引是银行信息科技风险监管的纲领性文件，涵盖信息科技治理、信息科技风险管理、信息安全、信息系统开发测试和维护、信息科技运行、业务连续性、外包、内部审计等章节。商业银行应用系统风险监管指引强调需求、设计、开发、测试、上线、运行维护等全过程风险控制。银行业信息科技外包监管指引强调外包治理、风险评估、集中度风险管理、外包合同与审计。</li></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-055-023">
+<div class="it-head"><span class="iid">kb-u-055-023</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(61)" href="javascript:void(0)">P61↗</a> <a class="plink" onclick="gotoPg(62)" href="javascript:void(0)">P62↗</a></span></div>
+<div class="kb-def">网络安全等级保护制度是网络安全的基本制度，要求网络运营者根据网络重要程度采取相应安全保护措施。核心要求包括定级与备案、建设整改、等级测评、监督检查。我行息系统根据其在国家安全、经济建设、社会生活中的重要程度，以及遭受破坏后对国家安全、社会秩</div>
+<ul class="kb-pts"><li>网络安全等级保护制度是网络安全的基本制度，要求网络运营者根据网络重要程度采取相应安全保护措施。核心要求包括定级与备案、建设整改、等级测评、监督检查。我行息系统根据其在国家安全、经济建设、社会生活中的重要程度，以及遭受破坏后对国家安全、社会秩序、公共利益以及公民法人合法权益的危害程度，确定安全保护等级。密码应用安全性评估依据密码法，核心密码、普通密码、商用密码三类，银行主要涉及商用密码管理；第三级以上系统需通过商用密码应用安全性评估，并使用商用密码产品认证证书产品，且使用设计要合规。</li></ul>
+<div class="qcard sub-item" data-id="q-u-055-023">
+<div class="it-head"><span class="iid">q-u-055-023</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-055-023 · P61</span></div>
+<div class="stem">网络安全等级保护的核心流程不包括（）。</div><div class="opt">定级与备案</div><div class="opt">建设整改</div><div class="opt">等级测评</div><div class="opt">数据出境审批</div>
+<div class="ansl">答案：<b>D</b>　解析：等保流程含定级备案、建设整改、等级测评、监督检查。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-055-024">
+<div class="it-head"><span class="iid">q-u-055-024</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-055-023 · P62</span></div>
+<div class="stem">第三级以上系统需通过商用密码应用安全性评估。</div>
+<div class="ansl">答案：<b>正确</b>　解析：课件明确第三级以上系统需通过商用密码应用安全性评估。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-055-035">
+<div class="it-head"><span class="iid">kb-u-055-035</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(125)" href="javascript:void(0)">P125↗</a> <a class="plink" onclick="gotoPg(126)" href="javascript:void(0)">P126↗</a> <a class="plink" onclick="gotoPg(127)" href="javascript:void(0)">P127↗</a> <a class="plink" onclick="gotoPg(128)" href="javascript:void(0)">P128↗</a> <a class="plink" onclick="gotoPg(129)" href="javascript:void(0)">P129↗</a> <a class="plink" onclick="gotoPg(130)" href="javascript:void(0)">P130↗</a> <a class="plink" onclick="gotoPg(131)" href="javascript:void(0)">P131↗</a> <a class="plink" onclick="gotoPg(132)" href="javascript:void(0)">P132↗</a> <a class="plink" onclick="gotoPg(133)" href="javascript:void(0)">P133↗</a></span></div>
+<div class="kb-def">S-NHIDS用于发现攻击者已入侵的失陷主机，捕捉攻击者在失陷主机中安装的后门、木马等恶意程序和攻击证据，防范攻击者利用失陷主机进行内网横向移动。系统由分析管理平台和采集器两部分组成：采集器是软件工具，运行在目标主机上实现对入侵痕迹数据的采</div>
+<ul class="kb-pts"><li>S-NHIDS用于发现攻击者已入侵的失陷主机，捕捉攻击者在失陷主机中安装的后门、木马等恶意程序和攻击证据，防范攻击者利用失陷主机进行内网横向移动。系统由分析管理平台和采集器两部分组成：采集器是软件工具，运行在目标主机上实现对入侵痕迹数据的采集；分析管理平台是B/S架构软件系统，负责采集器的管理、采集数据的自动回传/离线上传、威胁分析等工作。多维检测包括文件、网络、内存、日志、启动项、注册表、用户痕迹等维度。应用场景包括自动化威胁狩猎及投研支撑、可疑告警深度调查与验证、重点主机日常安全排查。告警类型包括网络扫描类、webshell类、木马后门类、高危命令类、脚本类等；部署运维要求分析平台部署在服务器均可达的网络区域，采集器支持X86和信创平台服务器，Windows、Linux和国产操作系统。</li></ul>
+<div class="qcard sub-item" data-id="q-u-055-037">
+<div class="it-head"><span class="iid">q-u-055-037</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-055-035 · P126</span></div>
+<div class="stem">S-NHIDS的分析管理平台采用何种架构？</div><div class="opt">B/S架构</div><div class="opt">C/S架构</div><div class="opt">单机CLI</div><div class="opt">无平台</div>
+<div class="ansl">答案：<b>A</b>　解析：S-NHIDS分析管理平台是B/S架构软件系统。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-055-038">
+<div class="it-head"><span class="iid">q-u-055-038</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-055-035 · P128</span></div>
+<div class="stem">S-NHIDS多维检测包括（）。</div><div class="opt">文件</div><div class="opt">网络</div><div class="opt">内存</div><div class="opt">注册表</div>
+<div class="ansl">答案：<b>A、B、C、D</b>　解析：多维检测覆盖文件、网络、内存、日志、启动项、注册表、用户痕迹等。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-055-037">
+<div class="it-head"><span class="iid">kb-u-055-037</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(136)" href="javascript:void(0)">P136↗</a> <a class="plink" onclick="gotoPg(137)" href="javascript:void(0)">P137↗</a> <a class="plink" onclick="gotoPg(138)" href="javascript:void(0)">P138↗</a> <a class="plink" onclick="gotoPg(139)" href="javascript:void(0)">P139↗</a></span></div>
+<div class="kb-def">网络准入控制（Network Access Control，简称NAC）思想在2003年前后正式提出，通过身份IE执行准入控制策略，确保只有合法合规的终端才能接入网络。高层特征：基于端口的准入控制（802.1X），所有非授权端口的网络设备都</div>
+<ul class="kb-pts"><li>网络准入控制（Network Access Control，简称NAC）思想在2003年前后正式提出，通过身份IE执行准入控制策略，确保只有合法合规的终端才能接入网络。高层特征：基于端口的准入控制（802.1X），所有非授权端口的网络设备都受支持。高安全性：在接入网络前对终端进行安全状态检查，不符合安全标准的无法接入网络或只能进入隔离区。核心流程包括身份鉴别、非授权接入拒绝、合规性检查、隔离区隔离、评估与修复。802.1X架构包括客户端（Supplicant）、认证设备（Authenticator）、认证服务器（Authentication Server）。准入控制模式包括802.1X准入控制、准入准入准出控制、VLAN接入控制等；通过RADIUS与ACL对网络访问进行动态授权。零信任采用永不信任、始终验证原则，通过SPA单包授权、SDP软件定义边界、微隔离等技术实现最小权限访问控制。</li></ul>
+<div class="qcard sub-item" data-id="q-u-055-040">
+<div class="it-head"><span class="iid">q-u-055-040</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-055-037 · P138</span></div>
+<div class="stem">802.1X架构包括（）。</div><div class="opt">客户端</div><div class="opt">认证设备</div><div class="opt">认证服务器</div><div class="opt">备份服务器</div>
+<div class="ansl">答案：<b>A、B、C</b>　解析：802.1X架构包括客户端、认证设备、认证服务器。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-055-039">
+<div class="it-head"><span class="iid">kb-u-055-039</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(148)" href="javascript:void(0)">P148↗</a> <a class="plink" onclick="gotoPg(149)" href="javascript:void(0)">P149↗</a> <a class="plink" onclick="gotoPg(150)" href="javascript:void(0)">P150↗</a> <a class="plink" onclick="gotoPg(151)" href="javascript:void(0)">P151↗</a></span></div>
+<div class="kb-def">终端数据安全通过识别和监控敏感数据的流转、实施安全水印以及进行文件审计，来防止敏感信息的泄露。通过定义敏感信息特征、分级敏感数据、监控数据外发通道，并在数据匹配敏感特征时进行拦截和审计。功能包括数据防泄漏、安全水印、文件审计、桌面保护。无线</div>
+<ul class="kb-pts"><li>终端数据安全通过识别和监控敏感数据的流转、实施安全水印以及进行文件审计，来防止敏感信息的泄露。通过定义敏感信息特征、分级敏感数据、监控数据外发通道，并在数据匹配敏感特征时进行拦截和审计。功能包括数据防泄漏、安全水印、文件审计、桌面保护。无线网络安全需遵循中国银行的无线网络安全管理办法和无线网络建设技术规范。建设要求：无线网络应按照信息科技项目管理要求开展建设；无线设备应选择符合行业标准的设备；无线网络安全建设方案、配置方案由科技部门审核。运行要求：全网无线设备资产清单，包括设备名称、管理和运维责任单位；定期自查无线网络安全风险；无线网络安全日常自查频率至少为每月一次；实名认证按最小必要原则进行采集，对使用人员进行实名登记。</li></ul>
+<div class="qcard sub-item" data-id="q-u-055-042">
+<div class="it-head"><span class="iid">q-u-055-042</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-055-039 · P148</span></div>
+<div class="stem">终端数据安全功能包括（）。</div><div class="opt">数据防泄漏</div><div class="opt">安全水印</div><div class="opt">文件审计</div><div class="opt">桌面保护</div>
+<div class="ansl">答案：<b>A、B、C、D</b>　解析：四项均为课件列出的终端数据安全功能。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<h3 style="margin:16px 0 8px;color:#9a6b00">页拦截审计（确认 L1 是否漏抽）</h3>
+<div class="acard item" data-id="page-3">
+<div class="it-head"><span class="iid">page-3</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(3)" href="javascript:void(0)">P3↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-24">
+<div class="it-head"><span class="iid">page-24</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(24)" href="javascript:void(0)">P24↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-50">
+<div class="it-head"><span class="iid">page-50</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(50)" href="javascript:void(0)">P50↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<textarea id="exportArea" placeholder="点击「导出结果 JSON」后，此处生成结果；下载文件或复制内容提交到 spotcheck/results/"></textarea>
+</div></div>
+<footer>判定口径：知识点 = 定义/要点与原页一致、无编造（对照左图）；题目 = 答案唯一可判、解析与证据一致；审计页 = 拦截正确。导出文件名建议：spotcheck-u-055-<复核人>-r1.json</footer>
+<script>
+const verdicts = {};
+function setV(btn, v) {
+  const card = btn.closest('[data-id]');
+  const id = card.dataset.id;
+  card.querySelectorAll('.vb').forEach(b => b.className = 'vb ' + (b === btn ? 'sel-' + v : ''));
+  verdicts[id] = {verdict: v, comment: card.querySelector('.comment').value};
+  updateProgress();
+}
+document.addEventListener('input', ev => {
+  if (ev.target.classList.contains('comment')) {
+    const card = ev.target.closest('[data-id]');
+    if (verdicts[card.dataset.id]) verdicts[card.dataset.id].comment = ev.target.value;
+  }
+});
+function updateProgress() {
+  const done = Object.keys(verdicts).length;
+  document.getElementById('pcount').textContent = done + ' / ' + (13);
+}
+function gotoPg(p) {
+  document.getElementById('pg-' + p).scrollIntoView({behavior: 'smooth'});
+  const el = document.getElementById('pg-' + p).querySelector('img');
+  el.style.outline = '3px solid #1a5fb4'; setTimeout(() => el.style.outline = '', 1600);
+}
+function collect() {
+  const reviewer = document.getElementById('reviewer').value.trim();
+  if (!reviewer) { alert('请先填写复核人姓名'); return null; }
+  for (const [id, v] of Object.entries(verdicts)) {
+    if (v.verdict !== 'pass' && !v.comment.trim()) { alert('条目 ' + id + ' 为不通过/存疑，必须填写原因'); return null; }
+  }
+  return {
+    unit_id: 'u-055', spec_version: 'spotcheck-v1.0', reviewer: reviewer,
+    round: 1, mode: 'spotcheck', exported_at: new Date().toISOString(),
+    summary: {items_total: 13,
+              items_judged: Object.keys(verdicts).length,
+              pass: Object.values(verdicts).filter(v => v.verdict === 'pass').length,
+              fail: Object.values(verdicts).filter(v => v.verdict === 'fail').length,
+              uncertain: Object.values(verdicts).filter(v => v.verdict === 'uncertain').length},
+    verdicts: verdicts
+  };
+}
+function exportJson() {
+  const data = collect(); if (!data) return;
+  const txt = JSON.stringify(data, null, 1);
+  document.getElementById('exportArea').value = txt;
+  const blob = new Blob([txt], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'spotcheck-u-055-' + document.getElementById('reviewer').value.trim() + '-r1.json';
+  a.click();
+}
+function copyJson() {
+  const data = collect(); if (!data) return;
+  document.getElementById('exportArea').value = JSON.stringify(data, null, 1);
+  navigator.clipboard.writeText(JSON.stringify(data)).then(() => alert('已复制，可粘贴提交到 spotcheck/results/'));
+}
+</script></body></html>
