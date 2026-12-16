@@ -1,0 +1,75 @@
+{"unit_id": "u-057", "page": 1, "page_class": "cover", "disposition": "reject", "reason": "封面页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "封面页"}
+{"unit_id": "u-057", "page": 2, "page_class": "toc", "disposition": "reject", "reason": "目录页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页"}
+{"unit_id": "u-057", "page": 3, "page_class": "fact_metric", "disposition": "keep", "reason": "制度概况：集团与总行项目管理制度沿革", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 4, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "IT项目管理范围与项目类型、制度依据、管理制度", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 5, "page_class": "principle_policy", "disposition": "keep", "reason": "项目管理目标：强化需求价值、守住合规底线、提升管理质效", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 6, "page_class": "principle_policy", "disposition": "keep", "reason": "应用项目管理策略：立项原则、实施周期管理、人年制管理", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 7, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "应用项目分类：常规、战略、敏感、紧急", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 8, "page_class": "mechanism_process", "disposition": "keep", "reason": "核心要点：六阶段生命周期与各阶段关注点", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 9, "page_class": "toc", "disposition": "reject", "reason": "目录页（流程详解）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（流程详解）"}
+{"unit_id": "u-057", "page": 10, "page_class": "mechanism_process", "disposition": "keep", "reason": "项目管理流程整体图", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 11, "page_class": "mechanism_process", "disposition": "keep", "reason": "管理流程-需求阶段", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 12, "page_class": "mechanism_process", "disposition": "keep", "reason": "管理流程-立项阶段", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 13, "page_class": "mechanism_process", "disposition": "keep", "reason": "管理流程-项目分析阶段", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 14, "page_class": "mechanism_process", "disposition": "keep", "reason": "管理流程-执行阶段", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 15, "page_class": "mechanism_process", "disposition": "keep", "reason": "管理流程-结束阶段", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 16, "page_class": "principle_policy", "disposition": "keep", "reason": "风险与问题管理", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 17, "page_class": "mechanism_process", "disposition": "keep", "reason": "交付物、资源管理与监督检查", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 18, "page_class": "fact_metric", "disposition": "keep", "reason": "应用项目财务审批、需求质量把控、工作量评估管理", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 19, "page_class": "principle_policy", "disposition": "keep", "reason": "分级分类立项、需求质量与五性标准", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 20, "page_class": "taxonomy_framework", "disposition": "keep", "reason": "强化项目事中事后管控与部门级/团队级评审标准", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 21, "page_class": "principle_policy", "disposition": "keep", "reason": "强化项目变更管理：需求、计划、方案、工作量变更", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 22, "page_class": "principle_policy", "disposition": "keep", "reason": "应用项目评审要点", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 23, "page_class": "toc", "disposition": "reject", "reason": "目录页（平台操作）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（平台操作）"}
+{"unit_id": "u-057", "page": 24, "page_class": "mechanism_process", "disposition": "keep", "reason": "IT资产平台线上处理流程（一）：常规项目", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 25, "page_class": "mechanism_process", "disposition": "keep", "reason": "IT资产平台线上处理流程（二）：技术评审完成立项", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 26, "page_class": "mechanism_process", "disposition": "keep", "reason": "IT资产平台线上处理流程（三）：战略项目", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 27, "page_class": "mechanism_process", "disposition": "keep", "reason": "IT资产平台线上处理流程（四）：敏感项目", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 28, "page_class": "mechanism_process", "disposition": "keep", "reason": "IT资产平台线上处理流程（五）：紧急项目", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 29, "page_class": "mechanism_process", "disposition": "keep", "reason": "IT资产平台线上处理流程（六）：变更类项目", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 30, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "需求提交（项目主办部门经办）-1", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 31, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "需求提交（项目主办部门经办）-2", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 32, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "需求提交（项目主办部门经办）-3", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 33, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "需求提交审批（项目主办部门需求统筹团队负责人）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 34, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "需求审核及处理（科技部应用团队经办）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 35, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "需求统筹（业务研发部统筹经办）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 36, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "征求意见（业务研发部征求意见经办）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 37, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "征求意见（其他征求意见部门经办）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 38, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "处理意见（业务研发部统筹经办）-1", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 39, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "处理意见（业务研发部统筹经办）-2", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 40, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "立项审批申请（项目主办部门经办）-1", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 41, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "立项审批申请（项目主办部门经办）-2", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 42, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "立项审批申请（项目主办部门经办）-3", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 43, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "需求确认（项目主办部门经办）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 44, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "立项部门审批（项目主办部门总室成员）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 45, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "需求确认审批（项目主办部门总室成员）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 46, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "开发机构处理（开发机构技术经理）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 47, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "开发机构部门审批（开发机构总室成员）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 48, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "应用经办审核（立项审批）-1", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 49, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "应用经办审核（立项审批）-2", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 50, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "应用团队负责人审核（立项审批）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 51, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "金融科技部（总经理室）审批", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 52, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "项目团队受理（立项审批·技术评估前）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 53, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "立项审批结果录入（技术评估前）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 54, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "发布立项通知（技术评估前）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 55, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "团队级项目评审", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 56, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "团队级项目评审意见", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 57, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "团队级项目评审意见处理", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 58, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "项目评审结论审核", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 59, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "应用经办审核（技术评估审核）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 60, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "应用团队负责人审核（技术评估审核）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 61, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "项目团队受理（项目评审）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 62, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "项目评审结果录入", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 63, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "项目团队受理（立项审批·技术评估后）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 64, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "立项审批结果录入（技术评估后）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 65, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "财务审批结果录入", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 66, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "补充立项材料", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 67, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "立项材料审核", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 68, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "发布立项通知（技术评估后）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 69, "page_class": "step_by_step_operation", "disposition": "keep", "reason": "应用处理需求", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 70, "page_class": "ui_screenshot", "disposition": "reject", "reason": "平台通用展示：界面截图罗列，无可抽取规则", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "平台通用展示：界面截图罗列，无可抽取规则"}
+{"unit_id": "u-057", "page": 71, "page_class": "toc", "disposition": "reject", "reason": "目录页（常见问题）", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "目录页（常见问题）"}
+{"unit_id": "u-057", "page": 72, "page_class": "principle_policy", "disposition": "keep", "reason": "技术评估与技术预估结论发生变化的处置矩阵", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 73, "page_class": "mechanism_process", "disposition": "keep", "reason": "实施阶段变更管理流程", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 74, "page_class": "principle_policy", "disposition": "keep", "reason": "存量应用项目延期处理机制", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0"}
+{"unit_id": "u-057", "page": 75, "page_class": "other", "disposition": "reject", "reason": "致谢结束页", "model": "Claude-Vision", "gate_version": "admission-gate-v1.0", "reject_reason": "致谢结束页"}
