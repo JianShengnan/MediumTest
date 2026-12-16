@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>u-057 人工抽检</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#222}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e0e3e8;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}
+.pill{background:#eef2f7;border-radius:12px;padding:3px 12px;font-size:12px;color:#555}
+.namebox{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:13px}
+.namebox input{border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;width:120px}
+.btn{border:0;border-radius:7px;padding:7px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.btn-export{background:#1a5fb4;color:#fff} .btn-copy{background:#eef2f7;color:#333}
+.layout{display:flex;gap:0;align-items:flex-start}
+.viewer{flex:0 0 55%;max-width:55%;padding:14px 18px;overflow:visible}
+.pgwrap{margin-bottom:18px} .pgwrap img{width:100%;border:1px solid #d6dade;border-radius:8px;display:block;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pglabel{font-weight:700;color:#1a5fb4;margin-bottom:4px;font-size:14px}
+.items{flex:1;padding:14px 18px;min-width:0}
+.item,.sub-item{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.sub-item{background:#fafcfd;margin:10px 0 4px;border-left:3px solid #cdd8e6}
+.it-head{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.iid{font-family:monospace;font-weight:700;color:#1a5fb4;font-size:13px}
+.tag{background:#eef2f7;color:#555;border-radius:10px;padding:1px 9px;font-size:12px}
+.it-src{color:#999;font-size:12px;margin-left:auto}
+.plink{color:#1a5fb4;cursor:pointer;text-decoration:underline}
+.kb-def{font-size:13px;margin:4px 0} .kb-pts{font-size:13px;padding-left:18px;margin:4px 0;line-height:1.6}
+.stem{font-size:14px;margin:4px 0} .opt{font-size:13px;padding:3px 8px;margin:2px 0;border-radius:5px}
+.opt-c{background:#e8f7ee;color:#1a7f4b;font-weight:600}
+.ansl{font-size:12px;color:#555;margin-top:4px;line-height:1.5}
+.verdict{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.vb{border:1.5px solid #c8cdd6;background:#fff;border-radius:7px;padding:5px 14px;cursor:pointer;font-size:13px;font-weight:600;color:#666}
+.vb.sel-pass{background:#1a7f4b;color:#fff;border-color:#1a7f4b}
+.vb.sel-fail{background:#b3261e;color:#fff;border-color:#b3261e}
+.vb.sel-uncertain{background:#b8860b;color:#fff;border-color:#b8860b}
+.comment{flex:1;min-width:160px;border:1px solid #c8cdd6;border-radius:6px;padding:5px 9px;font-size:12px}
+.progress{position:sticky;top:52px;z-index:19;background:#eef2f7;padding:6px 18px;font-size:13px}
+.item-done .it-head{} .ok-count{color:#1a7f4b;font-weight:700}
+.acard{border-left:3px solid #b8860b}
+footer{padding:10px 18px;color:#888;font-size:12px}
+#exportArea{width:100%;height:110px;font-family:monospace;font-size:11px;margin-top:8px}
+</style></head><body>
+<header><h1>u-057 人工抽检</h1>
+<span class="pill">样本：知识点 8/39 · 题目 6 · 拦截审计 3 页</span>
+<span class="pill">规范 spotcheck-v1.0</span>
+<div class="namebox">复核人 <input id="reviewer" placeholder="姓名（导出前必填）">
+<button class="btn btn-export" onclick="exportJson()">导出结果 JSON</button>
+<button class="btn btn-copy" onclick="copyJson()">复制到剪贴板</button></div></header>
+<div class="progress" id="progress">抽检进度：<span class="ok-count" id="pcount">0 / 11</span>（知识点+拦截页已判定；题目随所属知识点一并判定，亦可单独改判）</div>
+<div class="layout">
+<div class="viewer"><div class="pgwrap" id="pg-1"><div class="pglabel">P1</div><img loading="lazy" src="../pages_img/u-057/p001.jpg" alt="P1"></div>
+<div class="pgwrap" id="pg-8"><div class="pglabel">P8</div><img loading="lazy" src="../pages_img/u-057/p008.jpg" alt="P8"></div>
+<div class="pgwrap" id="pg-10"><div class="pglabel">P10</div><img loading="lazy" src="../pages_img/u-057/p010.jpg" alt="P10"></div>
+<div class="pgwrap" id="pg-15"><div class="pglabel">P15</div><img loading="lazy" src="../pages_img/u-057/p015.jpg" alt="P15"></div>
+<div class="pgwrap" id="pg-16"><div class="pglabel">P16</div><img loading="lazy" src="../pages_img/u-057/p016.jpg" alt="P16"></div>
+<div class="pgwrap" id="pg-18"><div class="pglabel">P18</div><img loading="lazy" src="../pages_img/u-057/p018.jpg" alt="P18"></div>
+<div class="pgwrap" id="pg-38"><div class="pglabel">P38</div><img loading="lazy" src="../pages_img/u-057/p038.jpg" alt="P38"></div>
+<div class="pgwrap" id="pg-39"><div class="pglabel">P39</div><img loading="lazy" src="../pages_img/u-057/p039.jpg" alt="P39"></div>
+<div class="pgwrap" id="pg-40"><div class="pglabel">P40</div><img loading="lazy" src="../pages_img/u-057/p040.jpg" alt="P40"></div>
+<div class="pgwrap" id="pg-41"><div class="pglabel">P41</div><img loading="lazy" src="../pages_img/u-057/p041.jpg" alt="P41"></div>
+<div class="pgwrap" id="pg-42"><div class="pglabel">P42</div><img loading="lazy" src="../pages_img/u-057/p042.jpg" alt="P42"></div>
+<div class="pgwrap" id="pg-63"><div class="pglabel">P63</div><img loading="lazy" src="../pages_img/u-057/p063.jpg" alt="P63"></div>
+<div class="pgwrap" id="pg-64"><div class="pglabel">P64</div><img loading="lazy" src="../pages_img/u-057/p064.jpg" alt="P64"></div>
+<div class="pgwrap" id="pg-65"><div class="pglabel">P65</div><img loading="lazy" src="../pages_img/u-057/p065.jpg" alt="P65"></div>
+<div class="pgwrap" id="pg-66"><div class="pglabel">P66</div><img loading="lazy" src="../pages_img/u-057/p066.jpg" alt="P66"></div>
+<div class="pgwrap" id="pg-67"><div class="pglabel">P67</div><img loading="lazy" src="../pages_img/u-057/p067.jpg" alt="P67"></div>
+<div class="pgwrap" id="pg-68"><div class="pglabel">P68</div><img loading="lazy" src="../pages_img/u-057/p068.jpg" alt="P68"></div>
+<div class="pgwrap" id="pg-69"><div class="pglabel">P69</div><img loading="lazy" src="../pages_img/u-057/p069.jpg" alt="P69"></div>
+<div class="pgwrap" id="pg-70"><div class="pglabel">P70</div><img loading="lazy" src="../pages_img/u-057/p070.jpg" alt="P70"></div>
+<div class="pgwrap" id="pg-75"><div class="pglabel">P75</div><img loading="lazy" src="../pages_img/u-057/p075.jpg" alt="P75"></div></div>
+<div class="items">
+<div class="kcard item" data-id="kb-u-057-006">
+<div class="it-head"><span class="iid">kb-u-057-006</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(8)" href="javascript:void(0)">P8↗</a></span></div>
+<div class="kb-def">需求意向：每年四季度收集业务部门次年应用需求，编制项目计划；项目计划以项目发起人变更需求并按实际情况调整更新。产能评估：组织软件中心（中银金科）根据各业务领域科技产能历史投入情况、本年度自有研发人员及人力资源配置需求，编制年度产能资源配置方</div>
+<ul class="kb-pts"><li>需求意向：每年四季度收集业务部门次年应用需求，编制项目计划；项目计划以项目发起人变更需求并按实际情况调整更新。产能评估：组织软件中心（中银金科）根据各业务领域科技产能历史投入情况、本年度自有研发人员及人力资源配置需求，编制年度产能资源配置方案，提交数金委审定。年内突发的项目（紧急项目有刚性计划除外）预留资源。</li></ul>
+<div class="qcard sub-item" data-id="q-u-057-006">
+<div class="it-head"><span class="iid">q-u-057-006</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-057-006 · P8</span></div>
+<div class="stem">需求意向通常在什么时间收集次年应用需求？</div><div class="opt">每年一季度</div><div class="opt">每年二季度</div><div class="opt">每年三季度</div><div class="opt">每年四季度</div>
+<div class="ansl">答案：<b>D</b>　解析：每年四季度收集业务部门次年应用需求并编制项目计划。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-057-012">
+<div class="it-head"><span class="iid">kb-u-057-012</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(10)" href="javascript:void(0)">P10↗</a></span></div>
+<div class="kb-def">整体流程按需求→立项→项目分析→执行→结束推进。需求阶段含需求意向、需求详评、技术预估；立项阶段含立项申请、财务审批、立项通知、需求交付；项目分析阶段含技术评估、方案评审、需求分析、实施计划、项目评审；执行阶段含采购、开发/测试/验收/投产</div>
+<ul class="kb-pts"><li>整体流程按需求→立项→项目分析→执行→结束推进。需求阶段含需求意向、需求详评、技术预估；立项阶段含立项申请、财务审批、立项通知、需求交付；项目分析阶段含技术评估、方案评审、需求分析、实施计划、项目评审；执行阶段含采购、开发/测试/验收/投产、监控；结束阶段含结项、后评价。流程中并行需求统筹、技术评估变更、财务审批等支路。</li></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-057-017">
+<div class="it-head"><span class="iid">kb-u-057-017</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(15)" href="javascript:void(0)">P15↗</a></span></div>
+<div class="kb-def">结束阶段环节：结项、后评价。关注点01：已完成开发实施、范围已到期，或因各种原因终止实施、范围已到期后，关闭项目并进行实施总结；关注点02：具备结项条件的项目应于1个月内发起结项流程。后评价在项目结束6个月后开展，由业务研发部组织项目主办部</div>
+<ul class="kb-pts"><li>结束阶段环节：结项、后评价。关注点01：已完成开发实施、范围已到期，或因各种原因终止实施、范围已到期后，关闭项目并进行实施总结；关注点02：具备结项条件的项目应于1个月内发起结项流程。后评价在项目结束6个月后开展，由业务研发部组织项目主办部门对业务效益、实施效果进行总结评价。</li></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-057-018">
+<div class="it-head"><span class="iid">kb-u-057-018</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(16)" href="javascript:void(0)">P16↗</a></span></div>
+<div class="kb-def">风险管控类型包括：策略风险（科技策略与规划不符产生的资源错配风险，通过立项评审、管理层的战略匹配度审视规避）；财务风险（业务需求不符合监管合规及风险管理要求，包括业务运营、业务安全、数据安全治理等要求，以及风险控制策略与计划制定方面的业务风</div>
+<ul class="kb-pts"><li>风险管控类型包括：策略风险（科技策略与规划不符产生的资源错配风险，通过立项评审、管理层的战略匹配度审视规避）；财务风险（业务需求不符合监管合规及风险管理要求，包括业务运营、业务安全、数据安全治理等要求，以及风险控制策略与计划制定方面的业务风险，由主办部门负责）；实施风险（项目实施过程中出现的进度、成本、质量、安全和知识产权等风险，由科技部/中软金科/外包商负责）；交付风险（项目产出未达到需求要求及业务目标，或未满足监管与业务迫切要求，由主办部门与科技部共同负责）。项目问题管理：及时发现、记录、跟踪、升级和闭环项目问题。</li></ul>
+<div class="qcard sub-item" data-id="q-u-057-014">
+<div class="it-head"><span class="iid">q-u-057-014</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-057-018 · P16</span></div>
+<div class="stem">风险管控类型包括（）。</div><div class="opt">策略风险</div><div class="opt">财务风险</div><div class="opt">实施风险</div><div class="opt">交付风险</div>
+<div class="ansl">答案：<b>A、B、C、D</b>　解析：风险管控类型包括策略、财务、实施、交付四类。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-057-020">
+<div class="it-head"><span class="iid">kb-u-057-020</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(18)" href="javascript:void(0)">P18↗</a></span></div>
+<div class="kb-def">财务审批：软件中心外协人员年度支出整体做财务审批，单项目自有人员及外协人员支出不再财务审批；外购支出（含金科、外包厂商、外部专家及其他需外购项）500万以下授权科技部审批，500万以上由财务部组织审批。需求质量把控按业研部业务需求质量工作指</div>
+<ul class="kb-pts"><li>财务审批：软件中心外协人员年度支出整体做财务审批，单项目自有人员及外协人员支出不再财务审批；外购支出（含金科、外包厂商、外部专家及其他需外购项）500万以下授权科技部审批，500万以上由财务部组织审批。需求质量把控按业研部业务需求质量工作指引满足五性标准（价值性、完整性、整合性、成熟性、可实施性）。工作量评估在开发实施阶段需求分析环节用标准功能点法，并监控外包厂商工作量和预算评估合理性。</li></ul>
+<div class="qcard sub-item" data-id="q-u-057-016">
+<div class="it-head"><span class="iid">q-u-057-016</span><span class="tag">单选</span>
+<span class="it-src">溯源：kb-u-057-020 · P18</span></div>
+<div class="stem">外购支出财务审批的分界金额是（）。</div><div class="opt">100万</div><div class="opt">300万</div><div class="opt">500万</div><div class="opt">1000万</div>
+<div class="ansl">答案：<b>C</b>　解析：500万以下授权科技部审批，500万以上由财务部组织审批。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-057-017">
+<div class="it-head"><span class="iid">q-u-057-017</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-057-020 · P18</span></div>
+<div class="stem">需求质量五性标准包括（）。</div><div class="opt">价值性</div><div class="opt">完整性</div><div class="opt">整合性</div><div class="opt">成熟性</div><div class="opt">可实施性</div>
+<div class="ansl">答案：<b>A、B、C、D、E</b>　解析：五性标准为价值性、完整性、整合性、成熟性、可实施性。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="qcard sub-item" data-id="q-u-057-030">
+<div class="it-head"><span class="iid">q-u-057-030</span><span class="tag">判断</span>
+<span class="it-src">溯源：kb-u-057-020 · P18</span></div>
+<div class="stem">外购支出500万以下授权科技部审批，500万以上由财务部组织审批。</div>
+<div class="ansl">答案：<b>正确</b>　解析：课件明确外购支出500万以下授权科技部审批，500万以上由财务部组织审批。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-057-029">
+<div class="it-head"><span class="iid">kb-u-057-029</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(38)" href="javascript:void(0)">P38↗</a> <a class="plink" onclick="gotoPg(39)" href="javascript:void(0)">P39↗</a></span></div>
+<div class="kb-def">处理意见由业务研发部统筹经办执行：查看征求到的意见，填写处理意见说明；可根据意见发起数据需求拆分、调整需求类型、转需求、作废等操作；处理完成后需求流转至后续立项申请环节。</div>
+<ul class="kb-pts"><li>处理意见由业务研发部统筹经办执行：查看征求到的意见，填写处理意见说明；可根据意见发起数据需求拆分、调整需求类型、转需求、作废等操作；处理完成后需求流转至后续立项申请环节。</li></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-057-030">
+<div class="it-head"><span class="iid">kb-u-057-030</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(40)" href="javascript:void(0)">P40↗</a> <a class="plink" onclick="gotoPg(41)" href="javascript:void(0)">P41↗</a> <a class="plink" onclick="gotoPg(42)" href="javascript:void(0)">P42↗</a></span></div>
+<div class="kb-def">立项审批申请由项目主办部门经办发起。填写项目类型、项目来源（总行发起/科技发起/分行发起）、技术部门（开发机构）、项目预算、工作量、外购信息、相关附件等；保存后可提交，需按校验提示补充必填项。</div>
+<ul class="kb-pts"><li>立项审批申请由项目主办部门经办发起。填写项目类型、项目来源（总行发起/科技发起/分行发起）、技术部门（开发机构）、项目预算、工作量、外购信息、相关附件等；保存后可提交，需按校验提示补充必填项。</li></ul>
+<div class="qcard sub-item" data-id="q-u-057-023">
+<div class="it-head"><span class="iid">q-u-057-023</span><span class="tag">多选</span>
+<span class="it-src">溯源：kb-u-057-030 · P40</span></div>
+<div class="stem">立项审批申请需要填写的内容包括（）。</div><div class="opt">项目类型</div><div class="opt">项目来源</div><div class="opt">技术部门（开发机构）</div><div class="opt">项目预算</div>
+<div class="ansl">答案：<b>A、B、C、D</b>　解析：立项审批申请需填写项目类型、项目来源、技术部门、项目预算等。</div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div><div class="kcard item" data-id="kb-u-057-036">
+<div class="it-head"><span class="iid">kb-u-057-036</span><b></b>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(63)" href="javascript:void(0)">P63↗</a> <a class="plink" onclick="gotoPg(64)" href="javascript:void(0)">P64↗</a> <a class="plink" onclick="gotoPg(65)" href="javascript:void(0)">P65↗</a> <a class="plink" onclick="gotoPg(66)" href="javascript:void(0)">P66↗</a> <a class="plink" onclick="gotoPg(67)" href="javascript:void(0)">P67↗</a> <a class="plink" onclick="gotoPg(68)" href="javascript:void(0)">P68↗</a> <a class="plink" onclick="gotoPg(69)" href="javascript:void(0)">P69↗</a></span></div>
+<div class="kb-def">技术评估后项目团队受理（立项审批）按三种受理方式办理；立项审批结果录入需录入受理意见；财务审批结果录入由项目主办部门经办录入财务审批结果；补充立项材料需补充立项依据、项目名称、需求背景、技术方案、实施计划、预算信息等；立项材料审核由科技部应</div>
+<ul class="kb-pts"><li>技术评估后项目团队受理（立项审批）按三种受理方式办理；立项审批结果录入需录入受理意见；财务审批结果录入由项目主办部门经办录入财务审批结果；补充立项材料需补充立项依据、项目名称、需求背景、技术方案、实施计划、预算信息等；立项材料审核由科技部应用团队经办审核；发布立项通知（技术评估后）在待办中发布；应用处理需求由科技部应用团队经办处理，可查看需求、调整需求、转办、作废。</li></ul>
+
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<h3 style="margin:16px 0 8px;color:#9a6b00">页拦截审计（确认 L1 是否漏抽）</h3>
+<div class="acard item" data-id="page-1">
+<div class="it-head"><span class="iid">page-1</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(1)" href="javascript:void(0)">P1↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-70">
+<div class="it-head"><span class="iid">page-70</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(70)" href="javascript:void(0)">P70↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<div class="acard item" data-id="page-75">
+<div class="it-head"><span class="iid">page-75</span><span class="tag">拦截审计</span>
+<span class="it-src">来源页 <a class="plink" onclick="gotoPg(75)" href="javascript:void(0)">P75↗</a></span></div>
+<div class="kb-def">该页在 L1 判定中被拦截（不抽取）。请对照左侧原页确认：<b>通过 = 拦截正确（确实无可考理论内容）；不通过 = 存在漏抽的理论内容（备注中写明）。</b></div>
+<div class="verdict">
+<button class="vb pass" onclick="setV(this,'pass')">✓ 通过</button>
+<button class="vb fail" onclick="setV(this,'fail')">✗ 不通过</button>
+<button class="vb unc" onclick="setV(this,'uncertain')">? 存疑</button>
+<input class="comment" placeholder="备注（不通过/存疑必填原因）">
+</div></div>
+<textarea id="exportArea" placeholder="点击「导出结果 JSON」后，此处生成结果；下载文件或复制内容提交到 spotcheck/results/"></textarea>
+</div></div>
+<footer>判定口径：知识点 = 定义/要点与原页一致、无编造（对照左图）；题目 = 答案唯一可判、解析与证据一致；审计页 = 拦截正确。导出文件名建议：spotcheck-u-057-<复核人>-r1.json</footer>
+<script>
+const verdicts = {};
+function setV(btn, v) {
+  const card = btn.closest('[data-id]');
+  const id = card.dataset.id;
+  card.querySelectorAll('.vb').forEach(b => b.className = 'vb ' + (b === btn ? 'sel-' + v : ''));
+  verdicts[id] = {verdict: v, comment: card.querySelector('.comment').value};
+  updateProgress();
+}
+document.addEventListener('input', ev => {
+  if (ev.target.classList.contains('comment')) {
+    const card = ev.target.closest('[data-id]');
+    if (verdicts[card.dataset.id]) verdicts[card.dataset.id].comment = ev.target.value;
+  }
+});
+function updateProgress() {
+  const done = Object.keys(verdicts).length;
+  document.getElementById('pcount').textContent = done + ' / ' + (11);
+}
+function gotoPg(p) {
+  document.getElementById('pg-' + p).scrollIntoView({behavior: 'smooth'});
+  const el = document.getElementById('pg-' + p).querySelector('img');
+  el.style.outline = '3px solid #1a5fb4'; setTimeout(() => el.style.outline = '', 1600);
+}
+function collect() {
+  const reviewer = document.getElementById('reviewer').value.trim();
+  if (!reviewer) { alert('请先填写复核人姓名'); return null; }
+  for (const [id, v] of Object.entries(verdicts)) {
+    if (v.verdict !== 'pass' && !v.comment.trim()) { alert('条目 ' + id + ' 为不通过/存疑，必须填写原因'); return null; }
+  }
+  return {
+    unit_id: 'u-057', spec_version: 'spotcheck-v1.0', reviewer: reviewer,
+    round: 1, mode: 'spotcheck', exported_at: new Date().toISOString(),
+    summary: {items_total: 11,
+              items_judged: Object.keys(verdicts).length,
+              pass: Object.values(verdicts).filter(v => v.verdict === 'pass').length,
+              fail: Object.values(verdicts).filter(v => v.verdict === 'fail').length,
+              uncertain: Object.values(verdicts).filter(v => v.verdict === 'uncertain').length},
+    verdicts: verdicts
+  };
+}
+function exportJson() {
+  const data = collect(); if (!data) return;
+  const txt = JSON.stringify(data, null, 1);
+  document.getElementById('exportArea').value = txt;
+  const blob = new Blob([txt], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'spotcheck-u-057-' + document.getElementById('reviewer').value.trim() + '-r1.json';
+  a.click();
+}
+function copyJson() {
+  const data = collect(); if (!data) return;
+  document.getElementById('exportArea').value = JSON.stringify(data, null, 1);
+  navigator.clipboard.writeText(JSON.stringify(data)).then(() => alert('已复制，可粘贴提交到 spotcheck/results/'));
+}
+</script></body></html>
