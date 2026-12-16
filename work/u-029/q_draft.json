@@ -1,0 +1,645 @@
+[
+ {
+  "kid": "kb-u-029-001",
+  "qtype": "single",
+  "stem": "在数据库典型架构中，各处理单元使用自己私有的CPU和Memory、共享磁盘系统，并通过SMP（对称多处理）进行并行的架构是（）。",
+  "options": [
+   "A. Shared Everything",
+   "B. Shared Disk",
+   "C. Shared Nothing",
+   "D. 主备架构"
+  ],
+  "answer": "B",
+  "explanation": "第3页：Shared Disk 架构下各个处理单元使用自己的私有 CPU 和 Memory，共享磁盘系统，数据共享，可通过增加节点来提高并行处理能力，通过 SMP 并行能够一定程度提高性能。",
+  "difficulty": 1,
+  "bloom": "remember",
+  "pages": [
+   3
+  ]
+ },
+ {
+  "kid": "kb-u-029-001",
+  "qtype": "multi",
+  "stem": "关于数据库三种典型架构，符合原文表述的有（）。",
+  "options": [
+   "A. Shared Everything 各节点共享CPU、内存、磁盘等硬件资源，本质是单机架构的扩展",
+   "B. Shared Disk 各处理单元使用私有CPU和Memory、共享磁盘系统，数据共享",
+   "C. Shared Nothing 各处理单元都有私有CPU/内存/磁盘，不存在共享资源，采用MPP模式",
+   "D. Oracle RAC、DB2 PureScale 是 Shared Disk 的代表数据库",
+   "E. MySQL、PostgreSQL 是 Shared Nothing 的代表数据库"
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "explanation": "第3页：Shared Everything 共享CPU/内存/磁盘等硬件资源，本质是单机架构的扩展；Shared Disk 私有CPU和Memory、共享磁盘系统；Shared Nothing 采用MPP模式、无共享资源；对比表列明 MySQL、PostgreSQL 为 Shared Everything 代表，Oracle RAC、DB2 PureScale 为 Shared Disk 代表，Teradata、Greenplum 为 Shared Nothing 代表，故E错误。",
+  "difficulty": 2,
+  "bloom": "understand",
+  "pages": [
+   3
+  ]
+ },
+ {
+  "kid": "kb-u-029-002",
+  "qtype": "single",
+  "stem": "GaussDB 的高安全特性中，其获得的业界最高安全认证是（）。",
+  "options": [
+   "A. CC EAL4+",
+   "B. ISO/IEC 27001",
+   "C. 等保四级",
+   "D. FIPS 140-2"
+  ],
+  "answer": "A",
+  "explanation": "第4页：GaussDB 高安全特性为国内唯一获得业界最高安全认证 CC EAL4+ 的数据库产品，源码级安全。",
+  "difficulty": 1,
+  "bloom": "remember",
+  "pages": [
+   4
+  ]
+ },
+ {
+  "kid": "kb-u-029-002",
+  "qtype": "judge",
+  "stem": "GaussDB 支持同城跨AZ部署、数据0丢失，支持1000+的扩展能力，并具备PB级海量存储能力。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": "正确",
+  "explanation": "第4页：GaussDB 具备企业级复杂事务混合负载能力，同时支持分布式事务，同城跨AZ部署，数据0丢失，支持1000+的扩展能力，PB级海量存储。",
+  "difficulty": 1,
+  "bloom": "remember",
+  "pages": [
+   4
+  ]
+ },
+ {
+  "kid": "kb-u-029-003",
+  "qtype": "single",
+  "stem": "腾讯云 TDSQL 的产品定位是（）。",
+  "options": [
+   "A. 基于互联网分布式架构的金融级数据库",
+   "B. 单机集中式内存数据库",
+   "C. 基于 openGauss 生态的企业级分布式数据库",
+   "D. 面向个人的嵌入式数据库"
+  ],
+  "answer": "A",
+  "explanation": "第5页：腾讯云数据库 TDSQL（Tencent Database SQL）是随着腾讯业务规模不断扩大而发展起来的，其定位是基于互联网分布式架构的金融级数据库；基于 openGauss 生态的是 GaussDB。",
+  "difficulty": 1,
+  "bloom": "remember",
+  "pages": [
+   5
+  ]
+ },
+ {
+  "kid": "kb-u-029-003",
+  "qtype": "single",
+  "stem": "TDSQL 3.0 时代的定位是（）。",
+  "options": [
+   "A. 支撑内部应用的产品数据库",
+   "B. 承接互联网洪峰的云数据库",
+   "C. 云上云下架构同源的国产数据库",
+   "D. 开源社区共建的试验数据库"
+  ],
+  "answer": "C",
+  "explanation": "第5页演进图：TDSQL 1.0 时代为支撑内部应用的产品数据库，2.0 时代为承接互联网洪峰的云数据库，3.0 时代为云上云下架构同源的国产数据库。",
+  "difficulty": 1,
+  "bloom": "remember",
+  "pages": [
+   5
+  ]
+ },
+ {
+  "kid": "kb-u-029-004",
+  "qtype": "multi",
+  "stem": "GaussDB 分布式架构相比集中式架构额外包含的组件有（）。",
+  "options": [
+   "A. CN（协调节点）",
+   "B. GTM（全局事务管理器）",
+   "C. DN（数据节点）",
+   "D. ETCD（分布式键值存储系统）",
+   "E. CM（集群管理模块）"
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "explanation": "第7页：集中式实例包括的组件有 DN、CM（BICM Server、CM Agent、OM Monitor 组成）、ETCD；分布式实例包括的组件有 DN、CM（同上组成）、ETCD、CN、GTM。因此分布式额外包含的是 CN 与 GTM。",
+  "difficulty": 2,
+  "bloom": "understand",
+  "pages": [
+   7
+  ]
+ },
+ {
+  "kid": "kb-u-029-004",
+  "qtype": "single",
+  "stem": "GaussDB 中负责接收来自应用的访问请求、向客户端返回执行结果，并分解任务、调度任务分片在各DN上并行执行的组件是（）。",
+  "options": [
+   "A. CN 协调节点",
+   "B. DN 数据节点",
+   "C. GTM 全局事务管理器",
+   "D. CM 集群管理模块"
+  ],
+  "answer": "A",
+  "explanation": "第7页：CN（协调节点，Coordinator Node）负责接收来自应用的访问请求，并向客户端返回执行结果，负责分解任务，并调度任务分片在各DN上并行执行；DN 负责存储业务数据、执行数据查询任务以及向CN返回执行结果。",
+  "difficulty": 1,
+  "bloom": "remember",
+  "pages": [
+   7
+  ]
+ },
+ {
+  "kid": "kb-u-029-005",
+  "qtype": "single",
+  "stem": "GaussDB 集中式架构采用的部署模式是（）。",
+  "options": [
+   "A. 2（本地）+3（同城）+3（异地）",
+   "B. 3（本地）+3（同城）+3（异地）",
+   "C. 4（本地）+5（同城）+4（异地）",
+   "D. 2（本地）+2（同城）+2（异地）"
+  ],
+  "answer": "A",
+  "explanation": "第8页：集中式架构采用 2（本地）+3（同城）+3（异地）的模式，同城一主三从，每个副本部署在一台裸金属上；4+5+4 是分布式架构的最小起步节点数。",
+  "difficulty": 1,
+  "bloom": "remember",
+  "pages": [
+   8
+  ]
+ },
+ {
+  "kid": "kb-u-029-005",
+  "qtype": "judge",
+  "stem": "当应用数据量超过20T时，需要对Oracle拆库并使用GaussDB分布式架构；集中式架构适用于1T＜数据量＜20T、TPS峰值＜12000的应用。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": "正确",
+  "explanation": "第8页：集中式应用部署要求为1T＜数据量＜20T、TPS峰值＜12000；对于数据量＞20T的应用，需要对Oracle拆库，使用GaussDB分布式架构。",
+  "difficulty": 2,
+  "bloom": "understand",
+  "pages": [
+   8
+  ]
+ },
+ {
+  "kid": "kb-u-029-006",
+  "qtype": "single",
+  "stem": "GaussDB 集中式3AZ部署中，AZ1、AZ2任意一个AZ+仲裁AZ同时故障时，应采取的措施是（）。",
+  "options": [
+   "A. 自动主备切换",
+   "B. 故障AZ主服务自动切换到另一AZ",
+   "C. 需要手动强起",
+   "D. 无需任何处理，业务自动恢复"
+  ],
+  "answer": "C",
+  "explanation": "第9页：DN主节点故障自动进行主备切换；AZ1、AZ2其中任何一个故障，故障AZ中所有主服务会自动切换到另一个AZ；AZ1、AZ2任意一个AZ+仲裁AZ故障，需要手动强起。",
+  "difficulty": 2,
+  "bloom": "apply",
+  "pages": [
+   9
+  ]
+ },
+ {
+  "kid": "kb-u-029-006",
+  "qtype": "judge",
+  "stem": "GaussDB 集中式3AZ部署中，DN备节点故障会中断业务进行，必须立即人工干预。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": "错误",
+  "explanation": "第9页：DN备节点故障，不中断业务的进行；只有DN主节点故障时才自动进行主备切换，题干表述与原文相反。",
+  "difficulty": 1,
+  "bloom": "understand",
+  "pages": [
+   9
+  ]
+ },
+ {
+  "kid": "kb-u-029-007",
+  "qtype": "single",
+  "stem": "GaussDB ECS云化存算分离模式下，每个集群的副本配置为（）。",
+  "options": [
+   "A. 1主1备2数据副本",
+   "B. 1主2备3数据副本",
+   "C. 1主3备4数据副本",
+   "D. 双主2数据副本"
+  ],
+  "answer": "B",
+  "explanation": "第10页：生产环境ecs+dorado存算分离模式为3（本地）+3（同城）+3（异地）9节点集群架构，每个集群1主2备3数据副本。",
+  "difficulty": 1,
+  "bloom": "remember",
+  "pages": [
+   10
+  ]
+ },
+ {
+  "kid": "kb-u-029-007",
+  "qtype": "multi",
+  "stem": "关于GaussDB ECS云化数据库集群架构，符合原文的有（）。",
+  "options": [
+   "A. 生产环境为3（本地）+3（同城）+3（异地）共9节点集群架构",
+   "B. 同城集群之间采用ADR流复制",
+   "C. 异地集群采用异步复制",
+   "D. 同城dorado通过远程复制LUN实现跨集群xlog日志共享",
+   "E. 每个集群为1主1备共2数据副本"
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "explanation": "第10页：生产环境ecs+dorado存算分离模式为3（本地）+3（同城）+3（异地）9节点集群架构，每个集群1主2备3数据副本；同城采用ADR流复制、异地采用异步复制；同城dorado复制通过远程复制LUN实现跨集群xlog日志共享。E与\"1主2备3数据副本\"不符。",
+  "difficulty": 2,
+  "bloom": "understand",
+  "pages": [
+   10
+  ]
+ },
+ {
+  "kid": "kb-u-029-008",
+  "qtype": "multi",
+  "stem": "GaussDB kernel 的三大内核引擎包括（）。",
+  "options": [
+   "A. SQL引擎",
+   "B. 执行引擎",
+   "C. 存储引擎",
+   "D. 网络引擎",
+   "E. 调度引擎"
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "explanation": "第11页：GaussDB kernel 有三大内核引擎：SQL引擎、执行引擎和存储引擎。",
+  "difficulty": 1,
+  "bloom": "remember",
+  "pages": [
+   11
+  ]
+ },
+ {
+  "kid": "kb-u-029-008",
+  "qtype": "single",
+  "stem": "下列属于GaussDB存储引擎子模块的是（）。",
+  "options": [
+   "A. 语法解析",
+   "B. 查询重写（规则）",
+   "C. 算子执行",
+   "D. 缓冲器管理"
+  ],
+  "answer": "D",
+  "explanation": "第11页：SQL引擎包含语法解析、语义解析、查询重写（规则）、查询优化（代价）、计划生成；执行引擎包含初始化、算子执行、返回执行结果；存储引擎包含存储管理、事务管理、锁管理、缓冲器管理、日志管理。",
+  "difficulty": 2,
+  "bloom": "understand",
+  "pages": [
+   11
+  ]
+ },
+ {
+  "kid": "kb-u-029-009",
+  "qtype": "single",
+  "stem": "GaussDB 中 Astore 与 Ustore 采用的更新方式分别是（）。",
+  "options": [
+   "A. 追加更新、原地更新",
+   "B. 原地更新、追加更新",
+   "C. 两者均为追加更新",
+   "D. 两者均为原地更新"
+  ],
+  "answer": "A",
+  "explanation": "第12页：ASTORE 采用追加更新（Append update），USTORE 采用原地更新（In-Place update）。",
+  "difficulty": 1,
+  "bloom": "remember",
+  "pages": [
+   12
+  ]
+ },
+ {
+  "kid": "kb-u-029-009",
+  "qtype": "multi",
+  "stem": "关于Ustore原地更新存储引擎，符合原文表述的有（）。",
+  "options": [
+   "A. 历史版本移到回滚段，最新版本和历史版本的数据是分离存储",
+   "B. 恢复时需要Redo和Undo",
+   "C. 不依赖vacuum进行旧版本清理，具有独立的空间回收能力",
+   "D. 更新操作开销相对较小，且没有回滚段",
+   "E. B-tree索引增加了事务信息，可增加IndexOnlyScan比例、减少回表次数"
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "E"
+  ],
+  "explanation": "第12页对比表：Ustore 原理为历史版本移到回滚段、最新版本覆盖历史版本、最新与历史版本分离存储；恢复复杂度上有回滚段、恢复时需要Redo和Undo；性能上更新操作开销稍大（除修改数据页面还要更新Undo），不依赖vacuum进行旧版本清理、独立空间回收，B-tree索引增加事务信息可独立进行MVCC、增加IndexOnlyScan比例、减少回表次数。D与原文相反（无回滚段、开销较小的是Astore）。",
+  "difficulty": 3,
+  "bloom": "analyze",
+  "pages": [
+   12
+  ]
+ },
+ {
+  "kid": "kb-u-029-010",
+  "qtype": "single",
+  "stem": "GaussDB 中统计信息的准确含义是（）。",
+  "options": [
+   "A. 描述数据库中表与列数据特征的元数据集合",
+   "B. 数据库中的业务明细数据",
+   "C. 数据库备份文件的索引目录",
+   "D. 数据库运行日志的记录集合"
+  ],
+  "answer": "A",
+  "explanation": "第13页：统计信息是描述数据库中表与列数据特征的元数据集合，主要包括表级统计信息与列级统计信息，是优化器进行代价估算，并据此给出执行计划的基础。",
+  "difficulty": 1,
+  "bloom": "remember",
+  "pages": [
+   13
+  ]
+ },
+ {
+  "kid": "kb-u-029-011",
+  "qtype": "single",
+  "stem": "GaussDB 自动方式（Autovacuum）触发分区统计信息更新的条件是（）。",
+  "options": [
+   "A. 分区数据变化量超过10%",
+   "B. 分区数据变化量超过10%，且更新/删除量超过20%",
+   "C. 分区数据变化量超过20%",
+   "D. 分区数据变化量超过30%"
+  ],
+  "answer": "B",
+  "explanation": "第14页：自动方式下全表统计信息要求全表数据变化量超过10%；分区统计信息要求分区数据变化量超过10%，且更新/删除量超过20%。",
+  "difficulty": 2,
+  "bloom": "remember",
+  "pages": [
+   14
+  ]
+ },
+ {
+  "kid": "kb-u-029-011",
+  "qtype": "judge",
+  "stem": "GaussDB 手动方式通过 ANALYZE <表名> 的SQL语句显式调起，先收集全部分区的分区统计信息，然后据此计算全表统计信息。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": "正确",
+  "explanation": "第14页：手动方式通过 ANALYZE <表名> 的SQL语句显式调起，触发统计信息更新；先收集全部分区的分区统计信息，然后据此计算全表统计信息。",
+  "difficulty": 2,
+  "bloom": "understand",
+  "pages": [
+   14
+  ]
+ },
+ {
+  "kid": "kb-u-029-012",
+  "qtype": "single",
+  "stem": "GaussDB 提供集群级恢复能力的前提是（）。",
+  "options": [
+   "A. 任意数据库均可",
+   "B. 同构数据库，即分片个数相同、大版本号相同",
+   "C. 仅需大版本号相同",
+   "D. 仅需分片个数相同"
+  ],
+  "answer": "B",
+  "explanation": "第15页：GaussDB 提供基于存储介质的集群级物理备份能力，并在同构数据库（分片个数相同，大版本号相同）中提供集群级恢复能力。",
+  "difficulty": 1,
+  "bloom": "remember",
+  "pages": [
+   15
+  ]
+ },
+ {
+  "kid": "kb-u-029-013",
+  "qtype": "single",
+  "stem": "GaussDB 物理备份恢复到\"恢复时间点1\"的步骤中，最后一步是（）。",
+  "options": [
+   "A. 恢复全量数据",
+   "B. 恢复增量备份1的增量页面",
+   "C. 恢复pitr备份1的归档日志",
+   "D. 启动集群"
+  ],
+  "answer": "D",
+  "explanation": "第16页：恢复时间点1的步骤为恢复全量数据、恢复增量备份1的增量页面、恢复增量备份1的增量日志、恢复pitr备份1的归档日志、启动集群。",
+  "difficulty": 2,
+  "bloom": "remember",
+  "pages": [
+   16
+  ]
+ },
+ {
+  "kid": "kb-u-029-013",
+  "qtype": "judge",
+  "stem": "GaussDB 任意时间点恢复的备份集由恢复时间点最近一次的全量备份集、该全量备份到恢复时间点之间的所有增量备份集，以及最近一次增量备份到恢复时间点之间的归档日志共同构成。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": "正确",
+  "explanation": "第16页：任意时间点恢复，备份集为恢复时间点最近一次的全量备份集+最近一次全量备份到恢复时间点之间的所有增量备份集+恢复时间点最近一次的增量备份到恢复时间点之间的归档日志。",
+  "difficulty": 3,
+  "bloom": "understand",
+  "pages": [
+   16
+  ]
+ },
+ {
+  "kid": "kb-u-029-015",
+  "qtype": "single",
+  "stem": "GaussDB 数据复制软件 DRS 作为实时同步工具（替换OGG）使用时，除IPS及网银2个应用外，其他应用方案需要（）。",
+  "options": [
+   "A. 经科技部评审通过",
+   "B. 仅需项目组内部确认",
+   "C. 无需任何审批",
+   "D. 由软件厂商决定"
+  ],
+  "answer": "A",
+  "explanation": "第18页 DRS使用原则：DRS作为数据迁移工具使用；DRS作为实时同步工具（替换OGG）使用时，除IPS及网银2个应用外，其他应用方案需要经过科技部评审通过。",
+  "difficulty": 2,
+  "bloom": "remember",
+  "pages": [
+   18
+  ]
+ },
+ {
+  "kid": "kb-u-029-017",
+  "qtype": "single",
+  "stem": "TDSQL 主库实例发生异常并触发自动主从切换后，新主节点的选举依据是（）。",
+  "options": [
+   "A. 与原来主节点log最接近、网络延迟最小",
+   "B. CPU负载最低的从库",
+   "C. 磁盘空间最大的从库",
+   "D. 由管理员随机指定"
+  ],
+  "answer": "A",
+  "explanation": "第23页：TDSQL产品监测到20秒主节点异常，触发自动主从切换后，会在三个从库中选举一个和原来主节点log最接近、网络延迟最小的从为主节点（一般为同机房节点）。",
+  "difficulty": 2,
+  "bloom": "remember",
+  "pages": [
+   23
+  ]
+ },
+ {
+  "kid": "kb-u-029-017",
+  "qtype": "judge",
+  "stem": "TDSQL 主从切换的探测及切换过程约需30秒，该时间内数据库服务不可用，需确认应用重连机制正常。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": "正确",
+  "explanation": "第23页：切换探测及切换过程约需30秒，该时间内数据库服务不可用，需确认应用重连机制正常。",
+  "difficulty": 1,
+  "bloom": "remember",
+  "pages": [
+   23
+  ]
+ },
+ {
+  "kid": "kb-u-029-018",
+  "qtype": "single",
+  "stem": "TDSQL 两阶段提交过程中，主库完成提交的标志是（）。",
+  "options": [
+   "A. 主库将binlog日志写入磁盘",
+   "B. 主库将binlog传输至从库",
+   "C. 从库将relay-log写入磁盘后返回ack给主库",
+   "D. 客户端收到返回结果"
+  ],
+  "answer": "C",
+  "explanation": "第24页：提交过程为主库写binlog日志至磁盘、主库将binlog传输至从库并由从库转换为relay-log、从库将relay-log写入磁盘后返回ack给主库，主库完成提交。",
+  "difficulty": 2,
+  "bloom": "understand",
+  "pages": [
+   24
+  ]
+ },
+ {
+  "kid": "kb-u-029-019",
+  "qtype": "single",
+  "stem": "行内GaussDB统一备份策略中，备份数据的保留天数为（）。",
+  "options": [
+   "A. 7天",
+   "B. 8天",
+   "C. 15天",
+   "D. 30天"
+  ],
+  "answer": "B",
+  "explanation": "第29页 行内统一备份策略：保留天数8天；备份周期每周选1天建议周六周日，避开批量时间；备份时间段避开批量时间。",
+  "difficulty": 1,
+  "bloom": "remember",
+  "pages": [
+   29
+  ]
+ },
+ {
+  "kid": "kb-u-029-019",
+  "qtype": "judge",
+  "stem": "行内GaussDB使用NAS备份时需保证当前实例主与NAS在同一机房；若备份周期周一至周日全选，会每天进行全备导致NAS空间被占满。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": "正确",
+  "explanation": "第29页：目前行内使用NAS备份，保证当前实例主和NAS在一个机房；备份周期每周选1天建议周六周日，如果周1到周日都选，会每天进行全备，NAS空间会被占满。",
+  "difficulty": 2,
+  "bloom": "understand",
+  "pages": [
+   29
+  ]
+ },
+ {
+  "kid": "kb-u-029-020",
+  "qtype": "single",
+  "stem": "GaussDB 执行容灾倒换后，容灾关系的变化是（）。",
+  "options": [
+   "A. 主备实例角色互换，容灾关系不解除",
+   "B. 容灾关系自动解除",
+   "C. 主备角色保持不变",
+   "D. 必须重建容灾关系才能继续"
+  ],
+  "answer": "A",
+  "explanation": "第31页：可以通过容灾倒换，将容灾关系中主备实例角色互换，原来的主变为备实例，原来的备变为主实例；容灾倒换命令不会解除容灾关系。",
+  "difficulty": 2,
+  "bloom": "understand",
+  "pages": [
+   31
+  ]
+ },
+ {
+  "kid": "kb-u-029-021",
+  "qtype": "single",
+  "stem": "GaussDB 中当文件系统使用率达到（）时，数据库会很快进入只读阈值。",
+  "options": [
+   "A. 75%",
+   "B. 80%",
+   "C. 85%",
+   "D. 95%"
+  ],
+  "answer": "C",
+  "explanation": "第34页：如文件系统85%，快要进入只读阈值，数据无法立即清理，需调整数据库的阈值。",
+  "difficulty": 1,
+  "bloom": "remember",
+  "pages": [
+   34
+  ]
+ },
+ {
+  "kid": "kb-u-029-022",
+  "qtype": "single",
+  "stem": "TDSQL 慢查询分析中，若【平均扫描行数】远高于【发送行数】，通常说明该SQL存在（）问题。",
+  "options": [
+   "A. 索引问题，需对SQL涉及表进行索引优化",
+   "B. 事务逻辑问题，需排查锁等待",
+   "C. 网络带宽瓶颈",
+   "D. 客户端连接数过多"
+  ],
+  "answer": "A",
+  "explanation": "第41页：根据平均扫描行数降/升序排序，【平均扫描行数】远高于【发送行数】，此类多为索引问题SQL，需进行SQL涉及表的索引优化。",
+  "difficulty": 2,
+  "bloom": "apply",
+  "pages": [
+   41
+  ]
+ },
+ {
+  "kid": "kb-u-029-023",
+  "qtype": "single",
+  "stem": "TDSQL 各组件的监控配置可以在（）中查看或导出。",
+  "options": [
+   "A. 告警策略",
+   "B. 实例详情页",
+   "C. 备份配置页",
+   "D. 参数管理页"
+  ],
+  "answer": "A",
+  "explanation": "第42页：TDSQL各组件监控配置均可在告警策略中查看或导出。",
+  "difficulty": 1,
+  "bloom": "remember",
+  "pages": [
+   42
+  ]
+ },
+ {
+  "kid": "kb-u-029-024",
+  "qtype": "single",
+  "stem": "TDSQL 备份策略中，备份文件的保留期限为（）。",
+  "options": [
+   "A. 8天",
+   "B. 15天",
+   "C. 30天",
+   "D. 90天"
+  ],
+  "answer": "B",
+  "explanation": "第43页：TDSQL默认备份开启，每天全备（物理备份），总行未开启逻辑备份，逻辑备份通过应用app.dump的方式实现，备份文件保留15天。",
+  "difficulty": 1,
+  "bloom": "remember",
+  "pages": [
+   43
+  ]
+ }
+]
