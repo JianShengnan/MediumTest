@@ -70,6 +70,14 @@ TAIL_KBS = [
 
 def load_admission():
     rows = [json.loads(l) for l in open(f'admission/{UNIT}.jsonl', encoding='utf-8')]
+    # 按页去重（保留首现），避免并发合并产生重复判定行
+    dedup, seen = [], set()
+    for r in rows:
+        if r['page'] in seen:
+            continue
+        seen.add(r['page'])
+        dedup.append(r)
+    rows = dedup
     have = {r['page'] for r in rows}
     for page, pcls, disp, reason, rej in TAIL_PAGES:
         if page in have:
@@ -89,8 +97,18 @@ def main():
         for r in adm:
             f.write(json.dumps(r, ensure_ascii=False) + '\n')
 
-    kbs = json.load(open(f'work/{UNIT}/kb_draft.json', encoding='utf-8')) + TAIL_KBS
-    qs = json.load(open(f'work/{UNIT}/q_draft.json', encoding='utf-8'))
+    kbs = json.load(open(f'work/{UNIT}/kb_draft.json', encoding='utf-8'))
+    qs_all = json.load(open(f'work/{UNIT}/q_draft.json', encoding='utf-8'))
+    # 每个知识点最多 2 题；按出现顺序保留并重排连续题号
+    seen_kb = collections.Counter()
+    qs = []
+    for q in qs_all:
+        if seen_kb[q['kb']] >= 2:
+            continue
+        seen_kb[q['kb']] += 1
+        qs.append(dict(q))
+    for i, q in enumerate(qs, 1):
+        q['qid'] = f'q-{UNIT}-{i:03d}'
 
     out = ['---',
            f'- unit_id: {UNIT}', f'- level: {LEVEL}', f'- course: {COURSE}',

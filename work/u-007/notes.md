@@ -67,6 +67,6 @@
 
 页判定汇总：keep 43 / background 7 / reject 10 / review 0。
 
-知识点 30 条（objective 30，background 0）。
+知识点 28 条（objective 28，background 0）。
 
-题目 49 道（single 24 / multi 14 / judge 11）。
+题目 48 道（single 25 / multi 16 / judge 7）。
